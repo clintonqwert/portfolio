@@ -28,10 +28,10 @@
   Four families, and a class earns its place by being something you would say
   out loud. Everything else is a utility at the call site.
 
-    surface   .panel .chip .rail .work-shot-frame
+    surface   .panel .chip .rail .work-shot-frame .menu-sheet .status-dot
               Things with a visible edge. They own background, rule and radius.
 
-    layout    .flow .datagrid .marquee .menu-sheet
+    layout    .flow .datagrid .marquee
               Things that arrange children. They own grid, columns and gap.
 
     type role .display .display-tight .label .meta .figure-value .figure-label
@@ -478,7 +478,8 @@
     Only the height steps. The width is the rail's, so the photograph fills
     its column above the nav and the résumé button, rather than a smaller
     square leaving a gap on its right (2026-12-05). Below the tallest step it
-    is a landscape crop, held to the face by object-top. The first step is
+    is a landscape crop, held on the face by an object-position of
+    50% 12% (top of the head to the chin at 96px; object-top cut the hair). The first step is
     96px, not 104: the name in capitals takes two lines, and at 104 the rail
     was 3px over a 1366x768 window.
   */
@@ -715,9 +716,9 @@
   }
 
   /*
-    The availability dot: the accent, with a halo, and a slow ring that
-    breathes out from it, so "open to work" reads as live (owner,
-    2026-12-05). The accent here is a signal, not decoration, which is the
+    The availability dot: the accent, with a halo, and a ring that breathes
+    out from it three times on arrival, so "open to work" reads as live
+    (owner, 2026-12-05). The accent here is a signal, not decoration, which is the
     job PRODUCT.md gives it. Under reduced motion the ring is not drawn and
     the halo alone remains.
   */
@@ -738,7 +739,10 @@
       inset: 0;
       border-radius: inherit;
       background-color: var(--color-accent);
-      animation: status-glow 2.4s var(--ease-out-quart) infinite;
+      /* Three breaths, then still: anything that moves on its own for
+         more than five seconds needs a way to stop it (WCAG 2.2.2), and
+         a dot that settles needs none. */
+      animation: status-glow 2.4s var(--ease-out-quart) 3 both;
     }
   }
 
@@ -808,7 +812,7 @@
     Hovered or keyboard-focused: pan down the whole page at a steady pace
     (--pan, set per image from its length), after a short pause so a pointer
     crossing the page does not set every card off. Hover-capable pointers
-    only, from lg; below it the reader's scroll drives the pan instead.
+    only, from lg; below it the pan plays on its own (ShotPan, below).
   */
   @media (width >= theme(--breakpoint-lg)) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     .work-card:hover .work-shot-image,
@@ -819,31 +823,37 @@
   }
 
   /*
-    Phones and tablets: no hover to hold, so the scroll drives the pan. The
-    frame names a view timeline and the page runs top to bottom while the
-    window is fully on screen. Where timelines are unsupported the window
-    stays put, showing the page's top. PreviewLoader loads the pages on the
-    same breakpoint (media.stacked), which check:tokens holds to Tailwind's.
+    Phones and tablets: no hover to hold, so the pan plays on its own, down
+    the page and back, with a beat at each end, while ShotPan says the card
+    is on screen and the reader has not paused it (data-pan). It plays only
+    once the page has arrived. PreviewLoader loads the pages on the same
+    breakpoint (media.stacked), which check:tokens holds to Tailwind's.
   */
-  @media (width < theme(--breakpoint-lg)) {
-    .work-shot-frame {
-      view-timeline: --work-shot block;
-    }
-  }
-
   @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .work-shot-image {
-        animation: work-shot-scroll linear both;
-        animation-timeline: --work-shot;
-        animation-range: contain 0% contain 100%;
-      }
+    .work-shot-image[data-loaded] {
+      animation: work-shot-pan calc(var(--pan, 4s) * 2.6) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    [data-pan="running"] .work-shot-image[data-loaded] {
+      animation-play-state: running;
     }
   }
 
-  @keyframes work-shot-scroll {
-    to {
+  @keyframes work-shot-pan {
+    0%,
+    8% {
+      transform: none;
+    }
+
+    46%,
+    54% {
       transform: translateY(calc(-100% + 100cqh));
+    }
+
+    92%,
+    100% {
+      transform: none;
     }
   }
 }

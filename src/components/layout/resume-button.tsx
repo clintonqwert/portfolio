@@ -1,3 +1,4 @@
+import { EASE } from "@/components/ui/recipes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,7 +24,8 @@ export function ResumeButton({
       href={href}
       download
       className={cn(
-        "flex items-center justify-between gap-2 bg-accent px-3 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.08em] text-canvas no-underline outline-offset-2 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:bg-ink",
+        "flex items-center justify-between gap-2 bg-accent px-3 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.08em] text-canvas no-underline outline-offset-2 transition-colors hover:bg-ink",
+        EASE,
         className,
       )}
     >

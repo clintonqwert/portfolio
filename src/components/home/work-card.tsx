@@ -1,8 +1,10 @@
 import Link from "next/link";
 
+import { ShotPan } from "@/components/home/shot-pan";
 import { WorkShot } from "@/components/home/work-shot";
 import { ShotVideo } from "@/components/shared/shot-video";
 import type { AgentRole, WorkPreview, FeaturedWork } from "@/types/content";
+import { EASE } from "@/components/ui/recipes";
 
 /**
  * A featured project: the live page, a recording of it, or (for the AI
@@ -11,19 +13,21 @@ import type { AgentRole, WorkPreview, FeaturedWork } from "@/types/content";
  *
  * The call to action is the card's one link, stretched over the whole card
  * (its ::after), so the card is clickable anywhere and a screen reader hears
- * one link with a specific name. A recording's Play button sits above the
+ * one link with a specific name. A recording's or a pan's button sits above the
  * stretch (z-10): a button inside a link is invalid, and would swallow the
  * click either way.
  */
 export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: WorkPreview }) {
   return (
-    <article className="work-card group relative flex h-full flex-col border border-line transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-ink focus-within:border-ink">
+    <article className={`work-card group relative flex h-full flex-col border border-line transition-colors ${EASE} hover:border-ink focus-within:border-ink`}>
       {work.video ? (
         <div className="relative z-10">
           <ShotVideo video={work.video} />
         </div>
       ) : preview ? (
-        <WorkShot preview={preview} />
+        <ShotPan>
+          <WorkShot preview={preview} />
+        </ShotPan>
       ) : work.roles ? (
         <RolesPanel roles={work.roles} />
       ) : null}
@@ -39,12 +43,12 @@ export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: Work
         </ul>
         <Link
           href={work.href}
-          className="mt-auto flex items-center gap-2 pt-6 font-mono text-sm text-ink no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
+          className={`mt-auto flex items-center gap-2 pt-6 font-mono text-sm text-ink no-underline transition-colors ${EASE} after:absolute after:inset-0 after:content-[''] group-hover:text-accent`}
         >
           {work.cta}
           <span
             aria-hidden="true"
-            className="inline-block transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] group-hover:translate-x-0.5"
+            className={`inline-block transition-transform ${EASE} group-hover:translate-x-0.5`}
           >
             →
           </span>

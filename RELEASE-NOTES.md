@@ -50,11 +50,29 @@ shipped them, newest first.
   that is left (cropped from its top, gone under 8rem). The overview's
   headline is two lines in capitals (22ch), and it tightens its spacing on
   desktop windows under 52rem tall.
+- **The overview's headline is "I build web products end to end."** (owner,
+  2026-12-05). The role title is back under the portrait in the phone
+  profile, so the headline says what the work is instead of repeating it;
+  the lede is the rest of the sentence. The social card shows both.
+- **Location is "Metro Vancouver" with a pin** in the rail, the menu and the
+  phone profile. The structured data and screening facts keep the city.
+- **The menu's contacts are icon buttons,** like the phone profile's, and
+  the availability line wraps only when it has to.
+- **A phone's work-card pans play on their own, with Pause.** They were
+  driven by the reader's scroll; now each pans down and back while its card
+  is on screen, under the same Play/Pause button as the Riflessi recording,
+  which is one shared component now.
+- **A tablet on its side keeps its hero shot,** as a square beside the facts
+  box, and the rail's short portrait crop holds the face.
+- **Shared chrome.** Stroke icons (`ui/icons.tsx`) and the hairline control
+  recipe (`ui/recipes.ts`) replace copies in five files; the theme toggle is
+  icon-only, and the unused contact layouts are gone.
 - **Checks.** `check:behaviour` holds the cue absent at five phone sizes,
   present then gone on scroll at ten tablet sizes, covering nothing in any
   hero at seven, and every page's first line at one height on a phone. It
   also covers the bar's breadcrumb, the sheet's pill, Esc and navigation
-  from the sheet, and the profile's links and résumé.
+  from the sheet, the profile's links and résumé, and the phone pan's Pause
+  and Play.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track
@@ -63,8 +81,9 @@ shipped them, newest first.
   as a template with its source and measurements. Every new line was written
   and approved in a private brief first, and the secondary figures moved to
   the pages that own them.
-  - The headline is "Senior full-stack product engineer", the role title
-    follows it, and the roles sought add product roles.
+  - The role title becomes "Senior Full-Stack Product Engineer", and the
+    roles sought add product roles. (The headline that shipped with it was
+    replaced on 2026-12-05; see above.)
   - Riflessi's card plays its scroll recording; the others pan their live
     page on hover, loading it only then.
   - The scroll cue holds on the first screen of every page, under the

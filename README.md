@@ -72,15 +72,19 @@ with the breadcrumb under it (the pages drop their own below 1024px), and a
 modal `<dialog>`, so focus stays in it and Esc closes it) with 44px rows,
 the portrait, role and an icon-only theme toggle at the top, and the résumé
 and contacts at the foot. On the overview the hero opens with a profile card
-(portrait, place, availability, icon links, résumé), centred on a phone and
-in a row on a tablet, and the skills strip is its rule; the bar has the name
-and the headline has the role, so the card repeats neither.
+(portrait, role title, a pin and "Metro Vancouver", availability, icon
+links, résumé), centred on a phone and in a row on a tablet, and the skills
+strip is its rule. The bar has the name, so the card leaves it out, and the
+headline says what the work is rather than repeating the title. The menu's
+contacts are the same icon buttons.
 
 On a phone every page's first line sits 40px under the bar, heroes are only
 as tall as their content, and there is no scroll cue. On a tablet the cue
 stays, and a hero with a shot fits one screen: the shot takes the height
-left, cropped from its top, and goes under 8rem. The overview tightens its
-spacing on desktop windows under 52rem tall (the `short` variant).
+left, cropped from its top, and goes under 8rem. On a tablet on its side
+(lg to xl, landscape) the shot is a square beside the facts box instead.
+The overview tightens its spacing on desktop windows under 52rem tall (the
+`short` variant).
 
 ### The landing page
 
@@ -92,11 +96,16 @@ work** (four cards named by the capability each proves), **How I work**,
 **Experience**, **What's next, and what's still missing** (the roadmap's stages
 and the open gaps), and **Start a conversation**, the page's one ink block.
 
+Chrome shares two small modules: `src/components/ui/icons.tsx` (the stroke
+icons) and `src/components/ui/recipes.ts` (the hairline control, its label
+and the transition timing), so a control is styled in one place.
+
 A work card shows its live page through a window onto a whole-page capture
 that pans down while the card is hovered or focused, a scroll preview of the
 site; the whole page loads only on that intent. On a phone the cards stack,
-and each page pans as its card scrolls past (a CSS view timeline, no script;
-with Save-Data on, the window stays on the page's top and no whole page is
+and each page pans down and back on its own while its card is on screen,
+with a Pause button, as the Riflessi recording has (ShotPan; with Save-Data
+or reduced motion, the window stays on the page's top and no whole page is
 fetched). Riflessi's card plays its scroll recording instead, and the AI
 card shows the five roles. `check:behaviour` holds the actions, the
 nothing-at-rest promise, the card links and heights, and the pan.

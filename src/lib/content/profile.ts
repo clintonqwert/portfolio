@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { ProfileSummary } from "@/types/content";
+
 /**
  * Published facts about Clinton Jay Ramonida — the single source of truth for
  * anything this site claims.
@@ -21,8 +23,14 @@ import "server-only";
 
 export const NAME = "Clinton Jay Ramonida";
 export const LOCATION = "Vancouver, British Columbia";
-/** One line in the rail, and the location fact under the hero. */
+/** The location as a screening fact (FACTS). The chrome shows LOCATION_AREA. */
 export const LOCATION_SHORT = "Vancouver, BC";
+/**
+ * Where, as the profile shows it, beside a map pin: the rail, the phone menu
+ * and the overview's phone profile (owner, 2026-12-05). The structured data
+ * and the screening facts keep the city and province above.
+ */
+export const LOCATION_AREA = "Metro Vancouver";
 /**
  * The role as it was done. At AutoTrader.ca the title was Software Engineer
  * (Full Stack-Product), then Senior Software Engineer, and the work was
@@ -94,6 +102,24 @@ export const RESUME = {
   size: "81 kB",
 } as const;
 
+/** The profile as the chrome shows it, read by the layout and the overview. */
+export async function getProfileSummary(): Promise<ProfileSummary> {
+  return {
+    name: NAME,
+    role: ROLE_TITLE,
+    area: LOCATION_AREA,
+    availability: AVAILABILITY,
+    portrait: PORTRAIT,
+    resumeHref: RESUME.href,
+    contacts: [
+      { kind: "email", href: CONTACT_HREF.email, address: CONTACT.email, label: "Email" },
+      { kind: "github", href: CONTACT_HREF.github, address: CONTACT.github, label: "GitHub" },
+      { kind: "linkedin", href: CONTACT_HREF.linkedin, address: CONTACT.linkedin, label: "LinkedIn" },
+      { kind: "site", href: CONTACT_HREF.studio, address: CONTACT.studio, label: CONTACT.studio },
+    ],
+  };
+}
+
 /**
  * Portrait.
  *
@@ -130,15 +156,20 @@ export const FACTS = [
 ] as const;
 
 /**
- * The landing hero, in reading order: who this is, what they do, and the
- * proof. v2 (owner, 2026-10-31) leads with the capability and puts the
+ * The landing hero, in reading order: what they build, how far it goes,
+ * and the proof. v2 (owner, 2026-10-31) leads with the capability and puts the
  * automotive platform in the proof, as the evidence of scale rather than the
  * identity. Every line is in profile/portfolio-v2-brief.md with its source.
  */
-export const HEADLINE = "Senior full-stack product engineer.";
+export const HEADLINE = "I build web products end to end.";
 
-export const LEDE =
-  "I build web products end to end, from the interface and its APIs to the deploy and the performance budget.";
+/**
+ * The headline and the lede are the v2 brief's one sentence, split (owner,
+ * 2026-12-05): the role title moved under the portrait, where the rail and
+ * the phone profile show it, so the headline says what the work is rather
+ * than repeating the title beside it.
+ */
+export const LEDE = "From the interface and its APIs to the deploy and the performance budget.";
 
 /** "Most recently" would be wrong: DriftPilot is the most recent work. */
 export const PROOF_LINE =

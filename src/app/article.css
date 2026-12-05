@@ -145,6 +145,48 @@
   }
 
   /*
+    A tablet on its side (lg to xl, wider than tall): the stacked shot had
+    almost no height left under the text, so it went. Here the text runs
+    full width, and under it the shot is a square, cropped from the page's
+    top, beside the facts box (owner, 2026-12-05). The square is the smaller
+    of its column's width and the row's height less the caption, in the
+    media cell's own container units.
+  */
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem) {
+    .hero-fit .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .hero-fit .hero-grid > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .hero-fit .hero-media {
+      grid-row: 2;
+      grid-column: 1;
+    }
+
+    .hero-fit .hero-grid > .titleblock {
+      grid-row: 2;
+      grid-column: 2;
+      align-self: start;
+    }
+
+    .hero-fit .hero-media .shot-frame {
+      flex: none;
+      width: min(100cqw, calc(100cqh - 2.25rem));
+      aspect-ratio: 1 / 1;
+    }
+
+    /* min-height fills the square (the image's own h-auto would leave a
+       16:9 strip in it); cover crops the page to it from the top. */
+    .hero-fit .hero-media .shot-frame img {
+      min-height: 100%;
+    }
+  }
+
+  /*
     A phone's hero is as tall as what it says, no taller. The screen-tall
     hero was the scroll cue's stage, and phones have no cue (below), so a
     short hero left an empty screen under it before the first chapter. Same

@@ -315,3 +315,29 @@ export type GapView =
   | { state: "mitigated"; gap: string; consequence: string; mitigation: string }
   | ({ state: "closed" } & ClosedGap);
 
+/** One way to reach or check the person: an address, and what kind it is. */
+export interface ContactLink {
+  /** Chooses the icon; the studio's site has no mark of its own. */
+  kind: "email" | "github" | "linkedin" | "site";
+  href: string;
+  /** The full address, shown on hover and read in the link's name. */
+  address: string;
+  /** The short label: "Email", "GitHub", or the site's own address. */
+  label: string;
+}
+
+/**
+ * The profile the chrome shows: the desktop rail, the phone menu and the
+ * overview's phone profile all draw from this one shape.
+ */
+export interface ProfileSummary {
+  name: string;
+  role: string;
+  /** Where, as a region ("Metro Vancouver"), shown beside a pin. */
+  area: string;
+  availability: string;
+  portrait: { src: string; alt: string };
+  resumeHref: string;
+  contacts: ContactLink[];
+}
+

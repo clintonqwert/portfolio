@@ -10,6 +10,7 @@ import { DirectionList } from "@/components/roadmap/direction-list";
 import { Chapter, type ChapterRef } from "@/components/shared/chapter";
 import { JsonLd } from "@/components/shared/json-ld";
 import { TrackRecord } from "@/components/shared/track-record";
+import { EASE } from "@/components/ui/recipes";
 import { WORK_PREVIEWS } from "@/lib/content/assets";
 import {
   ROADMAP_TEASER,
@@ -27,6 +28,7 @@ import {
   LEDE,
   PROOF_LINE,
   RESUME,
+  getProfileSummary,
 } from "@/lib/content/profile";
 import { getDirection, getGaps } from "@/lib/content/roadmap";
 import { buildPersonJsonLd } from "@/lib/seo";
@@ -41,7 +43,7 @@ import { buildPersonJsonLd } from "@/lib/seo";
  * click away on the page that owns it; the secondary figures moved there.
  */
 export default async function HomePage() {
-  const [points, work, principles, roles, direction, gaps, skills] = await Promise.all([
+  const [points, work, principles, roles, direction, gaps, skills, profile] = await Promise.all([
     getProofPoints(),
     getFeaturedWork(),
     getLandingPrinciples(),
@@ -49,6 +51,7 @@ export default async function HomePage() {
     getDirection(),
     getGaps(),
     getSkillMarquee(),
+    getProfileSummary(),
   ]);
   // What's still missing: the gaps not yet closed. Their fixes link to items
   // on /roadmap, so here they are named and costed, and the chapter's link
@@ -83,7 +86,7 @@ export default async function HomePage() {
         skills={skills}
         resume={RESUME}
         workId={workRef.id}
-        profile={<MobileProfile />}
+        profile={<MobileProfile profile={profile} />}
       />
 
       <Chapter
@@ -173,12 +176,12 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className="group mt-8 inline-flex items-center gap-2 py-1 font-mono text-sm text-ink no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-accent"
+      className={`group mt-8 inline-flex items-center gap-2 py-1 font-mono text-sm text-ink no-underline transition-colors ${EASE} hover:text-accent`}
     >
       {children}
       <span
         aria-hidden="true"
-        className="inline-block transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] group-hover:translate-x-0.5"
+        className={`inline-block transition-transform ${EASE} group-hover:translate-x-0.5`}
       >
         →
       </span>

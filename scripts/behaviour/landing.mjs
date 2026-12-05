@@ -1,4 +1,4 @@
-/** The landing page: its first screen, the work cards, their pan on hover and on a phone's scroll, and reduced motion. */
+/** The landing page: its first screen, the work cards, their pan on hover and playing on a phone (with Pause), and reduced motion. */
 import { becomes, check, DRIFTPILOT_CARD, DRIFTPILOT_PAGE, open } from "./harness.mjs";
 
 export async function run() {
@@ -88,7 +88,7 @@ export async function run() {
     check(loaded, "hovering a work card fetches its whole-page preview and shows it once it arrives");
     await page.close();
   }
-  // ── the overview stacked: profile, and scroll-driven screenshots ───────
+  // ── the overview stacked: profile, and playing screenshots ─────────────
   // A phone, and the edge of the stacked layout from both sides of its
   // breakpoint: 1023px, and 1100px at a 20px default font, where the rem
   // breakpoint (64rem = 1280px there) still stacks the cards. The layout
@@ -153,11 +153,34 @@ export async function run() {
         );
       });
       const s = await state();
-      check(panned, `stacked (${at}): scrolling a card loads its page and pans it (loaded ${s.loaded}, moved ${s.y}px)`);
+      check(panned, `stacked (${at}): a card on screen loads its page and plays its pan (loaded ${s.loaded}, moved ${s.y}px)`);
+
+      // The pan's Pause holds the frame, as the recording's does, and Play
+      // picks it up again.
+      const y = () =>
+        page.evaluate(() =>
+          Math.round(new DOMMatrix(getComputedStyle(document.querySelector("figure.work-shot-frame img.work-shot-image")).transform).m42),
+        );
+      const pause = 'button[aria-label="Pause the scroll"]';
+      const hasPause = (await page.$(pause)) !== null;
+      if (hasPause) await page.click(pause);
+      await new Promise((r) => setTimeout(r, 150));
+      const held = [await y()];
+      await new Promise((r) => setTimeout(r, 700));
+      held.push(await y());
+      check(hasPause && held[0] === held[1], `stacked (${at}): Pause holds the pan (${held.join(" → ")}px)`);
+      await page.click('button[aria-label="Play the scroll"]');
+      const resumed = await becomes(page, (from) => {
+        const img = document.querySelector("figure.work-shot-frame img.work-shot-image");
+        return Math.round(new DOMMatrix(getComputedStyle(img).transform).m42) !== from;
+      }, held[1]);
+      check(resumed, `stacked (${at}): Play picks the pan up again`);
     } else if (reduced) {
       await new Promise((r) => setTimeout(r, 800));
       const s = await state();
       check(!s.loaded && s.y === 0, `stacked (${at}), reduced motion: no page fetch and no pan (loaded ${s.loaded}, moved ${s.y}px)`);
+      const button = await page.$('button[aria-label$="the scroll"]');
+      check(button === null, `stacked (${at}), reduced motion: no pan, so no Pause button`);
       check(s.hidden, `stacked (${at}), reduced motion: the unfetched page image draws nothing (hidden ${s.hidden})`);
     } else {
       // Saving data: the window still shows the page's top; the page itself

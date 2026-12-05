@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-import { Availability, ContactLinks } from "@/components/layout/profile-details";
+import { Availability, ContactLinks, Location } from "@/components/layout/profile-details";
 import { ResumeButton } from "@/components/layout/resume-button";
-import { LOCATION, PORTRAIT, RESUME } from "@/lib/content/profile";
+import type { ProfileSummary } from "@/types/content";
 
 /**
  * The rail's profile, for a phone or tablet: it opens the overview's hero
@@ -14,25 +14,25 @@ import { LOCATION, PORTRAIT, RESUME } from "@/lib/content/profile";
  * not compact, the portrait sits beside the rest, left-aligned, which also
  * leaves the hero room to fit its screen above the scroll cue.
  *
- * It says who and how to reach them, and leaves "what" to the headline right
- * under it. The name is in the bar above, and the role title is the hero's
- * headline, so the card repeats neither (owner, 2026-12-05). What is left is
- * the portrait, where, whether this person is open to work, the links as
- * buttons, and the résumé in the accent, in thumb reach. The overview's own
- * résumé button gives way to this one below lg, so the page offers it once.
+ * The portrait, then the role title under it, as the rail has it; the
+ * headline below says what the work is, so the two no longer repeat
+ * (owner, 2026-12-05). The name is in the bar above. Then where, whether this
+ * person is open to work, the links as buttons, and the résumé in the
+ * accent, in thumb reach. The overview's own résumé button gives way to this
+ * one below lg, so the page offers it once.
  *
  * It shares its parts with the rail (profile-details, ResumeButton), so the
  * two can never list different links.
  */
-export function MobileProfile() {
+export function MobileProfile({ profile }: { profile: ProfileSummary }) {
   return (
     <section
       aria-label="Profile"
       className="flex flex-col items-center text-center md:flex-row md:gap-6 md:text-left"
     >
       <Image
-        src={PORTRAIT.src}
-        alt={PORTRAIT.alt}
+        src={profile.portrait.src}
+        alt={profile.portrait.alt}
         width={224}
         height={224}
         sizes="112px"
@@ -42,13 +42,16 @@ export function MobileProfile() {
         className="size-28 shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
       <div className="flex w-full flex-col items-center md:w-auto md:flex-1 md:items-start">
-        <p className="mt-3 meta text-muted md:mt-0">{LOCATION}</p>
+        <p className="mt-4 font-display text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-ink md:mt-0">
+          {profile.role}
+        </p>
+        <Location area={profile.area} className="mt-1.5" />
 
-        <Availability className="mt-4 max-w-[36ch] text-left md:mt-2" />
+        <Availability text={profile.availability} className="mt-4 justify-center text-center md:mt-3 md:justify-start md:text-left" />
 
         <div className="mt-5 flex w-full flex-col items-center gap-3 md:mt-4 md:flex-row md:items-stretch">
-          <ContactLinks layout="icons" />
-          <ResumeButton href={RESUME.href} className="w-full max-w-sm py-3 text-sm md:w-48 md:py-2.5" />
+          <ContactLinks links={profile.contacts} layout="icons" align="center" className="md:justify-start" />
+          <ResumeButton href={profile.resumeHref} className="w-full max-w-sm py-3 text-sm md:w-48 md:py-2.5" />
         </div>
       </div>
     </section>

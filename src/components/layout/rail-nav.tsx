@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { EASE } from "@/components/ui/recipes";
 import type { NavEntry, NavHeading, NavLink } from "@/lib/content/navigation";
 
 /**
@@ -94,8 +95,6 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
   }
   return out;
 }
-
-const EASE = "duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]";
 
 /**
  * One row of the rail, shared by links and by a heading that is also a page.

@@ -2,13 +2,13 @@ import Image from "next/image";
 
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ProfileCard } from "@/components/layout/profile-card";
-import { Availability, ContactLinks } from "@/components/layout/profile-details";
+import { Availability, ContactLinks, Location } from "@/components/layout/profile-details";
 import { RailNav } from "@/components/layout/rail-nav";
 import { ResumeButton } from "@/components/layout/resume-button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 import type { NavEntry } from "@/lib/content/navigation";
-import { LOCATION_SHORT, NAME, PORTRAIT, RESUME, ROLE_TITLE } from "@/lib/content/profile";
+import type { ProfileSummary } from "@/types/content";
 
 /**
  * The navigation rail. Fixed full-height chrome at ≥1024px; below that, a
@@ -18,7 +18,7 @@ import { LOCATION_SHORT, NAME, PORTRAIT, RESUME, ROLE_TITLE } from "@/lib/conten
  * client parts are RailNav, which reads the pathname to mark the page you
  * are on, and MobileMenu, which opens and closes the phone's sheet.
  */
-export function SiteRail({ links }: { links: NavEntry[] }) {
+export function SiteRail({ links, profile }: { links: NavEntry[]; profile: ProfileSummary }) {
   return (
     <>
       {/* ── desktop rail ───────────────────────────────────────────────── */}
@@ -30,7 +30,7 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
           to lose the links at any height. */
         className="rail fixed inset-y-0 left-0 z-[var(--z-rail)] hidden w-[236px] min-h-0 flex-col justify-between overflow-y-auto border-r border-rail-line bg-rail px-4 py-4 lg:flex">
         <div>
-          <ProfileCard />
+          <ProfileCard profile={profile} />
 
           <nav aria-label="Sections" className="mt-4 border-t border-rail-line pt-3">
             <RailNav links={links} variant="rail" />
@@ -38,12 +38,12 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
         </div>
 
         <div className="border-t border-rail-line pt-3">
-          <Availability className="mb-3" />
+          <Availability text={profile.availability} className="mb-3" />
 
-          <ResumeButton href={RESUME.href} />
+          <ResumeButton href={profile.resumeHref} />
 
           <div className="mt-2">
-            <ContactLinks layout="grid" />
+            <ContactLinks links={profile.contacts} layout="grid" />
           </div>
         </div>
       </div>
@@ -52,14 +52,14 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
       <header className="sticky top-0 z-[var(--z-rail)] border-b border-rail-line bg-rail lg:hidden">
         <MobileMenu
           links={links}
-          name={NAME}
-          profile={<SheetProfile />}
+          name={profile.name}
+          profile={<SheetProfile profile={profile} />}
           footer={
             <>
-              <Availability className="mb-3" />
-              <ResumeButton href={RESUME.href} className="py-3 text-sm" />
-              <div className="mt-2">
-                <ContactLinks layout="grid" />
+              <Availability text={profile.availability} className="mb-3" />
+              <ResumeButton href={profile.resumeHref} className="py-3 text-sm" />
+              <div className="mt-4">
+                <ContactLinks links={profile.contacts} layout="icons" />
               </div>
             </>
           }
@@ -71,15 +71,15 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
 
 /**
  * The profile at the top of the phone's sheet: the portrait, the role and
- * where, and the theme toggle on the right, icon only. The name is not
- * repeated: the sheet's bar, right above, already says it.
+ * where (a pin and the region), and the theme toggle on the right. The name
+ * is not repeated: the sheet's bar, right above, already says it.
  */
-function SheetProfile() {
+function SheetProfile({ profile }: { profile: ProfileSummary }) {
   return (
     <div className="sheet flex items-center gap-4 pt-5">
       <Image
-        src={PORTRAIT.src}
-        alt={PORTRAIT.alt}
+        src={profile.portrait.src}
+        alt={profile.portrait.alt}
         width={144}
         height={144}
         sizes="72px"
@@ -89,11 +89,11 @@ function SheetProfile() {
       />
       <div className="min-w-0 flex-1">
         <p className="font-display text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-rail-ink">
-          {ROLE_TITLE}
+          {profile.role}
         </p>
-        <p className="mt-1 meta text-rail-muted">{LOCATION_SHORT}</p>
+        <Location area={profile.area} className="mt-1.5" />
       </div>
-      <ThemeToggle iconOnly className="shrink-0 self-start" />
+      <ThemeToggle className="shrink-0 self-start" />
     </div>
   );
 }

@@ -7,9 +7,9 @@ import type { WorkPreview } from "@/types/content";
  * A work card's screenshot: a fixed window onto the top of a whole page,
  * which pans down the page while the card is hovered or keyboard-focused,
  * and returns to the top when the pointer leaves. On a phone there is no
- * hover, so the reader's own scroll drives the pan (.work-shot-frame's view
- * timeline). Off under reduced motion either way, and then the whole page is
- * never fetched.
+ * hover, so the pan plays on its own while the card is on screen, with a
+ * Pause button (ShotPan). Off under reduced motion either way, and then the
+ * whole page is never fetched.
  *
  * Two images, one on the other. At rest only the window loads: the page's
  * top, which is all the frame shows. The whole page is an <img> that is always
@@ -37,8 +37,8 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
     sizes: SHOT_SIZES,
   } as const;
   const { props: whole } = getImageProps({ ...common, quality: 90 });
-  // Phones pan the page as it scrolls by rather than on a held hover, so it
-  // is passing, not studied: a lighter encode is the right trade there.
+  // Phones play the pan on their own rather than on a held hover, so it is
+  // watched in passing, not studied: a lighter encode is the right trade.
   const {
     props: { srcSet: narrowSrcSet },
   } = getImageProps({ ...common, quality: 75 });

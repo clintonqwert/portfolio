@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SkillMarquee } from "@/components/home/skill-marquee";
 import { ScrollCue } from "@/components/layout/scroll-cue";
 import type { ProofPoint } from "@/types/content";
+import { EASE } from "@/components/ui/recipes";
 
 /**
  * The landing's first screen: who this is, what they do, the proof, and the
@@ -89,7 +90,7 @@ export function LandingHero({
           >
             <a
               href={`#${workId}`}
-              className="inline-flex items-center gap-2 bg-accent px-5 py-3 font-mono text-sm text-canvas no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:bg-ink"
+              className={`inline-flex items-center gap-2 bg-accent px-5 py-3 font-mono text-sm text-canvas no-underline transition-colors ${EASE} hover:bg-ink`}
             >
               View selected work
               <span aria-hidden="true">↓</span>
@@ -99,7 +100,7 @@ export function LandingHero({
               download
               // Desktop only: below lg the profile above the hero carries the
               // résumé, in the accent, so the page offers it once.
-              className="hidden items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline lg:inline-flex transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-ink"
+              className={`hidden items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline lg:inline-flex transition-colors ${EASE} hover:border-ink`}
             >
               Download résumé
               <span className="text-faint">PDF, {resume.size}</span>
@@ -125,7 +126,7 @@ export function LandingHero({
                       {point.figure ? (
                         <span className="figure-value block text-[2rem] text-accent">{point.figure}</span>
                       ) : null}
-                      <span className="transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] group-hover:text-accent">
+                      <span className={`transition-colors ${EASE} group-hover:text-accent`}>
                         {point.figure ? " " : null}
                         {point.claim}
                       </span>
@@ -143,7 +144,7 @@ export function LandingHero({
                         <li key={source.href}>
                           <a
                             href={source.href}
-                            className="inline-block py-1 text-ink underline decoration-1 underline-offset-[3px] transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-accent"
+                            className={`inline-block py-1 text-ink underline decoration-1 underline-offset-[3px] transition-colors ${EASE} hover:text-accent`}
                           >
                             {source.label}
                             <span aria-hidden="true"> ↗</span>
