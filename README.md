@@ -75,7 +75,7 @@ buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
 The wordmark (`Wordmark`: the CR mark, `public/brand/cr-mark.png`, and the
 name beside it on two lines, "Clinton Jay / Ramonida.") heads the rail, the
 phone bar and the menu's bar, and links home; the mark inverts in the dark
-theme. Under it in the bars is the breadcrumb, set in to the name. The name
+theme. Under it in the bars is the breadcrumb, flush with the mark. The name
 and every hero title end on a full stop, drawn rather than written into the
 content.
 

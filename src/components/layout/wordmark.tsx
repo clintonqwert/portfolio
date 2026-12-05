@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 
 const SIZE = {
   /** The phone and tablet bar, and the menu's bar. */
-  bar: { mark: "h-[30px]", text: "text-sm leading-[15px]", indent: "pl-[48px]" },
+  bar: { mark: "h-[30px]", text: "text-sm leading-[15px]" },
   /** The head of the desktop rail. */
-  rail: { mark: "h-[36px]", text: "text-base leading-[18px]", indent: "pl-[55px]" },
+  rail: { mark: "h-[36px]", text: "text-base leading-[18px]" },
 } as const;
 
 /**
@@ -16,9 +16,9 @@ const SIZE = {
  * name (owner, 2026-12-05). One link home: the name is its accessible text,
  * the mark is decorative.
  *
- * `below` sits under the name, set in to the name's edge rather than the
- * mark's: the bar's breadcrumb. It is outside the link, since it holds links
- * of its own.
+ * `below` sits under the mark and the name, flush with the mark's left
+ * edge (owner, 2026-12-05): the bar's breadcrumb. It is outside the link,
+ * since it holds links of its own.
  */
 export function Wordmark({
   name,
@@ -50,7 +50,7 @@ export function Wordmark({
           </span>
         </span>
       </Link>
-      {below ? <div className={cn("mt-1", s.indent)}>{below}</div> : null}
+      {below ? <div className="mt-1">{below}</div> : null}
     </div>
   );
 }

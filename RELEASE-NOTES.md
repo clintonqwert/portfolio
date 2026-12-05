@@ -78,7 +78,7 @@ shipped them, newest first.
   outlined one beside it.
 - **The CR mark is on the site,** as a wordmark with the name beside it on
   two lines ("Clinton Jay / Ramonida."): at the head of the rail, and in the
-  phone bar and the menu's bar with the breadcrumb under the name. It links
+  phone bar and the menu's bar with the breadcrumb under it. It links
   home and inverts in the dark theme. The rail's profile card leads with the
   role now the name is above it, and its large portrait starts at 58rem
   (928px), where the rail has the room. The bar is 71px (`--bar-height`),
