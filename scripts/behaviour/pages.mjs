@@ -114,12 +114,12 @@ export async function run() {
     check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
   }
 
-  // ── a phone's first line, the same on every page ────────────────────────
+  // ── a phone's and a tablet's first line, the same on every page ─────────
   // 40px under the bar: the overview's portrait and every page's kicker.
-  {
+  for (const [width, height] of [[390, 844], [820, 1180]]) {
     const tops = [];
     for (const path of ROUTES) {
-      const page = await open(path, { width: 390, height: 844 });
+      const page = await open(path, { width, height });
       tops.push(
         await page.evaluate(async () => {
           // Measured at rest: the kicker rises into place, and the loops
@@ -148,7 +148,7 @@ export async function run() {
     }
     check(
       tops.every((t) => t !== null && t === tops[0]),
-      `at 390px every page's first line starts the same distance under the bar (${tops.join(", ")}px)`,
+      `at ${width}x${height} every page's first line starts the same distance under the bar (${tops.join(", ")}px)`,
     );
   }
   // ── a case study's tall capture on a phone ─────────────────────────────

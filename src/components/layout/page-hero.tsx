@@ -49,8 +49,9 @@ export function PageHero({
 }) {
   return (
     <section id="top" aria-labelledby="page-title" className={cn("hero", media ? "hero-fit" : "")}>
-      {/* pt-10 with no centring below md: every page's first line sits 40px
-          under the phone bar, the same on every page (owner, 2026-12-05). */}
+      {/* pt-10 with no centring below lg: every page's first line sits 40px
+          under the bar on a phone or a tablet, the same on every page
+          (owner, 2026-12-05). From lg the argument centres, as before. */}
       <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8">
         {/* Desktop only: below lg the bar's second line is the breadcrumb. */}
         <nav aria-label="Breadcrumb" className="enter hidden lg:block">
@@ -83,7 +84,7 @@ export function PageHero({
             headline pinned to the top and a gap at the bottom. */}
         <div
           className={cn(
-            "hero-grid grid gap-x-12 gap-y-10 md:my-auto lg:pt-12",
+            "hero-grid grid gap-x-12 gap-y-10 lg:my-auto lg:pt-12",
             media ? "xl:grid-cols-12 xl:items-center" : "",
           )}
         >
@@ -100,7 +101,12 @@ export function PageHero({
 
             {/* One span per word, so each can rise a beat after the last
                 (.hero-word). The heading is named from the plain title, so
-                assistive tech reads the sentence, not a list of words. */}
+                assistive tech reads the sentence, not a list of words.
+                Every title ends on a full stop, as the name and the
+                overview's headline do: the site's one piece of punctuation
+                as identity (owner, 2026-12-05). It is drawn, not in the
+                content, so a title's own text and search snippets are
+                unchanged. */}
             <h1
               id="page-title"
               aria-label={title}
@@ -119,6 +125,7 @@ export function PageHero({
                     style={{ "--w": i } as React.CSSProperties}
                   >
                     {word}
+                    {i === words.length - 1 && !/[.!?]$/.test(word) ? "." : null}
                   </span>
                   {i < words.length - 1 ? " " : null}
                 </span>

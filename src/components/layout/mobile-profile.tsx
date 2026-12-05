@@ -28,7 +28,7 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
   return (
     <section
       aria-label="Profile"
-      className="flex flex-col items-center text-center md:flex-row md:gap-6 md:text-left"
+      className="flex flex-col items-center text-center md:flex-row md:items-start md:gap-6 md:text-left"
     >
       <Image
         src={profile.portrait.src}

@@ -44,7 +44,7 @@
     type role .display .display-tight .label .meta .figure-value .figure-label
               How text is set — family, size, case, tracking, leading.
 
-    media     .portrait
+    media     .portrait .brand-mark
               Sizing for an image whose frame is part of the design.
 
   Two rules that keep it honest:
@@ -476,7 +476,8 @@
     sits directly under the portrait in both layouts.
 
     One grid, two arrangements, by the height the rail has. Shorter than
-    56.25rem (900px at the default font), the portrait is a 64px square with
+    58rem (928px at the default font; the CR mark above it needs 36px of
+    the slack 900px had), the portrait is a 64px square with
     the toggle under it and the name beside both, the layout the phone menu
     uses, which gives the nav and the footer their height. Taller, the
     portrait is the rail's full width, 204px square, with the name under it
@@ -511,7 +512,13 @@
     grid-area: toggle;
   }
 
-  @media (height >= 56.25rem) {
+  /* The CR mark (BrandMark) is ink on paper; in the dark theme it inverts
+     to paper on ink, as an ink chip does, so it still reads as the block. */
+  [data-theme="dark"] .brand-mark {
+    filter: invert(1);
+  }
+
+  @media (height >= 58rem) {
     .profile-card {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas:

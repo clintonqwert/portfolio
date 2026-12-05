@@ -74,7 +74,7 @@ export default async function OpengraphImage() {
               color: INK,
             }}
           >
-            {NAME}
+            {`${NAME}.`}
           </div>
           <div
             style={{

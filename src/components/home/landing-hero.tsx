@@ -42,12 +42,12 @@ export function LandingHero({
 }) {
   return (
     <section id="top" aria-labelledby="page-title" className="hero">
-      {/* pt-10 with no centring below md: every page's first line sits 40px
-          under the phone bar, the overview's portrait and a case study's
-          kicker alike (owner, 2026-12-05). From md the argument centres in
-          the height it has, as before. */}
+      {/* pt-10 with no centring below lg: every page's first line sits 40px
+          under the bar on a phone or a tablet, the overview's portrait and a
+          case study's kicker alike (owner, 2026-12-05). From lg the argument
+          centres in the height it has, as before. */}
       <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8 lg:short:pb-5 lg:short:pt-5">
-        <div className="flex flex-col md:my-auto lg:pt-12 lg:short:pt-2">
+        <div className="flex flex-col lg:my-auto lg:pt-12 lg:short:pt-2">
           {/* Below lg: the profile, then the skills strip as its rule (the
               strip is ordered up to it), then the headline. */}
           {profile ? <div className="order-first lg:hidden">{profile}</div> : null}

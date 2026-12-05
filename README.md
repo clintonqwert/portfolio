@@ -65,14 +65,19 @@ with its number. Every page sits beside it in `<main>`, which takes the
 scroll at ≥1024px so the rail never moves.
 
 The portrait is always square, with the theme toggle directly under it:
-full width on a tall screen (from 56.25rem), the name under it and the
+full width on a tall screen (from 58rem), the name under it and the
 toggle beside the name; a 64px avatar on a shorter one, the toggle under it
 and the name beside both. The footer has the availability (a status label
 and the roles), the résumé and the contacts. The résumé download is in
 the accent everywhere on the site, and the contacts are the same four icon
 buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
 
-Below 1024px the rail becomes a sticky bar in the page's gutter: the name,
+The CR mark (`BrandMark`, `public/brand/cr-mark.png`) heads the rail as the
+home link and leads the phone bar; it inverts in the dark theme. The name and
+every hero title end on a full stop, drawn rather than written into the
+content.
+
+Below 1024px the rail becomes a sticky bar in the page's gutter: the logo, the name,
 with the breadcrumb under it (the pages drop their own below 1024px), and a
 **Menu** button. Menu opens the rail's own list as a full-screen sheet (a
 modal `<dialog>`, so focus stays in it and Esc closes it) with 44px rows,
@@ -84,7 +89,8 @@ strip is its rule. The bar has the name, so the card leaves it out, and the
 headline says what the work is rather than repeating the title. The menu's
 contacts are the same icon buttons.
 
-On a phone every page's first line sits 40px under the bar, heroes are only
+On a phone or a tablet every page's first line sits 40px under the bar (the
+hero centres only from lg). On a phone, heroes are only
 as tall as their content, and there is no scroll cue. On a tablet the cue
 stays, and a hero with a shot fits one screen: the shot takes the height
 left, cropped from its top, and goes under 8rem. On a tablet on its side

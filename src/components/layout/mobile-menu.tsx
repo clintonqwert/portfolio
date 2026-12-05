@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { BarCrumbs, RailNav } from "@/components/layout/rail-nav";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { Icon } from "@/components/ui/icons";
 import { CONTROL_LABEL, RING_CONTROL } from "@/components/ui/recipes";
 import { media } from "@/lib/design-tokens";
@@ -73,13 +74,22 @@ export function MobileMenu({
           as the headline under it. min-h-[56px] is shared with the sheet's own
           bar, so Close lands exactly where Menu was. */}
       <div className="sheet flex min-h-[56px] items-center justify-between gap-3 py-2">
-        <div className="min-w-0">
-          <Link href="/" className="block truncate no-underline">
-            <span className={cn(NAME_TEXT, "text-rail-ink")}>
-              {name}
-            </span>
+        <div className="flex min-w-0 items-center gap-3">
+          {/* The logo goes home too. The name beside it is the named link,
+              so this one is left out of the tab order and the a11y tree
+              rather than announced twice. */}
+          <Link href="/" tabIndex={-1} aria-hidden="true" className="shrink-0">
+            <BrandMark className="h-8" />
           </Link>
-          <BarCrumbs links={links} />
+          <div className="min-w-0">
+            <Link href="/" className="block truncate no-underline">
+              <span className={cn(NAME_TEXT, "text-rail-ink")}>
+                {name}
+                <span aria-hidden="true">.</span>
+              </span>
+            </Link>
+            <BarCrumbs links={links} />
+          </div>
         </div>
         <button
           type="button"
@@ -111,8 +121,12 @@ export function MobileMenu({
       >
         <div className="flex min-h-full flex-col">
           <div className="sheet sticky top-0 z-10 flex min-h-[56px] items-center justify-between gap-3 border-b border-rail-line bg-rail py-2">
-            <span className={NAME_TEXT}>
-              {name}
+            <span className="flex min-w-0 items-center gap-3">
+              <BrandMark className="h-8" />
+              <span className={cn(NAME_TEXT, "truncate")}>
+                {name}
+                <span aria-hidden="true">.</span>
+              </span>
             </span>
             <button
               type="button"

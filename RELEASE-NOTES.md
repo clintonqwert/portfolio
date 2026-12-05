@@ -76,6 +76,16 @@ shipped them, newest first.
 - **Every résumé link is the orange button,** in the hero, the contact block
   and every page's close too; in the hero, "View selected work" is the
   outlined one beside it.
+- **The CR mark is on the site:** at the head of the rail as the home
+  link, and before the name in the phone bar and the menu's bar. It inverts
+  in the dark theme. The rail's large portrait starts at 58rem (928px), so
+  the mark fits a 900px window.
+- **Every name and hero title ends on a full stop,** as the rail's name and
+  the overview's headline did: the phone bar, the menu, every page's title
+  and the social card. Drawn, so the titles' text and search snippets are
+  unchanged.
+- **Tablets start every hero where phones do,** 40px under the bar; the
+  argument centres in the screen only from lg.
 - **The rail's theme toggle sits directly under the portrait,** beside the
   name on a tall screen and under the avatar on a short one: one grid,
   two arrangements.
