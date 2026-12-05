@@ -23,14 +23,25 @@ shipped them, newest first.
   its right, and the rail still fits a 1366×768 window.
 - **The overview's headline is in capitals,** like every other page's hero
   (owner, 2026-12-05). PRODUCT.md records the change.
+- **The résumé button is in the accent,** in the rail, the phone menu and
+  the phone profile, so it reads as an action and not as a nav row.
 - **The phone has a menu.** The strip of ten pills that scrolled sideways
-  under the bar is gone. The bar names the current page with its number and
-  has a labelled Menu button, which opens the rail's own list as a
-  full-screen sheet with 44px rows, the profile, the résumé, the theme
-  toggle and the contacts. The sheet is a modal `<dialog>`: focus stays in
-  it, Esc closes it, the page under it stops scrolling, and choosing a page
-  closes it. `check:behaviour` covers the bar's page number, the sheet's
-  pill, Esc and navigation from the sheet.
+  under the bar is gone. The bar, in the page's gutter, has the name with
+  the breadcrumb under it, and a labelled Menu button; the pages drop their
+  own breadcrumb below 1024px. Menu opens the rail's own list as a
+  full-screen sheet with 44px rows, the portrait and role with an icon-only
+  theme toggle beside them, then the résumé and contacts. The sheet is a
+  modal `<dialog>`: focus stays in it, Esc closes it, the page under it
+  stops scrolling, and choosing a page closes it.
+- **The overview's phone profile is centred** (portrait, role, place,
+  availability, contacts, then the résumé), as profile headers are set at
+  compact width. The name moved to the bar, and the hero's own résumé
+  button shows only on a desktop, so a phone offers it once.
+- **No scroll cue on phones.** It stays on tablets and desktops.
+  `check:behaviour` holds it absent at five phone sizes, upright and on
+  their side, and present then gone on scroll at ten tablet sizes. It also
+  covers the bar's breadcrumb, the sheet's pill, Esc and navigation from
+  the sheet.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track

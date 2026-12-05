@@ -24,7 +24,7 @@
     surface   .panel .chip .rail .work-shot-frame
               Things with a visible edge. They own background, rule and radius.
 
-    layout    .flow .datagrid .marquee .sheet
+    layout    .flow .datagrid .marquee .menu-sheet
               Things that arrange children. They own grid, columns and gap.
 
     type role .display .display-tight .label .meta .figure-value .figure-label
@@ -687,16 +687,16 @@
     the one motion and the answer to a tap, and not at all under reduced
     motion.
   */
-  html:has(dialog.sheet[open]) {
+  html:has(dialog.menu-sheet[open]) {
     overflow: hidden;
   }
 
-  .sheet::backdrop {
+  .menu-sheet::backdrop {
     background-color: var(--color-rail);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .sheet[open] {
+    .menu-sheet[open] {
       animation: sheet-in var(--duration-fast) var(--ease-out-quart);
     }
   }

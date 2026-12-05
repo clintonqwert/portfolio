@@ -11,8 +11,9 @@
  * It also says where you are. On every route the rail marks one page, with
  * the number that page's hero carries, and its rows hold still from page to
  * page: the current link's first letter once grew 2px, and every row under
- * it moved on each click. On a phone the bar names the current page, and its
- * Menu opens the same list as a modal sheet that closes on Esc or on a page.
+ * it moved on each click. On a phone the bar's breadcrumb names the current
+ * page in place of the page's own, and its Menu opens the same list as a
+ * modal sheet that closes on Esc or on a page.
  */
 import { ROUTES, becomes, check, open } from "./harness.mjs";
 
@@ -56,16 +57,34 @@ export async function run() {
   check(heights.size === 1, `the rail's rows hold still from page to page (${[...heights].join(", ")}px)`);
 
   // ── where you are, on a phone ────────────────────────────────────────────
-  // The bar names the current page with the number its hero carries.
+  // The bar's second line is the breadcrumb, ending on the page the rail
+  // marks; the page's own breadcrumb is hidden below lg, since the bar says
+  // it. At 1440 it is the other way round: the page's trail shows.
   for (const path of ROUTES) {
-    const page = await open(path, { width: 375, height: 800 });
-    const r = await page.evaluate(() => ({
-      bar: document.querySelector("header [data-current-page] [data-index]")?.textContent.trim() ?? null,
-      hero: document.querySelector("#top .chip")?.textContent.trim() ?? null,
-    }));
-    const ok = path === "/" ? r.bar !== null : r.bar !== null && r.bar === r.hero;
-    check(ok, `${path} at 375px: the bar names the page, numbered ${r.bar}${path === "/" ? "" : ` (hero ${r.hero})`}`);
-    await page.close();
+    const r = {};
+    for (const [width, height] of [[375, 800], [1440, 900]]) {
+      const page = await open(path, { width, height });
+      r[width] = await page.evaluate(() => {
+        const marked = document.querySelector('.rail [aria-current="page"]');
+        const index = marked?.querySelector("[data-index]")?.textContent ?? "";
+        const pageCrumbs = document.querySelector('#top nav[aria-label="Breadcrumb"]');
+        const barCrumbs = document.querySelector("header [data-bar-crumbs]");
+        return {
+          page: marked ? marked.textContent.replace(index, "").trim() : null,
+          bar: barCrumbs?.querySelector('[aria-current="page"]')?.textContent.trim() ?? null,
+          barShown: barCrumbs !== null && barCrumbs.getBoundingClientRect().height > 0,
+          pageShown: pageCrumbs !== null && getComputedStyle(pageCrumbs).display !== "none",
+        };
+      });
+      await page.close();
+    }
+    const phone = r[375];
+    // The overview has no page breadcrumb at all; every other page has one.
+    const desk = path === "/" ? true : r[1440].pageShown;
+    check(
+      phone.barShown && phone.bar !== null && phone.bar === phone.page && !phone.pageShown && desk,
+      `${path}: the bar's breadcrumb ends on ${phone.bar} (rail ${phone.page}); the page's own shows only on a desktop (375 ${phone.pageShown}, 1440 ${r[1440].pageShown})`,
+    );
   }
 
   // ── the phone's menu ─────────────────────────────────────────────────────

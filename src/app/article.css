@@ -181,6 +181,19 @@
   }
 
   /*
+    Phones go without it (owner, 2026-12-05): on a phone, scrolling is what
+    a page is for, and the cue held over the hero's foot covered its buttons
+    on the overview. Tablets keep it, since a tablet page can look finished
+    at the fold. A phone is under md wide, or under 30rem tall, which is a
+    phone on its side; a tablet on its side is still over 700px tall.
+  */
+  @media (width < theme(--breakpoint-md)), (height < 30rem) {
+    .scroll-cue-dock {
+      display: none;
+    }
+  }
+
+  /*
     A borderless square of paper behind it (owner, 2026-10-31): where the
     hero runs past the screen and the cue holds over content, it covers that
     content cleanly instead of tangling with it, and where it rests on empty

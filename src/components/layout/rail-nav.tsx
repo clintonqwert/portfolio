@@ -28,25 +28,46 @@ export function RailNav({
 }
 
 /**
- * The page you are on, as the phone bar states it: its number and its name,
- * the same pair the hero carries. NN/g's mobile testing found navigation
- * hidden behind a menu is found less often than visible navigation, so the
- * bar keeps where you are in view and the menu holds the rest.
+ * The breadcrumb, as the phone bar's second line under the name: the page's
+ * group, when it has one, then the page. The name above it already links
+ * home, so the trail starts below the overview. It is drawn from the rail's
+ * own list, the same nesting the sheet shows, and it replaces the pages' own
+ * breadcrumb below lg, which would only say it again.
  */
-export function CurrentPage({ links }: { links: NavEntry[] }) {
+export function BarCrumbs({ links }: { links: NavEntry[] }) {
   const pathname = usePathname();
-  const page = links.find(
-    (l): l is NavEntry & { href: string; index: string } =>
-      l.href === pathname && Boolean(l.index),
-  );
+  const at = links.findIndex((l) => l.href === pathname);
+  const page = links[at];
   if (!page) return null;
+  const trail: { label: string; href?: string }[] = [];
+  if (page.kind === "link" && page.indent) {
+    const parent = links.slice(0, at).findLast((l) => l.kind === "heading");
+    if (parent) trail.push({ label: parent.label, href: parent.href });
+  }
+  trail.push({ label: page.label });
+
   return (
-    <p data-current-page className="mt-0.5 flex items-baseline gap-2 truncate text-rail-muted">
-      <span data-index className="meta leading-none">{page.index}</span>
-      <span className="font-display text-3xs font-medium uppercase leading-none tracking-[0.08em]">
-        {page.label}
-      </span>
-    </p>
+    <nav aria-label="Breadcrumb" data-bar-crumbs className="mt-0.5 min-w-0">
+      <ol className="flex items-center gap-1.5 truncate font-display text-3xs font-medium uppercase leading-4 tracking-[0.08em] text-rail-muted">
+        {trail.map((crumb, i) => {
+          const last = i === trail.length - 1;
+          return (
+            <li key={crumb.label} className="flex min-w-0 items-center gap-1.5">
+              {crumb.href && !last ? (
+                <Link href={crumb.href} className="truncate no-underline hover:text-rail-ink">
+                  {crumb.label}
+                </Link>
+              ) : (
+                <span aria-current={last ? "page" : undefined} className={`truncate ${last ? "text-rail-ink" : ""}`}>
+                  {crumb.label}
+                </span>
+              )}
+              {!last ? <span aria-hidden="true">/</span> : null}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 

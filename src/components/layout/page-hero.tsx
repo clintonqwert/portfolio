@@ -50,7 +50,8 @@ export function PageHero({
   return (
     <section id="top" aria-labelledby="page-title" className="hero">
       <div className="sheet flex flex-1 flex-col pb-6 pt-6 lg:pb-8 lg:pt-8">
-        <nav aria-label="Breadcrumb" className="enter">
+        {/* Desktop only: below lg the bar's second line is the breadcrumb. */}
+        <nav aria-label="Breadcrumb" className="enter hidden lg:block">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 label text-faint">
             {trail.map((crumb, i) => {
               const last = i === trail.length - 1;

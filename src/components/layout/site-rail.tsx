@@ -4,6 +4,7 @@ import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ProfileCard } from "@/components/layout/profile-card";
 import { Availability, ContactLinks } from "@/components/layout/profile-details";
 import { RailNav } from "@/components/layout/rail-nav";
+import { ResumeButton } from "@/components/layout/resume-button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 import type { NavEntry } from "@/lib/content/navigation";
@@ -39,14 +40,7 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
         <div className="border-t border-rail-line pt-3">
           <Availability className="mb-3" />
 
-          <a
-            href={RESUME.href}
-            download
-            className="chip flex items-center justify-between gap-2 px-3 py-2 font-display text-xs font-semibold uppercase tracking-[0.08em] no-underline outline-offset-2 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:opacity-80"
-          >
-            Résumé
-            <span aria-hidden="true">↓</span>
-          </a>
+          <ResumeButton href={RESUME.href} />
 
           <div className="mt-2">
             <ContactLinks layout="grid" />
@@ -63,17 +57,7 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
           footer={
             <>
               <Availability className="mb-3" />
-              <div className="flex items-stretch gap-2">
-                <a
-                  href={RESUME.href}
-                  download
-                  className="chip flex flex-1 items-center justify-between gap-2 px-3 py-3 font-display text-sm font-semibold uppercase tracking-[0.08em] no-underline outline-offset-2"
-                >
-                  Résumé
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <ThemeToggle />
-              </div>
+              <ResumeButton href={RESUME.href} className="py-3 text-sm" />
               <div className="mt-2">
                 <ContactLinks layout="grid" />
               </div>
@@ -85,10 +69,14 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
   );
 }
 
-/** The profile at the top of the phone's sheet: the portrait beside the name. */
+/**
+ * The profile at the top of the phone's sheet: the portrait, the role and
+ * where, and the theme toggle on the right, icon only. The name is not
+ * repeated: the sheet's bar, right above, already says it.
+ */
 function SheetProfile() {
   return (
-    <div className="flex items-center gap-4 px-4 pt-5">
+    <div className="sheet flex items-center gap-4 pt-5">
       <Image
         src={PORTRAIT.src}
         alt={PORTRAIT.alt}
@@ -99,16 +87,13 @@ function SheetProfile() {
         // never opens it never fetches the portrait.
         className="size-[72px] shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
-      <div className="min-w-0">
-        <p className="font-display text-base font-semibold uppercase leading-tight tracking-[0.02em] text-rail-ink">
-          {NAME}
-          <span aria-hidden="true">.</span>
-        </p>
-        <p className="mt-1 font-display text-3xs uppercase leading-snug tracking-[0.08em] text-rail-muted">
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-rail-ink">
           {ROLE_TITLE}
         </p>
         <p className="mt-1 meta text-rail-muted">{LOCATION_SHORT}</p>
       </div>
+      <ThemeToggle iconOnly className="shrink-0 self-start" />
     </div>
   );
 }

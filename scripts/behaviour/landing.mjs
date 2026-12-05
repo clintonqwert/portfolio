@@ -110,12 +110,13 @@ export async function run() {
         return {
           shown: card !== null && getComputedStyle(card).display !== "none",
           portrait: img !== null && img.getBoundingClientRect().width > 0,
-          links: card ? card.querySelectorAll("a[href]").length : 0,
+          links: card ? card.querySelectorAll("a[href]:not([download])").length : 0,
+          resume: card?.querySelector("a[download]") !== null,
         };
       });
       check(
-        profile.shown && profile.portrait && profile.links === 4,
-        `stacked overview (${at}) shows the profile: portrait and ${profile.links} contact links`,
+        profile.shown && profile.portrait && profile.links === 4 && profile.resume,
+        `stacked overview (${at}) shows the profile: portrait, ${profile.links} contact links${profile.resume ? " and the résumé" : ", no résumé"}`,
       );
       const shots = await page.evaluate(() => ({
         windows: [...document.querySelectorAll("img.work-shot-window")].filter((i) => i.offsetParent !== null).length,

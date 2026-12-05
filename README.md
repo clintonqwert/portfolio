@@ -64,11 +64,16 @@ contacts. Its labels are capitals, and the page you are on is an ink pill
 with its number. Every page sits beside it in `<main>`, which takes the
 scroll at ≥1024px so the rail never moves.
 
-Below 1024px the rail becomes a sticky bar: the name, the current page's
-number and name, and a **Menu** button. Menu opens the rail's own list as a
-full-screen sheet (a modal `<dialog>`, so focus stays in it and Esc closes
-it), with taller rows, the profile, the résumé, the theme toggle and the
-contacts.
+The résumé download is in the accent, apart from the nav.
+
+Below 1024px the rail becomes a sticky bar in the page's gutter: the name,
+with the breadcrumb under it (the pages drop their own below 1024px), and a
+**Menu** button. Menu opens the rail's own list as a full-screen sheet (a
+modal `<dialog>`, so focus stays in it and Esc closes it) with 44px rows,
+the portrait, role and an icon-only theme toggle at the top, and the résumé
+and contacts at the foot. On the overview a centred profile card (portrait,
+role, availability, contacts, résumé) sits above the hero; the name is in
+the bar. The scroll cue shows on tablets and desktops but not on phones.
 
 ### The landing page
 

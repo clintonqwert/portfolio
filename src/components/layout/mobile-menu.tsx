@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { CurrentPage, RailNav } from "@/components/layout/rail-nav";
+import { BarCrumbs, RailNav } from "@/components/layout/rail-nav";
 import type { NavEntry } from "@/lib/content/navigation";
 
 const EASE = "duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]";
@@ -24,7 +24,9 @@ const RING =
  * best phone navigation combines a visible part with a menu, and that the
  * menu's trigger should say "Menu". So the bar keeps the name and the
  * current page in view, and the sheet holds the whole list, the same one the
- * desktop rail shows, with the profile, résumé, theme and contacts.
+ * desktop rail shows, with the profile, theme toggle, résumé and contacts.
+ * The bar's second line is the breadcrumb, so the pages drop their own
+ * below lg rather than saying it twice.
  *
  * The sheet is a modal <dialog>: showModal() gives it the focus trap, Esc to
  * close and an inert page behind it, which a hand-built overlay would have
@@ -67,14 +69,17 @@ export function MobileMenu({
 
   return (
     <>
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+      {/* The page's own gutter (.sheet), so the name starts on the same line
+          as the headline under it. min-h-14 is shared with the sheet's own
+          bar, so Close lands exactly where Menu was. */}
+      <div className="sheet flex min-h-14 items-center justify-between gap-3 py-2">
         <div className="min-w-0">
           <Link href="/" className="block truncate no-underline">
             <span className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-rail-ink">
               {name}
             </span>
           </Link>
-          <CurrentPage links={links} />
+          <BarCrumbs links={links} />
         </div>
         <button
           type="button"
@@ -102,10 +107,10 @@ export function MobileMenu({
         onClick={(e) => {
           if ((e.target as Element).closest("a")) close();
         }}
-        className="sheet m-0 h-dvh max-h-none w-full max-w-none bg-rail p-0 text-rail-ink lg:hidden"
+        className="menu-sheet m-0 h-dvh max-h-none w-full max-w-none bg-rail p-0 text-rail-ink lg:hidden"
       >
         <div className="flex min-h-full flex-col">
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-rail-line bg-rail px-4 py-2.5">
+          <div className="sheet sticky top-0 z-10 flex min-h-14 items-center justify-between gap-3 border-b border-rail-line bg-rail py-2">
             <span className="font-display text-sm font-semibold uppercase tracking-[0.04em]">
               {name}
             </span>
@@ -121,11 +126,15 @@ export function MobileMenu({
 
           {profile}
 
-          <nav aria-label="Sections" className="mx-4 mt-5 border-t border-rail-line pt-3">
-            <RailNav links={links} variant="sheet" />
+          <nav aria-label="Sections" className="sheet mt-5">
+            <div className="border-t border-rail-line pt-3">
+              <RailNav links={links} variant="sheet" />
+            </div>
           </nav>
 
-          <div className="mx-4 mt-auto border-t border-rail-line pb-6 pt-4">{footer}</div>
+          <div className="sheet mt-auto pb-6">
+            <div className="border-t border-rail-line pt-4">{footer}</div>
+          </div>
         </div>
       </dialog>
     </>

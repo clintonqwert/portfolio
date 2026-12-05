@@ -87,7 +87,9 @@ export function LandingHero({
             <a
               href={resume.href}
               download
-              className="inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-ink"
+              // Desktop only: below lg the profile above the hero carries the
+              // résumé, in the accent, so the page offers it once.
+              className="hidden items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline lg:inline-flex transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-ink"
             >
               Download résumé
               <span className="text-faint">PDF, {resume.size}</span>

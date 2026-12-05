@@ -34,30 +34,35 @@ const LINKS = [
  * four full addresses (four rows) down to two and helped it fit a 768px
  * window without scrolling (2026-10-31). Each link's name starts with its
  * label and carries the full address (Label in Name), and hovering shows it.
- * `wrap` flows the full addresses across a phone's width.
+ * `wrap` flows the full addresses across a phone's width. `row` is the
+ * phone profile's: the same short labels in one centred line.
  *
  * py-2 is a floor, not a rhythm choice, in both: it keeps each link above the
  * 24px WCAG 2.2 target-size minimum at this type size. A spacing sweep once
  * took it to py-1 — 23.3px — and only Lighthouse caught it.
  */
-export function ContactLinks({ layout }: { layout: "grid" | "wrap" }) {
-  const grid = layout === "grid";
+export function ContactLinks({ layout }: { layout: "grid" | "wrap" | "row" }) {
+  const shortLabels = layout !== "wrap";
   return (
     <ul
       className={cn(
         "font-mono text-3xs",
-        grid ? "grid grid-cols-2 gap-x-3" : "flex flex-wrap gap-x-5",
+        layout === "grid"
+          ? "grid grid-cols-2 gap-x-3"
+          : layout === "row"
+            ? "flex flex-wrap justify-center gap-x-5"
+            : "flex flex-wrap gap-x-5",
       )}
     >
       {LINKS.map(([href, address, short]) => (
         <li key={href} className="min-w-0">
           <a
             href={href}
-            aria-label={grid && short !== address ? `${short} ${address}` : undefined}
-            title={grid ? address : undefined}
+            aria-label={shortLabels && short !== address ? `${short} ${address}` : undefined}
+            title={shortLabels ? address : undefined}
             className="block truncate py-2 text-rail-muted no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-accent"
           >
-            {grid ? short : address}
+            {shortLabels ? short : address}
           </a>
         </li>
       ))}
