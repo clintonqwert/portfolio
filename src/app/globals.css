@@ -247,13 +247,14 @@
 @layer base {
   html {
     /*
-      The mobile top bar's height: 56px of row (min-h-[56px] in MobileMenu)
-      and its 1px rule. It was 89px while the bar had a second row of page
-      pills; the menu replaced that row on 2026-12-05. Every size in the bar
-      is px, so a reader's larger default font does not change it. One
-      number, used by the hero and anchor offsets.
+      The mobile top bar's height, measured: the wordmark's two-line name
+      and the breadcrumb under it (70px with the bar's padding) and its 1px
+      rule. It was 89px while the bar had a second row of page pills; the
+      menu replaced that row on 2026-12-05. Every size in the bar is px, so
+      a reader's larger default font does not change it. One number, used
+      by the hero and anchor offsets.
     */
-    --bar-height: 57px;
+    --bar-height: 71px;
 
     scroll-behavior: smooth;
     /* Anchored sections clear the sticky mobile bar, with a line of air. At
@@ -473,14 +474,15 @@
     The rail's profile: the portrait is always a square, so the whole face
     shows in every window (owner, 2026-12-05). Landscape crops cut it off on
     short screens, an iPad mini on its side among them. The theme toggle
-    sits directly under the portrait in both layouts.
+    sits directly under the portrait in both layouts. The name is in the
+    wordmark above the card.
 
     One grid, two arrangements, by the height the rail has. Shorter than
-    58rem (928px at the default font; the CR mark above it needs 36px of
-    the slack 900px had), the portrait is a 64px square with
-    the toggle under it and the name beside both, the layout the phone menu
+    58rem (928px at the default font; the wordmark above it leaves too
+    little of the slack 900px had), the portrait is a 64px square with
+    the toggle under it and the role beside both, the layout the phone menu
     uses, which gives the nav and the footer their height. Taller, the
-    portrait is the rail's full width, 204px square, with the name under it
+    portrait is the rail's full width, 204px square, with the role under it
     on the left and the toggle on the right: in a monochrome interface the
     photograph is the only colour, and on a tall screen it gets the room. In
     rem, so a reader's larger default font, which grows the rail's text,

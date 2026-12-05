@@ -72,12 +72,14 @@ and the roles), the résumé and the contacts. The résumé download is in
 the accent everywhere on the site, and the contacts are the same four icon
 buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
 
-The CR mark (`BrandMark`, `public/brand/cr-mark.png`) heads the rail as the
-home link and leads the phone bar; it inverts in the dark theme. The name and
-every hero title end on a full stop, drawn rather than written into the
+The wordmark (`Wordmark`: the CR mark, `public/brand/cr-mark.png`, and the
+name beside it on two lines, "Clinton Jay / Ramonida.") heads the rail, the
+phone bar and the menu's bar, and links home; the mark inverts in the dark
+theme. Under it in the bars is the breadcrumb, set in to the name. The name
+and every hero title end on a full stop, drawn rather than written into the
 content.
 
-Below 1024px the rail becomes a sticky bar in the page's gutter: the logo, the name,
+Below 1024px the rail becomes a sticky bar in the page's gutter: the wordmark,
 with the breadcrumb under it (the pages drop their own below 1024px), and a
 **Menu** button. Menu opens the rail's own list as a full-screen sheet (a
 modal `<dialog>`, so focus stays in it and Esc closes it) with 44px rows,

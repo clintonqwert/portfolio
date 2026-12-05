@@ -107,13 +107,14 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
  *
  * In the rail, 5px padding on a 20px line is a 30px row: over the 24px WCAG
  * 2.2 target floor, and short enough to fit a 1366x768 window (32px rows put
- * it 11px over). In the phone's sheet the rows are 40px: well over the
- * target floor, and short enough that the whole menu fits a 375x800 phone.
+ * it 11px over). In the phone's sheet the rows are 38px: well over the
+ * target floor, and short enough that the whole menu, under its two-line
+ * wordmark, fits a 375x800 phone.
  * outline-offset-2 keeps the focus ring off the pill's own ink.
  */
 function rowClass(current: boolean, roomy: boolean) {
   return `group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors ${EASE} ${
-    roomy ? "py-2.5 text-sm" : "py-[5px] text-xs"
+    roomy ? "py-[9px] text-sm" : "py-[5px] text-xs"
   } ${
     current ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink"
   }`;

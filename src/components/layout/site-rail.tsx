@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ProfileCard } from "@/components/layout/profile-card";
@@ -7,7 +6,7 @@ import { Availability, ContactLinks, Location } from "@/components/layout/profil
 import { RailNav } from "@/components/layout/rail-nav";
 import { ResumeButton } from "@/components/layout/resume-button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { BrandMark } from "@/components/ui/brand-mark";
+import { Wordmark } from "@/components/layout/wordmark";
 
 import type { NavEntry } from "@/lib/content/navigation";
 import type { ProfileSummary } from "@/types/content";
@@ -32,10 +31,8 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
           to lose the links at any height. */
         className="rail fixed inset-y-0 left-0 z-[var(--z-rail)] hidden w-[236px] min-h-0 flex-col justify-between overflow-y-auto border-r border-rail-line bg-rail px-4 py-4 lg:flex">
         <div>
-          {/* The logo, at the head of the rail, goes home. */}
-          <Link href="/" aria-label={`${profile.name}, overview`} className="mb-3 inline-flex">
-            <BrandMark className="h-6" />
-          </Link>
+          {/* The logo and the name, at the head of the rail, go home. */}
+          <Wordmark name={profile.name} size="rail" className="mb-4" />
           <ProfileCard profile={profile} />
 
           <nav aria-label="Sections" className="mt-4 border-t border-rail-line pt-3">

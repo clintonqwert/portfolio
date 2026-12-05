@@ -108,7 +108,8 @@ export async function run() {
     const state = () =>
       page.evaluate(() => {
         const sheet = document.querySelector("dialog#site-menu");
-        const marked = [...(sheet?.querySelectorAll('[aria-current="page"]') ?? [])];
+        // The list's mark, not the breadcrumb's: the sheet's bar has one too.
+        const marked = [...(sheet?.querySelectorAll('nav[aria-label="Sections"] [aria-current="page"]') ?? [])];
         return {
           open: sheet?.open ?? null,
           modal: sheet?.matches(":modal") ?? false,
