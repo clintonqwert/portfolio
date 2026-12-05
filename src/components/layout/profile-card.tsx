@@ -37,11 +37,11 @@ export function ProfileCard() {
 
       <div className="mt-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-display text-base font-semibold leading-[1.2] text-rail-ink">
+          <p className="font-display text-base font-semibold uppercase leading-[1.15] tracking-[0.02em] text-rail-ink">
             {NAME}
             <span aria-hidden="true">.</span>
           </p>
-          <p className="mt-0.5 font-display text-2xs leading-snug text-rail-muted">
+          <p className="mt-1 font-display text-3xs uppercase leading-snug tracking-[0.08em] text-rail-muted">
             {ROLE_TITLE}
           </p>
           <p className="mt-0.5 meta text-rail-muted">{LOCATION_SHORT}</p>

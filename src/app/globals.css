@@ -24,7 +24,7 @@
     surface   .panel .chip .rail .work-shot-frame
               Things with a visible edge. They own background, rule and radius.
 
-    layout    .flow .datagrid .marquee .strip
+    layout    .flow .datagrid .marquee .sheet
               Things that arrange children. They own grid, columns and gap.
 
     type role .display .display-tight .label .meta .figure-value .figure-label
@@ -434,11 +434,10 @@
     pages it leads to speak in one voice. A page's kicker (hero and chapter
     bar) wears the same face.
 
-    The face is shared, the capitals are not. The landing's headline is a
-    full sentence, a statement to read, so it stays in sentence case; a
-    secondary hero's title is a page's name, set alone and large, and earns
-    its caps (2026-09-25). Recorded in PRODUCT.md, so neither gets "fixed"
-    back.
+    The capitals are shared too. The landing's headline was kept in
+    sentence case at first, as a statement to read (2026-09-25); the owner
+    set it in capitals on 2026-12-05 so every page's first line speaks in
+    one voice, and the rail's labels with it. Recorded in PRODUCT.md.
   */
   .display-hero {
     font-family: var(--font-display);
@@ -468,30 +467,34 @@
     at the default font), because the slack is what the rail's text leaves,
     and that text grows with a reader's larger default font while a px step
     would not.
+
+    Only the height steps. The width is the rail's, so the photograph fills
+    its column above the nav and the résumé button, rather than a smaller
+    square leaving a gap on its right (2026-12-05). Below the tallest step it
+    is a landscape crop, held to the face by object-top. The first step is
+    96px, not 104: the name in capitals takes two lines, and at 104 the rail
+    was 3px over a 1366x768 window.
   */
   .portrait {
-    width: 104px;
-    height: 104px;
+    width: 100%;
+    height: 96px;
   }
 
   @media (height >= 50rem) {
     .portrait {
-      width: 128px;
       height: 128px;
     }
   }
 
   @media (height >= 56.25rem) {
     .portrait {
-      width: 168px;
       height: 168px;
     }
   }
 
   @media (height >= 65rem) {
     .portrait {
-      width: 203px;
-      height: 203px;
+      height: 204px;
     }
   }
 
@@ -678,30 +681,30 @@
   }
 
   /*
-    The phone bar's row of page links: one line that scrolls sideways, its
-    ends faded so a pill the edge cuts reads as "there is more" rather than
-    as clipped text. The fade is 16px, the list's own px-4, so at either end
-    of the scroll it falls on padding and a pill is only faded while the edge
-    actually crosses it. In px, like px-4, so the two stay equal at any
-    default font size. The scroll padding keeps a pill that keyboard focus
-    scrolls to clear of the fade.
+    The phone's menu sheet (MobileMenu), a modal <dialog> over the whole
+    screen. The page under it stops scrolling while it is open, so a swipe
+    past the end of the list doesn't carry on into the page. It fades in,
+    the one motion and the answer to a tap, and not at all under reduced
+    motion.
   */
-  .strip {
-    scroll-padding-inline: 16px;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 16px,
-      #000 calc(100% - 16px),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 16px,
-      #000 calc(100% - 16px),
-      transparent
-    );
+  html:has(dialog.sheet[open]) {
+    overflow: hidden;
+  }
+
+  .sheet::backdrop {
+    background-color: var(--color-rail);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet[open] {
+      animation: sheet-in var(--duration-fast) var(--ease-out-quart);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
   }
 }
 

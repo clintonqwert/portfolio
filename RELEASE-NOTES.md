@@ -14,17 +14,23 @@ shipped them, newest first.
 
 ## Unreleased
 
-- **The rail is redesigned.** The drop cap and the tracked capitals are
-  gone: every nav label is sentence-case Archivo at 14px, and the current
-  page is an ink pill (the site's `.chip`) with its number reversed inside
-  it. Other rows take the sunk fill on hover, and nothing moves. Nested pages
-  are set in under their heading without the rule, "DriftPilot Studio" is a
-  small caption, and the focus ring sits outside the pill. The name, role,
-  Résumé buttons, theme toggle and the phone strip's pills drop their
-  capitals too, and the rail spells myGarage as the case study does. Rows
-  are 30px, so the rail still fits a 1366×768 window, and `check:behaviour`
-  now checks that the current page is a pill and reads its number from
-  `[data-index]`.
+- **The rail is redesigned.** The drop cap is gone: every nav label is
+  set in capitals, the voice of the hero titles, and the current page is an
+  ink pill (the site's `.chip`) with its number reversed inside it. Other
+  rows take the sunk fill on hover, and nothing moves. Nested pages are set
+  in under their heading without the rule, and the focus ring sits outside
+  the pill. The portrait fills the rail's width instead of leaving a gap on
+  its right, and the rail still fits a 1366×768 window.
+- **The overview's headline is in capitals,** like every other page's hero
+  (owner, 2026-12-05). PRODUCT.md records the change.
+- **The phone has a menu.** The strip of ten pills that scrolled sideways
+  under the bar is gone. The bar names the current page with its number and
+  has a labelled Menu button, which opens the rail's own list as a
+  full-screen sheet with 44px rows, the profile, the résumé, the theme
+  toggle and the contacts. The sheet is a modal `<dialog>`: focus stays in
+  it, Esc closes it, the page under it stops scrolling, and choosing a page
+  closes it. `check:behaviour` covers the bar's page number, the sheet's
+  pill, Esc and navigation from the sheet.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track

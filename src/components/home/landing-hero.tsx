@@ -45,7 +45,7 @@ export function LandingHero({
           <h1
             id="page-title"
             aria-label={headline}
-            className="display-hero max-w-[18ch] text-[clamp(2.5rem,5.2vw,5rem)] leading-[1.02] text-ink"
+            className="display-hero max-w-[18ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-ink"
           >
             {headline.split(" ").map((word, i, words) => (
               <span key={i}>

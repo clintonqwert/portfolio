@@ -60,8 +60,15 @@ client-side data fetching.
 
 The rail carries the profile — avatar, name, role, location, theme toggle — at
 top-left, then navigation, then availability, the résumé download and the
-contacts. Every page sits beside it in `<main>`, which takes the scroll at
-≥1024px so the rail never moves.
+contacts. Its labels are capitals, and the page you are on is an ink pill
+with its number. Every page sits beside it in `<main>`, which takes the
+scroll at ≥1024px so the rail never moves.
+
+Below 1024px the rail becomes a sticky bar: the name, the current page's
+number and name, and a **Menu** button. Menu opens the rail's own list as a
+full-screen sheet (a modal `<dialog>`, so focus stays in it and Esc closes
+it), with taller rows, the profile, the résumé, the theme toggle and the
+contacts.
 
 ### The landing page
 

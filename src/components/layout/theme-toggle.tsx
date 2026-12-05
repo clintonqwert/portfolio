@@ -73,7 +73,7 @@ export function ThemeToggle({
       // fill, the one tinted surface in the rail, and read as a disabled
       // button. Rail tokens because the rail and its bar are the only
       // places it appears.
-      className={`inline-flex cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 font-display text-xs leading-4 font-medium text-rail-muted shadow-[inset_0_0_0_1px_var(--color-rail-line)] transition-[color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-rail-ink hover:shadow-[inset_0_0_0_1px_var(--color-rail-ink)] ${className ?? ""}`}
+      className={`inline-flex cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 font-display text-xs font-medium uppercase leading-4 tracking-[0.08em] text-rail-muted shadow-[inset_0_0_0_1px_var(--color-rail-line)] transition-[color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-rail-ink hover:shadow-[inset_0_0_0_1px_var(--color-rail-ink)] ${className ?? ""}`}
     >
       <svg
         aria-hidden="true"

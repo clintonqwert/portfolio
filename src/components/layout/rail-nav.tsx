@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
 
 import type { NavEntry, NavHeading, NavLink } from "@/lib/content/navigation";
 
@@ -10,23 +9,45 @@ import type { NavEntry, NavHeading, NavLink } from "@/lib/content/navigation";
  * Rail navigation that knows which page you are on.
  *
  * A nav that cannot tell you where you are is a list of links, not
- * navigation. This used to find the current *section* by observing `#hash`
- * targets, from when the site was one long page; every entry has been its own
- * route since, so the observer found nothing and no link was ever marked —
- * including on the case study you had just opened from the overview. The route
- * is the location now, so the route is what is compared.
- *
+ * navigation. The route is the location, so the route is what is compared.
  * The links are real anchors and work before hydration; only the marker
  * needs the pathname.
+ *
+ * `rail` is the desktop sidebar. `sheet` is the same list in the phone's
+ * menu, with taller rows for a thumb: one list, so the two can never
+ * disagree about the pages or their order.
  */
 export function RailNav({
   links,
   variant,
 }: {
   links: NavEntry[];
-  variant: "rail" | "bar";
+  variant: "rail" | "sheet";
 }) {
-  return variant === "bar" ? <BarNav links={links} /> : <RailList links={links} />;
+  return <RailList links={links} roomy={variant === "sheet"} />;
+}
+
+/**
+ * The page you are on, as the phone bar states it: its number and its name,
+ * the same pair the hero carries. NN/g's mobile testing found navigation
+ * hidden behind a menu is found less often than visible navigation, so the
+ * bar keeps where you are in view and the menu holds the rest.
+ */
+export function CurrentPage({ links }: { links: NavEntry[] }) {
+  const pathname = usePathname();
+  const page = links.find(
+    (l): l is NavEntry & { href: string; index: string } =>
+      l.href === pathname && Boolean(l.index),
+  );
+  if (!page) return null;
+  return (
+    <p data-current-page className="mt-0.5 flex items-baseline gap-2 truncate text-rail-muted">
+      <span data-index className="meta leading-none">{page.index}</span>
+      <span className="font-display text-3xs font-medium uppercase leading-none tracking-[0.08em]">
+        {page.label}
+      </span>
+    </p>
+  );
 }
 
 /** A heading and the indented links under it. */
@@ -58,24 +79,27 @@ const EASE = "duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]";
 /**
  * One row of the rail, shared by links and by a heading that is also a page.
  *
- * The page you are on is an ink pill: the row is the site's .chip, its label
- * set semibold, and its number reversed with it. Other rows answer the
- * pointer with the sunk fill and ink text, and nothing moves, so the rows hold
- * still from page to page.
+ * Labels are set in capitals, the voice of every page's hero title. The page
+ * you are on is an ink pill: the row is the site's .chip, its label set
+ * semibold, and its number reversed with it. Other rows answer the pointer
+ * with the sunk fill and ink text, and nothing moves, so the rows hold still
+ * from page to page.
  *
- * 5px padding on a 20px line is a 30px row. The floor is the 24px WCAG 2.2
- * target minimum. A 32px row (py-1.5) put the rail 11px over a 1366x768
- * window, so the rows give back the 2px each.
- * outline-offset-2 keeps the focus ring off the pill's own ink, where an
- * ink ring would vanish.
+ * In the rail, 5px padding on a 20px line is a 30px row: over the 24px WCAG
+ * 2.2 target floor, and short enough to fit a 1366x768 window (32px rows put
+ * it 11px over). In the phone's sheet the rows are 44px, the touch size
+ * Apple and Material both recommend, since nothing there has to fit.
+ * outline-offset-2 keeps the focus ring off the pill's own ink.
  */
-function rowClass(current: boolean) {
-  return `group relative flex items-center gap-2 px-2.5 py-[5px] font-display text-md leading-5 no-underline outline-offset-2 transition-colors ${EASE} ${
+function rowClass(current: boolean, roomy: boolean) {
+  return `group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors ${EASE} ${
+    roomy ? "py-3 text-sm" : "py-[5px] text-xs"
+  } ${
     current ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink"
   }`;
 }
 
-function RailList({ links }: { links: NavEntry[] }) {
+function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
   const pathname = usePathname();
   const isCurrent = (href: string) => href === pathname;
 
@@ -83,7 +107,7 @@ function RailList({ links }: { links: NavEntry[] }) {
     <ul className="space-y-px">
       {grouped(links).map((item) => {
         if (item.kind === "link") {
-          return <RailLink key={item.href} link={item} current={isCurrent(item.href)} />;
+          return <RailLink key={item.href} link={item} current={isCurrent(item.href)} roomy={roomy} />;
         }
 
         const { heading } = item;
@@ -100,13 +124,13 @@ function RailList({ links }: { links: NavEntry[] }) {
               <Link
                 href={heading.href}
                 aria-current={current ? "page" : undefined}
-                className={rowClass(current)}
+                className={rowClass(current, roomy)}
               >
                 {heading.label}
                 {heading.index ? <Index value={heading.index} current={current} /> : null}
               </Link>
             ) : (
-              <span className="block px-2.5 pb-1 pt-1.5 font-display text-2xs font-medium text-rail-muted">
+              <span className="block px-2.5 pb-1 pt-1.5 font-display text-3xs font-medium uppercase tracking-[0.1em] text-rail-muted">
                 {heading.label}
               </span>
             )}
@@ -115,7 +139,7 @@ function RailList({ links }: { links: NavEntry[] }) {
                 on a nested page starts at the indent too. */}
             <ul className="ml-3 mt-px space-y-px">
               {item.links.map((link) => (
-                <RailLink key={link.href} link={link} current={isCurrent(link.href)} />
+                <RailLink key={link.href} link={link} current={isCurrent(link.href)} roomy={roomy} />
               ))}
             </ul>
           </li>
@@ -125,13 +149,21 @@ function RailList({ links }: { links: NavEntry[] }) {
   );
 }
 
-function RailLink({ link, current }: { link: NavLink; current: boolean }) {
+function RailLink({
+  link,
+  current,
+  roomy,
+}: {
+  link: NavLink;
+  current: boolean;
+  roomy: boolean;
+}) {
   return (
     <li>
       <Link
         href={link.href}
         aria-current={current ? "page" : undefined}
-        className={rowClass(current)}
+        className={rowClass(current, roomy)}
       >
         <span className="min-w-0 truncate">{link.label}</span>
         <Index value={link.index} current={current} />
@@ -158,67 +190,5 @@ function Index({ value, current }: { value: string; current: boolean }) {
     >
       {value}
     </span>
-  );
-}
-
-/**
- * The same pages as a strip of pills, for the bar below lg.
- *
- * The strip is wider than a phone, and it used to load scrolled to its start
- * whatever the page: on /history the current pill sat 730px into a 375px
- * strip, so the one thing a nav has to say was off-screen. It now centres the
- * current pill on arrival and on every navigation.
- */
-function BarNav({ links }: { links: NavEntry[] }) {
-  const pathname = usePathname();
-  const strip = useRef<HTMLDivElement>(null);
-  const arrived = useRef(false);
-
-  useEffect(() => {
-    const el = strip.current;
-    if (!el) return;
-    const current = el.querySelector<HTMLElement>('[aria-current="page"]');
-    if (current) {
-      // Measured against the strip (relative, so it is the pill's
-      // offsetParent) rather than with scrollIntoView, which would also
-      // scroll the page under the sticky bar. On arrival it jumps; after
-      // that it slides, unless the reader has asked for less motion.
-      const glide =
-        arrived.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({
-        left: current.offsetLeft - (el.clientWidth - current.offsetWidth) / 2,
-        behavior: glide ? "smooth" : "auto",
-      });
-    }
-    arrived.current = true;
-  }, [pathname]);
-
-  // A heading with no href (e.g. "DriftPilot Studio") is a label with
-  // nothing to open, so it is dropped from the flat strip rather than
-  // rendered as a dead pill.
-  const items = links.filter(
-    (l): l is NavEntry & { href: string } => Boolean(l.href),
-  );
-  return (
-    <div ref={strip} className="strip relative overflow-x-auto">
-      <ul className="flex w-max gap-1 px-4 py-2">
-        {items.map((link) => {
-          const isActive = link.href === pathname;
-          return (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`block whitespace-nowrap px-2.5 py-1.5 font-display text-sm leading-4 no-underline transition-colors ${EASE} ${
-                  isActive ? "chip font-semibold" : "font-medium text-rail-muted hover:text-rail-ink"
-                }`}
-              >
-                {link.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
   );
 }

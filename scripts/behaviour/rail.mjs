@@ -11,9 +11,8 @@
  * It also says where you are. On every route the rail marks one page, with
  * the number that page's hero carries, and its rows hold still from page to
  * page: the current link's first letter once grew 2px, and every row under
- * it moved on each click. On a phone the bar's strip shows the current pill
- * clear of its faded ends; it used to load scrolled to its start, with the
- * current page off-screen on most routes.
+ * it moved on each click. On a phone the bar names the current page, and its
+ * Menu opens the same list as a modal sheet that closes on Esc or on a page.
  */
 import { ROUTES, becomes, check, open } from "./harness.mjs";
 
@@ -57,26 +56,60 @@ export async function run() {
   check(heights.size === 1, `the rail's rows hold still from page to page (${[...heights].join(", ")}px)`);
 
   // ── where you are, on a phone ────────────────────────────────────────────
-  // Waited for rather than read at once: the strip is centred after
-  // hydration, which can land after the load event.
+  // The bar names the current page with the number its hero carries.
   for (const path of ROUTES) {
     const page = await open(path, { width: 375, height: 800 });
-    const inView = () => {
-      const strip = document.querySelector("header .strip");
-      const pill = strip?.querySelector('[aria-current="page"]');
-      if (!strip || !pill) return false;
-      const s = strip.getBoundingClientRect();
-      const p = pill.getBoundingClientRect();
-      // Clear of the 16px fades at either end (1px for rounding).
-      return p.left - s.left >= 15 && s.right - p.right >= 15;
-    };
-    const ok = await becomes(page, inView);
-    const at = await page.evaluate(() => {
-      const strip = document.querySelector("header .strip");
-      const pill = strip?.querySelector('[aria-current="page"]');
-      return pill ? Math.round(pill.getBoundingClientRect().left - strip.getBoundingClientRect().left) : null;
-    });
-    check(ok, `${path} at 375px shows its own pill in the bar (${at === null ? "none marked" : `${at}px in`})`);
+    const r = await page.evaluate(() => ({
+      bar: document.querySelector("header [data-current-page] [data-index]")?.textContent.trim() ?? null,
+      hero: document.querySelector("#top .chip")?.textContent.trim() ?? null,
+    }));
+    const ok = path === "/" ? r.bar !== null : r.bar !== null && r.bar === r.hero;
+    check(ok, `${path} at 375px: the bar names the page, numbered ${r.bar}${path === "/" ? "" : ` (hero ${r.hero})`}`);
+    await page.close();
+  }
+
+  // ── the phone's menu ─────────────────────────────────────────────────────
+  // Menu opens the rail's list as a modal sheet that marks the page you are
+  // on, Esc closes it, and choosing a page goes there and closes it too.
+  {
+    const page = await open("/history", { width: 375, height: 800 });
+    const state = () =>
+      page.evaluate(() => {
+        const sheet = document.querySelector("dialog#site-menu");
+        const marked = [...(sheet?.querySelectorAll('[aria-current="page"]') ?? [])];
+        return {
+          open: sheet?.open ?? null,
+          modal: sheet?.matches(":modal") ?? false,
+          marked: marked.length,
+          pill: marked[0]?.classList.contains("chip") ?? false,
+          expanded: document.querySelector('header button[aria-controls="site-menu"]')?.getAttribute("aria-expanded"),
+          locked: getComputedStyle(document.documentElement).overflow === "hidden",
+        };
+      });
+
+    await page.click('header button[aria-controls="site-menu"]');
+    let s = await state();
+    check(
+      s.open && s.modal && s.marked === 1 && s.pill && s.expanded === "true" && s.locked,
+      `Menu opens a modal sheet with the page as a pill (open ${s.open}, modal ${s.modal}, marked ${s.marked}, expanded ${s.expanded}, page locked ${s.locked})`,
+    );
+
+    await page.keyboard.press("Escape");
+    // aria-expanded follows the dialog's close event through a React render,
+    // so it is waited for too, not read on the same tick.
+    await becomes(
+      page,
+      () =>
+        !document.querySelector("dialog#site-menu")?.open &&
+        document.querySelector('header button[aria-controls="site-menu"]')?.getAttribute("aria-expanded") === "false",
+    );
+    s = await state();
+    check(!s.open && s.expanded === "false" && !s.locked, `Esc closes the sheet and frees the page (open ${s.open}, expanded ${s.expanded})`);
+
+    await page.click('header button[aria-controls="site-menu"]');
+    await page.click('dialog#site-menu a[href="/roadmap"]');
+    const went = await becomes(page, () => location.pathname === "/roadmap" && !document.querySelector("dialog#site-menu")?.open);
+    check(went, `choosing Roadmap in the sheet goes there and closes it (${new URL(page.url()).pathname})`);
     await page.close();
   }
 }

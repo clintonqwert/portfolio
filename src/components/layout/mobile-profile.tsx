@@ -35,11 +35,11 @@ export function MobileProfile() {
             className="size-28 shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
           />
           <div className="min-w-0 pt-0.5">
-            <p className="display text-lg uppercase leading-[1.1] tracking-[0.02em] text-rail-ink">
+            <p className="font-display text-lg font-semibold uppercase leading-[1.1] tracking-[0.02em] text-rail-ink">
               {NAME}
               <span aria-hidden="true">.</span>
             </p>
-            <p className="mt-1.5 font-mono text-3xs uppercase leading-snug tracking-[0.09em] text-rail-ink">
+            <p className="mt-1.5 font-display text-3xs uppercase leading-snug tracking-[0.08em] text-rail-muted">
               {ROLE_TITLE}
             </p>
             <p className="mt-1 meta text-rail-muted">{LOCATION}</p>
