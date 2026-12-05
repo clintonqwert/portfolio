@@ -1,4 +1,11 @@
 @import "tailwindcss";
+
+/*
+  A desktop window that is short for its width (1024x768, an iPad on its
+  side at 1180x820): the overview's hero tightens its spacing so it fits
+  above the scroll cue (owner, 2026-12-05). Used as lg:short:*.
+*/
+@custom-variant short (@media (height < 52rem));
 /*
   Pages — the hero, chapters, scroll cue, chapter bar and figures every
   route is built from, the landing page included — live in their own file. The tokens
@@ -233,13 +240,13 @@
 @layer base {
   html {
     /*
-      The mobile top bar's height: two rows, measured at 375 and 390 wide,
-      where it does not wrap. Every size in the bar is px (the type scale and
-      --spacing both are), so a reader's larger default font does not change
-      it. One number, used by the hero, the scroll cue and anchor offsets,
-      rather than the same 89px typed into each of them.
+      The mobile top bar's height: 56px of row (min-h-[56px] in MobileMenu)
+      and its 1px rule. It was 89px while the bar had a second row of page
+      pills; the menu replaced that row on 2026-12-05. Every size in the bar
+      is px, so a reader's larger default font does not change it. One
+      number, used by the hero and anchor offsets.
     */
-    --bar-height: 89px;
+    --bar-height: 57px;
 
     scroll-behavior: smooth;
     /* Anchored sections clear the sticky mobile bar, with a line of air. At
@@ -704,6 +711,45 @@
   @keyframes sheet-in {
     from {
       opacity: 0;
+    }
+  }
+
+  /*
+    The availability dot: the accent, with a halo, and a slow ring that
+    breathes out from it, so "open to work" reads as live (owner,
+    2026-12-05). The accent here is a signal, not decoration, which is the
+    job PRODUCT.md gives it. Under reduced motion the ring is not drawn and
+    the halo alone remains.
+  */
+  .status-dot {
+    position: relative;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-accent) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: var(--color-accent);
+      animation: status-glow 2.4s var(--ease-out-quart) infinite;
+    }
+  }
+
+  @keyframes status-glow {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(3.2);
     }
   }
 }

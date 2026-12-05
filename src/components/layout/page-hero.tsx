@@ -48,8 +48,10 @@ export function PageHero({
   cueLabel: string;
 }) {
   return (
-    <section id="top" aria-labelledby="page-title" className="hero">
-      <div className="sheet flex flex-1 flex-col pb-6 pt-6 lg:pb-8 lg:pt-8">
+    <section id="top" aria-labelledby="page-title" className={cn("hero", media ? "hero-fit" : "")}>
+      {/* pt-10 with no centring below md: every page's first line sits 40px
+          under the phone bar, the same on every page (owner, 2026-12-05). */}
+      <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8">
         {/* Desktop only: below lg the bar's second line is the breadcrumb. */}
         <nav aria-label="Breadcrumb" className="enter hidden lg:block">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 label text-faint">
@@ -81,7 +83,7 @@ export function PageHero({
             headline pinned to the top and a gap at the bottom. */}
         <div
           className={cn(
-            "my-auto grid gap-x-12 gap-y-10 pt-10 lg:pt-12",
+            "hero-grid grid gap-x-12 gap-y-10 md:my-auto lg:pt-12",
             media ? "xl:grid-cols-12 xl:items-center" : "",
           )}
         >
@@ -133,7 +135,9 @@ export function PageHero({
             ) : null}
           </div>
 
-          {media ? <div className="xl:col-span-6">{media}</div> : null}
+          {/* .hero-media: on a tablet the hero is one screen tall and the
+              shot takes the height that is left (article.css, .hero-fit). */}
+          {media ? <div className="hero-media xl:col-span-6">{media}</div> : null}
 
           {specs.length > 0 ? (
             <dl

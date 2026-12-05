@@ -73,9 +73,6 @@ export default async function HomePage() {
   return (
     <article>
       <JsonLd data={buildPersonJsonLd()} />
-      {/* Phones only: the rail's portrait, role and contacts, which the slim
-          mobile bar has no room for. */}
-      <MobileProfile />
       <ChapterBar kicker="Overview" chapters={chapters} />
 
       <LandingHero
@@ -86,6 +83,7 @@ export default async function HomePage() {
         skills={skills}
         resume={RESUME}
         workId={workRef.id}
+        profile={<MobileProfile />}
       />
 
       <Chapter

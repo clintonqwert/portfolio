@@ -1,5 +1,5 @@
 /** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and not on phones, and reduced motion stopping every loop and reveal. */
-import { becomes, check, open, scrollTo, STUDY } from "./harness.mjs";
+import { becomes, check, open, ROUTES, scrollTo, STUDY } from "./harness.mjs";
 
 export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
@@ -84,6 +84,72 @@ export async function run() {
       check(arrived && away, `${path} at ${width}x${height} (tablet): cue on arrival ${arrived}, gone on scroll ${away}`);
       await page.close();
     }
+  }
+  // ── a tablet's hero fits above the cue, on every page ───────────────────
+  // The cue holds at the foot of the screen, so whatever reaches it is
+  // covered. On a tablet a hero fits its screen instead: a shot takes the
+  // height left, and the overview tightens on a short window. An element
+  // the cue overlaps is a failure; one clipped inside its frame is not.
+  for (const [width, height] of [[768, 1024], [1024, 768], [810, 1080], [820, 1180], [1180, 820], [834, 1194], [800, 1280]]) {
+    const hits = [];
+    for (const path of ROUTES) {
+      const page = await open(path, { width, height });
+      await new Promise((r) => setTimeout(r, 1200));
+      const hit = await page.evaluate(() => {
+        const d = document.querySelector(".scroll-cue")?.getBoundingClientRect();
+        if (!d) return "no cue";
+        const seen = (el) => {
+          const b = el.getBoundingClientRect();
+          const frame = el.closest(".shot-frame")?.getBoundingClientRect();
+          const bottom = frame ? Math.min(b.bottom, frame.bottom) : b.bottom;
+          return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
+        };
+        const over = [...document.querySelectorAll("#top h1, #top p, #top img, #top a, #top dt, #top dd, #top li")]
+          .filter((el) => !el.closest(".scroll-cue-dock") && getComputedStyle(el).visibility !== "hidden" && seen(el));
+        return over.length ? over[0].tagName.toLowerCase() : null;
+      });
+      if (hit) hits.push(`${path} (${hit})`);
+      await page.close();
+    }
+    check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
+  }
+
+  // ── a phone's first line, the same on every page ────────────────────────
+  // 40px under the bar: the overview's portrait and every page's kicker.
+  {
+    const tops = [];
+    for (const path of ROUTES) {
+      const page = await open(path, { width: 390, height: 844 });
+      tops.push(
+        await page.evaluate(async () => {
+          // Measured at rest: the kicker rises into place, and the loops
+          // (the marquee, the status dot) never finish, so they are skipped.
+          // Scroll-driven animations never finish either, so only the
+          // document timeline's are waited for, and never past 2s.
+          await Promise.race([
+            Promise.all(
+              document
+                .getAnimations()
+                .filter((a) => a.timeline === document.timeline && a.effect?.getTiming().iterations !== Infinity)
+                .map((a) => a.finished.catch(() => {})),
+            ),
+            new Promise((r) => setTimeout(r, 2000)),
+          ]);
+          const bar = document.querySelector("header").getBoundingClientRect().bottom;
+          // The overview's portrait, or a page's kicker line (the chip's own
+          // line, which the chip is centred in).
+          const first =
+            document.querySelector('#top section[aria-label="Profile"] img') ??
+            document.querySelector("#top .chip")?.parentElement;
+          return first ? Math.round(first.getBoundingClientRect().top - bar) : null;
+        }),
+      );
+      await page.close();
+    }
+    check(
+      tops.every((t) => t !== null && t === tops[0]),
+      `at 390px every page's first line starts the same distance under the bar (${tops.join(", ")}px)`,
+    );
   }
   // ── reduced motion ──────────────────────────────────────────────────────
   {

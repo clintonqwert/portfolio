@@ -70,9 +70,9 @@ export function MobileMenu({
   return (
     <>
       {/* The page's own gutter (.sheet), so the name starts on the same line
-          as the headline under it. min-h-14 is shared with the sheet's own
+          as the headline under it. min-h-[56px] is shared with the sheet's own
           bar, so Close lands exactly where Menu was. */}
-      <div className="sheet flex min-h-14 items-center justify-between gap-3 py-2">
+      <div className="sheet flex min-h-[56px] items-center justify-between gap-3 py-2">
         <div className="min-w-0">
           <Link href="/" className="block truncate no-underline">
             <span className="font-display text-sm font-semibold uppercase tracking-[0.04em] text-rail-ink">
@@ -110,7 +110,7 @@ export function MobileMenu({
         className="menu-sheet m-0 h-dvh max-h-none w-full max-w-none bg-rail p-0 text-rail-ink lg:hidden"
       >
         <div className="flex min-h-full flex-col">
-          <div className="sheet sticky top-0 z-10 flex min-h-14 items-center justify-between gap-3 border-b border-rail-line bg-rail py-2">
+          <div className="sheet sticky top-0 z-10 flex min-h-[56px] items-center justify-between gap-3 border-b border-rail-line bg-rail py-2">
             <span className="font-display text-sm font-semibold uppercase tracking-[0.04em]">
               {name}
             </span>

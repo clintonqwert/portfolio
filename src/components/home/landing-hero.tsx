@@ -24,7 +24,10 @@ export function LandingHero({
   skills,
   resume,
   workId,
+  profile,
 }: {
+  /** Below lg, the profile card that opens the page (MobileProfile). */
+  profile?: React.ReactNode;
   headline: string;
   lede: string;
   proofLine: string;
@@ -37,15 +40,22 @@ export function LandingHero({
 }) {
   return (
     <section id="top" aria-labelledby="page-title" className="hero">
-      <div className="sheet flex flex-1 flex-col pb-6 pt-6 lg:pb-8 lg:pt-8">
-        <div className="my-auto pt-10 lg:pt-12">
+      {/* pt-10 with no centring below md: every page's first line sits 40px
+          under the phone bar, the overview's portrait and a case study's
+          kicker alike (owner, 2026-12-05). From md the argument centres in
+          the height it has, as before. */}
+      <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8 lg:short:pb-5 lg:short:pt-5">
+        <div className="flex flex-col md:my-auto lg:pt-12 lg:short:pt-2">
+          {/* Below lg: the profile, then the skills strip as its rule (the
+              strip is ordered up to it), then the headline. */}
+          {profile ? <div className="order-first lg:hidden">{profile}</div> : null}
           {/* One span per word, so each can rise a beat after the last. The
               heading is named from the plain text, so assistive tech reads the
               sentence, not a list of words. */}
           <h1
             id="page-title"
             aria-label={headline}
-            className="display-hero max-w-[18ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-ink"
+            className="display-hero max-w-[22ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-ink"
           >
             {headline.split(" ").map((word, i, words) => (
               <span key={i}>
@@ -61,7 +71,7 @@ export function LandingHero({
             ))}
           </h1>
           <p
-            className="enter mt-6 max-w-[52ch] text-lg leading-relaxed text-ink lg:text-xl lg:leading-relaxed"
+            className="enter mt-6 max-w-[52ch] text-lg lg:short:mt-4 leading-relaxed text-ink lg:text-xl lg:leading-relaxed"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             {lede}
@@ -74,7 +84,7 @@ export function LandingHero({
           </p>
 
           <div
-            className="enter mt-8 flex flex-wrap gap-3"
+            className="enter mt-8 flex flex-wrap gap-3 lg:short:mt-6"
             style={{ "--i": 3 } as React.CSSProperties}
           >
             <a
@@ -100,7 +110,7 @@ export function LandingHero({
           {/* The proof strip: one claim per capability, each opening the page
               that owns the fact. */}
           <dl
-            className="titleblock enter mt-12"
+            className="titleblock enter mt-12 lg:short:mt-7"
             style={{ "--i": 4 } as React.CSSProperties}
           >
             {points.map((point) => (
@@ -150,7 +160,15 @@ export function LandingHero({
           {/* The stack, under the proof: a reader scanning for their own
               stack's names finds them on the first screen, before the work.
               In the hero's flow, above the scroll cue. */}
-          <div className="enter mt-8 border-y border-line" style={{ "--i": 5 } as React.CSSProperties}>
+          {/* Below lg it is ordered up to sit under the profile, as the rule
+              between the profile and the headline (owner, 2026-12-05). One
+              strip, moved by order rather than drawn twice: its marks are
+              ids, and a second copy would duplicate every one. Order changes
+              only where it is drawn; it stays last in the reading order. */}
+          <div
+            className="enter -order-1 mb-10 mt-7 border-y border-line lg:order-none lg:mb-0 lg:mt-8 lg:short:mt-6"
+            style={{ "--i": 5 } as React.CSSProperties}
+          >
             <SkillMarquee skills={skills} />
           </div>
         </div>

@@ -71,9 +71,16 @@ with the breadcrumb under it (the pages drop their own below 1024px), and a
 **Menu** button. Menu opens the rail's own list as a full-screen sheet (a
 modal `<dialog>`, so focus stays in it and Esc closes it) with 44px rows,
 the portrait, role and an icon-only theme toggle at the top, and the résumé
-and contacts at the foot. On the overview a centred profile card (portrait,
-role, availability, contacts, résumé) sits above the hero; the name is in
-the bar. The scroll cue shows on tablets and desktops but not on phones.
+and contacts at the foot. On the overview the hero opens with a profile card
+(portrait, place, availability, icon links, résumé), centred on a phone and
+in a row on a tablet, and the skills strip is its rule; the bar has the name
+and the headline has the role, so the card repeats neither.
+
+On a phone every page's first line sits 40px under the bar, heroes are only
+as tall as their content, and there is no scroll cue. On a tablet the cue
+stays, and a hero with a shot fits one screen: the shot takes the height
+left, cropped from its top, and goes under 8rem. The overview tightens its
+spacing on desktop windows under 52rem tall (the `short` variant).
 
 ### The landing page
 

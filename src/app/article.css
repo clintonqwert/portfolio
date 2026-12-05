@@ -82,6 +82,81 @@
   }
 
   /*
+    A hero with a shot, on a tablet, fits one screen (owner, 2026-12-05).
+    Between md and xl the shot stacks under the text, and at full width it
+    pushed the hero past the fold, where the scroll cue held over the facts
+    box. Here the hero is exactly the screen, the text, the facts and the
+    cue keep their height, and the shot takes what is left, cropped from its
+    top, where a page's identity is. Under 8rem it is not worth showing, so
+    it goes (a size container query), rather than a sliver.
+  */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height >= 30rem) {
+    .hero-fit {
+      height: calc(100svh - var(--bar-height));
+    }
+
+    /* The grid fills the hero, and only the shot's row takes the height
+       left over: text, shot, facts. A grid, since the element is one by
+       utility, and a utility outranks this layer. */
+    .hero-fit .hero-grid {
+      flex: 1 1 auto;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-height: 0;
+      margin-block: 0;
+    }
+
+    .hero-fit .hero-media {
+      min-height: 0;
+      container-type: size;
+    }
+
+    .hero-fit .hero-media .shot-drift,
+    .hero-fit .hero-media .shot {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .hero-fit .hero-media .shot-frame {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* max-height, not height: the image carries h-auto, a utility, which
+       outranks this layer. Capped at the frame, cover crops it from the top. */
+    .hero-fit .hero-media .shot-frame img {
+      max-height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    @container (height < 8rem) {
+      .hero-fit .hero-media .shot-drift {
+        display: none;
+      }
+    }
+  }
+
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (height >= 30rem) {
+    .hero-fit {
+      height: 100dvh;
+    }
+  }
+
+  /*
+    A phone's hero is as tall as what it says, no taller. The screen-tall
+    hero was the scroll cue's stage, and phones have no cue (below), so a
+    short hero left an empty screen under it before the first chapter. Same
+    test as the cue's: under md wide, or a phone on its side.
+  */
+  @media (width < theme(--breakpoint-md)), (height < 30rem) {
+    .hero {
+      min-height: 0;
+    }
+  }
+
+  /*
     The hero headline, after architech-template's: capitals at a medium
     weight, set large, each word rising into place a beat after the one
     before. Archivo widened a little rather than a second family — the
@@ -177,6 +252,12 @@
   @media (width >= theme(--breakpoint-lg)) {
     .scroll-cue-dock {
       bottom: calc(var(--spacing) * 8);
+    }
+  }
+
+  @media (width >= theme(--breakpoint-lg)) and (height < 52rem) {
+    .scroll-cue-dock {
+      padding-top: calc(var(--spacing) * 6);
     }
   }
 

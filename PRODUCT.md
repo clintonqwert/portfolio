@@ -108,8 +108,8 @@ which is the thing the reader actually cannot verify from code.
    signal orange (2026-10-31), and it goes in three places only: the primary
    action (the overview's "View selected work", and the résumé download in
    the rail, the phone menu and the phone profile, set apart from the nav's
-   ink pill on 2026-12-05), the one key figure, and a link under the
-   pointer. It says "act
+   ink pill on 2026-12-05), the one key figure, a link under the
+   pointer, and the availability dot, the one live signal (2026-12-05). It says "act
    here". Hierarchy is still carried by weight, case and rule, never by hue.
    A second hue, a tinted surface, or the accent on decoration would undo the
    identity, not extend it.

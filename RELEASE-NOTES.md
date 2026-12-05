@@ -33,15 +33,28 @@ shipped them, newest first.
   theme toggle beside them, then the résumé and contacts. The sheet is a
   modal `<dialog>`: focus stays in it, Esc closes it, the page under it
   stops scrolling, and choosing a page closes it.
-- **The overview's phone profile is centred** (portrait, role, place,
-  availability, contacts, then the résumé), as profile headers are set at
-  compact width. The name moved to the bar, and the hero's own résumé
-  button shows only on a desktop, so a phone offers it once.
-- **No scroll cue on phones.** It stays on tablets and desktops.
-  `check:behaviour` holds it absent at five phone sizes, upright and on
-  their side, and present then gone on scroll at ten tablet sizes. It also
-  covers the bar's breadcrumb, the sheet's pill, Esc and navigation from
-  the sheet.
+- **The overview's phone profile opens the hero.** Centred on a phone, in
+  a row on a tablet: portrait, place, availability, the links as icon
+  buttons (email, GitHub, LinkedIn) with driftpilot.ca as a labelled
+  button, then the résumé. It repeats neither the name (in the bar) nor the
+  role (the headline under it), and the skills strip is its rule instead of
+  a line. The hero's own résumé button shows only on a desktop.
+- **The availability dot is the accent, and glows.** A halo, and a slow
+  ring under normal motion only.
+- **Every phone hero starts 40px under the bar** and is as tall as its
+  content, so pages read the same from the top and no short hero leaves an
+  empty screen. `--bar-height` is 57px, the menu bar's real height (it was
+  still the old two-row bar's 89px).
+- **No scroll cue on phones; on a tablet the hero fits above it.** A hero
+  with a shot is one screen tall from md to xl, the shot taking the height
+  that is left (cropped from its top, gone under 8rem). The overview's
+  headline is two lines in capitals (22ch), and it tightens its spacing on
+  desktop windows under 52rem tall.
+- **Checks.** `check:behaviour` holds the cue absent at five phone sizes,
+  present then gone on scroll at ten tablet sizes, covering nothing in any
+  hero at seven, and every page's first line at one height on a phone. It
+  also covers the bar's breadcrumb, the sheet's pill, Esc and navigation
+  from the sheet, and the profile's links and résumé.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track
