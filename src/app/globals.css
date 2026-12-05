@@ -472,42 +472,62 @@
   /*
     The rail's profile: the portrait is always a square, so the whole face
     shows in every window (owner, 2026-12-05). Landscape crops cut it off on
-    short screens, an iPad mini on its side among them.
+    short screens, an iPad mini on its side among them. The theme toggle
+    sits directly under the portrait in both layouts.
 
-    Two layouts, by the height the rail has. Tall enough (56.25rem, 900px at
-    the default font), the portrait is the rail's full width, 204px square,
-    with the name under it: in a monochrome interface the photograph is the
-    only colour, and on a tall screen it gets the room. Shorter, it is a
-    64px square beside the name, the layout the phone menu uses, which gives
-    the nav and the footer back their height. In rem, so a reader's larger
-    default font, which grows the rail's text, reaches the compact layout
-    sooner.
+    One grid, two arrangements, by the height the rail has. Shorter than
+    56.25rem (900px at the default font), the portrait is a 64px square with
+    the toggle under it and the name beside both, the layout the phone menu
+    uses, which gives the nav and the footer their height. Taller, the
+    portrait is the rail's full width, 204px square, with the name under it
+    on the left and the toggle on the right: in a monochrome interface the
+    photograph is the only colour, and on a tall screen it gets the room. In
+    rem, so a reader's larger default font, which grows the rail's text,
+    reaches the compact layout sooner.
   */
   .profile-card {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--spacing) * 3);
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "photo text"
+      "toggle text";
+    column-gap: calc(var(--spacing) * 3);
+    row-gap: calc(var(--spacing) * 2);
+    align-items: start;
   }
 
-  .portrait {
+  .profile-card > .portrait {
+    grid-area: photo;
     width: 64px;
     height: 64px;
-    flex-shrink: 0;
+  }
+
+  .profile-card-text {
+    grid-area: text;
+    align-self: center;
+  }
+
+  .profile-card-toggle {
+    grid-area: toggle;
   }
 
   @media (height >= 56.25rem) {
     .profile-card {
-      display: block;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "photo photo"
+        "text toggle";
+      row-gap: calc(var(--spacing) * 2.5);
     }
 
-    .portrait {
+    .profile-card > .portrait {
       width: 100%;
       height: auto;
       aspect-ratio: 1 / 1;
     }
 
     .profile-card-text {
-      margin-top: calc(var(--spacing) * 2.5);
+      align-self: start;
     }
   }
 

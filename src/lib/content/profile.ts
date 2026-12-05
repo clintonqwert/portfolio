@@ -24,13 +24,13 @@ import type { ProfileSummary } from "@/types/content";
 export const NAME = "Clinton Jay Ramonida";
 export const LOCATION = "Vancouver, British Columbia";
 /** The location as a screening fact (FACTS). The chrome shows LOCATION_AREA. */
-export const LOCATION_SHORT = "Vancouver, BC";
+const LOCATION_SHORT = "Vancouver, BC";
 /**
  * Where, as the profile shows it, beside a map pin: the rail, the phone menu
  * and the overview's phone profile (owner, 2026-12-05). The structured data
  * and the screening facts keep the city and province above.
  */
-export const LOCATION_AREA = "Metro Vancouver";
+const LOCATION_AREA = "Metro Vancouver";
 /**
  * The role as it was done. At AutoTrader.ca the title was Software Engineer
  * (Full Stack-Product), then Senior Software Engineer, and the work was
@@ -139,7 +139,7 @@ export async function getProfileSummary(): Promise<ProfileSummary> {
  *
  * TO REPLACE: overwrite public/portrait.webp and keep it square.
  */
-export const PORTRAIT = {
+const PORTRAIT = {
   src: "/portrait.webp",
   alt: "Clinton Jay Ramonida",
 } as const;

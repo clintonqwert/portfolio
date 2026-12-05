@@ -1,19 +1,19 @@
 import Image from "next/image";
 
 import { Location } from "@/components/layout/profile-details";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import type { ProfileSummary } from "@/types/content";
 
 /**
  * Profile block at the top of the rail: the portrait, the name, the role and
  * where.
  *
- * The portrait is always square, so the whole face shows in every window.
- * On a tall screen it is the rail's full width with the name under it; on a
- * shorter one it is a 64px square beside the name (.profile-card and
- * .portrait in globals.css hold the two layouts and where they switch).
- *
- * The theme toggle is in the rail's footer, beside the résumé, so the name
- * has the whole width in either layout.
+ * The portrait is always square, so the whole face shows in every window,
+ * and the theme toggle sits directly under it (owner, 2026-12-05). On a tall
+ * screen the portrait is the rail's full width, with the name under it and
+ * the toggle beside the name; on a shorter one it is a 64px square with the
+ * toggle under it and the name beside both. .profile-card in globals.css
+ * holds the two arrangements and where they switch; the markup is the same.
  */
 export function ProfileCard({ profile }: { profile: ProfileSummary }) {
   return (
@@ -41,6 +41,8 @@ export function ProfileCard({ profile }: { profile: ProfileSummary }) {
         </p>
         <Location area={profile.area} className="mt-0.5" />
       </div>
+
+      <ThemeToggle className="profile-card-toggle" />
     </div>
   );
 }

@@ -40,12 +40,7 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
         <div className="border-t border-rail-line pt-3">
           <Availability availability={profile.availability} />
 
-          {/* The résumé and the theme beside it, one row, so the rail's two
-              controls that are not links sit together. */}
-          <div className="mt-3 flex items-stretch gap-2">
-            <ResumeButton href={profile.resumeHref} className="flex-1" />
-            <ThemeToggle className="w-10" />
-          </div>
+          <ResumeButton href={profile.resumeHref} className="mt-3" />
 
           <ContactLinks links={profile.contacts} className="mt-2" />
         </div>

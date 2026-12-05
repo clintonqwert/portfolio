@@ -75,7 +75,10 @@ shipped them, newest first.
   wraps, and the roles are the line under it.
 - **Every résumé link is the orange button,** in the hero, the contact block
   and every page's close too; in the hero, "View selected work" is the
-  outlined one beside it. The rail's theme toggle sits beside the résumé.
+  outlined one beside it.
+- **The rail's theme toggle sits directly under the portrait,** beside the
+  name on a tall screen and under the avatar on a short one: one grid,
+  two arrangements.
 - **The phone menu fits one screen,** down to 375x800.
 - **A case study's tall capture pans on a phone** through a 16:10 window,
   with the same Pause as the work cards.

@@ -64,10 +64,11 @@ contacts. Its labels are capitals, and the page you are on is an ink pill
 with its number. Every page sits beside it in `<main>`, which takes the
 scroll at ≥1024px so the rail never moves.
 
-The portrait is always square: full width with the name under it on a
-tall screen (from 56.25rem), a 64px avatar beside the name on a shorter one.
-The footer has the availability (a status label and the roles), the résumé
-with the theme toggle beside it, and the contacts. The résumé download is in
+The portrait is always square, with the theme toggle directly under it:
+full width on a tall screen (from 56.25rem), the name under it and the
+toggle beside the name; a 64px avatar on a shorter one, the toggle under it
+and the name beside both. The footer has the availability (a status label
+and the roles), the résumé and the contacts. The résumé download is in
 the accent everywhere on the site, and the contacts are the same four icon
 buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
 
