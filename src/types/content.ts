@@ -317,12 +317,12 @@ export type GapView =
 
 /** One way to reach or check the person: an address, and what kind it is. */
 export interface ContactLink {
-  /** Chooses the icon; the studio's site has no mark of its own. */
-  kind: "email" | "github" | "linkedin" | "site";
+  /** Chooses the icon. The studio's is the DriftPilot DP mark. */
+  kind: "email" | "github" | "linkedin" | "studio";
   href: string;
   /** The full address, shown on hover and read in the link's name. */
   address: string;
-  /** The short label: "Email", "GitHub", or the site's own address. */
+  /** The short label: "Email", "GitHub", "DriftPilot". */
   label: string;
 }
 
@@ -335,7 +335,8 @@ export interface ProfileSummary {
   role: string;
   /** Where, as a region ("Metro Vancouver"), shown beside a pin. */
   area: string;
-  availability: string;
+  /** A status ("Open to work") and the roles it covers, shown as two lines. */
+  availability: { status: string; roles: string };
   portrait: { src: string; alt: string };
   resumeHref: string;
   contacts: ContactLink[];

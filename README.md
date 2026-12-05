@@ -64,7 +64,12 @@ contacts. Its labels are capitals, and the page you are on is an ink pill
 with its number. Every page sits beside it in `<main>`, which takes the
 scroll at ≥1024px so the rail never moves.
 
-The résumé download is in the accent, apart from the nav.
+The portrait is always square: full width with the name under it on a
+tall screen (from 56.25rem), a 64px avatar beside the name on a shorter one.
+The footer has the availability (a status label and the roles), the résumé
+with the theme toggle beside it, and the contacts. The résumé download is in
+the accent everywhere on the site, and the contacts are the same four icon
+buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
 
 Below 1024px the rail becomes a sticky bar in the page's gutter: the name,
 with the breadcrumb under it (the pages drop their own below 1024px), and a
@@ -82,7 +87,8 @@ On a phone every page's first line sits 40px under the bar, heroes are only
 as tall as their content, and there is no scroll cue. On a tablet the cue
 stays, and a hero with a shot fits one screen: the shot takes the height
 left, cropped from its top, and goes under 8rem. On a tablet on its side
-(lg to xl, landscape) the shot is a square beside the facts box instead.
+(lg to xl, landscape) the text and a square shot sit side by side over the
+facts box, the text a size smaller (the `tabland` variant).
 The overview tightens its spacing on desktop windows under 52rem tall (the
 `short` variant).
 
@@ -106,7 +112,8 @@ site; the whole page loads only on that intent. On a phone the cards stack,
 and each page pans down and back on its own while its card is on screen,
 with a Pause button, as the Riflessi recording has (ShotPan; with Save-Data
 or reduced motion, the window stays on the page's top and no whole page is
-fetched). Riflessi's card plays its scroll recording instead, and the AI
+fetched). A case study's tall capture does the same below lg, through a
+16:10 window. Riflessi's card plays its scroll recording instead, and the AI
 card shows the five roles. `check:behaviour` holds the actions, the
 nothing-at-rest promise, the card links and heights, and the pan.
 

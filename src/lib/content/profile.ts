@@ -50,10 +50,13 @@ export const ROLE_TITLE = "Senior Full-Stack Product Engineer";
 const ROLES_SOUGHT = "senior full-stack, product, AI-enabled & FDE roles";
 
 /**
- * Availability. Shown in the rail on every route — a reviewer should not have
- * to hunt for whether you are open to work.
+ * Availability as one sentence, for the overview's contact block. The chrome
+ * shows the same fact split in two (getProfileSummary).
  */
 export const AVAILABILITY = `Open to ${ROLES_SOUGHT}`;
+
+/** The roles sought as a line of their own, capitalised. */
+const ROLES_SOUGHT_LINE = `${ROLES_SOUGHT.charAt(0).toUpperCase()}${ROLES_SOUGHT.slice(1)}`;
 
 export const CONTACT = {
   email: "clintonramonida25@gmail.com",
@@ -108,14 +111,16 @@ export async function getProfileSummary(): Promise<ProfileSummary> {
     name: NAME,
     role: ROLE_TITLE,
     area: LOCATION_AREA,
-    availability: AVAILABILITY,
+    // The same fact as AVAILABILITY, split so the status reads as a label
+    // and the roles as the line under it (owner, 2026-12-05).
+    availability: { status: "Open to work", roles: ROLES_SOUGHT_LINE },
     portrait: PORTRAIT,
     resumeHref: RESUME.href,
     contacts: [
       { kind: "email", href: CONTACT_HREF.email, address: CONTACT.email, label: "Email" },
       { kind: "github", href: CONTACT_HREF.github, address: CONTACT.github, label: "GitHub" },
       { kind: "linkedin", href: CONTACT_HREF.linkedin, address: CONTACT.linkedin, label: "LinkedIn" },
-      { kind: "site", href: CONTACT_HREF.studio, address: CONTACT.studio, label: CONTACT.studio },
+      { kind: "studio", href: CONTACT_HREF.studio, address: CONTACT.studio, label: "DriftPilot" },
     ],
   };
 }
@@ -149,7 +154,7 @@ export const PORTRAIT = {
  * be a question anyone has to ask.
  */
 export const FACTS = [
-  `${ROLES_SOUGHT.charAt(0).toUpperCase()}${ROLES_SOUGHT.slice(1)}`,
+  ROLES_SOUGHT_LINE,
   LOCATION_SHORT,
   "Hybrid preferred, remote or on-site welcome",
   "Canadian citizen, no sponsorship needed",

@@ -151,6 +151,32 @@ export async function run() {
       `at 390px every page's first line starts the same distance under the bar (${tops.join(", ")}px)`,
     );
   }
+  // ── a case study's tall capture on a phone ─────────────────────────────
+  // It shows through a 16:10 window and pans with a Pause button, like a
+  // work card; with reduced motion there is no pan, so it shows whole.
+  for (const reduced of [false, true]) {
+    const page = await open("/autotrader", { width: 390, height: 844, reduced });
+    await page.evaluate(() => {
+      const f = document.querySelector(".shot-window");
+      window.scrollTo(0, window.scrollY + f.getBoundingClientRect().top - 150);
+    });
+    await new Promise((r) => setTimeout(r, 800));
+    const r = await page.evaluate(() => {
+      const frame = document.querySelector(".shot-window").getBoundingClientRect();
+      return {
+        ratio: Math.round((frame.width / frame.height) * 100) / 100,
+        pause: document.querySelector('button[aria-label="Pause the scroll"]') !== null,
+      };
+    });
+    check(
+      reduced ? !r.pause && r.ratio < 1 : r.pause && r.ratio === 1.6,
+      reduced
+        ? `/autotrader at 390px, reduced motion: the tall capture shows whole, no Pause (width/height ${r.ratio})`
+        : `/autotrader at 390px: the tall capture pans in a 16:10 window with Pause (width/height ${r.ratio}, Pause ${r.pause})`,
+    );
+    await page.close();
+  }
+
   // ── reduced motion ──────────────────────────────────────────────────────
   {
     const page = await open(STUDY, { width: 1440, height: 900, reduced: true });

@@ -7,20 +7,24 @@ import { media } from "@/lib/design-tokens";
 import { savingData } from "@/lib/reader-preferences";
 
 /**
- * A work card's page pan on a phone or tablet, played like the Riflessi
- * recording beside it: it runs on its own while at least half the card is
+ * A page pan on a phone or tablet, a work card's or a case study's tall
+ * capture, played like the Riflessi recording: it runs on its own while at least half the card is
  * on screen, and a Pause button stops it (owner, 2026-12-05). It used to be
  * driven by the reader's scroll, which moved the page under the reader's
  * thumb whether they wanted it or not, with no way to hold a frame.
  *
- * The motion is CSS (.work-shot-image, work-shot-pan in globals.css); this
- * sets data-pan to "running" or "paused" on the wrapper. The reader's last
+ * The motion is CSS (work-shot-pan in globals.css, on a card's
+ * .work-shot-image or a tall capture's .shot-window img). This wraps its
+ * child in a relative box with the button, and sets data-pan to "running"
+ * or "paused" on it only while a pan is possible. The reader's last
  * word outranks every automatic play, so scrolling away and back does not
  * restart what they paused; leaving the screen always pauses.
  *
- * Only below lg, with motion allowed and data not being saved. Elsewhere it
- * renders its child and nothing else: from lg the pan is the hover's, and
- * without motion or with Save-Data the page is never fetched (PreviewLoader).
+ * Only below lg, with motion allowed and data not being saved. Elsewhere
+ * there is no button and no data-pan, so the child shows as it would
+ * unwrapped: from lg the pan is the hover's, and without motion or with
+ * Save-Data a card's page is never fetched (PreviewLoader) and a tall
+ * capture shows whole rather than through a window nobody can pan.
  */
 export function ShotPan({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,7 +43,8 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
       setAvailable(can);
       const run = can && inView.current && choice.current !== "pause";
       setPlaying(run);
-      el.dataset.pan = run ? "running" : "paused";
+      if (can) el.dataset.pan = run ? "running" : "paused";
+      else delete el.dataset.pan;
     };
 
     const view = new IntersectionObserver(
@@ -71,7 +76,9 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div ref={ref} className="relative" data-pan="paused">
+    // data-pan appears only once the pan is available: a tall capture is
+    // windowed by it (.shot-window), so without a pan it shows whole.
+    <div ref={ref} className="relative">
       {children}
       {/* Above the card's stretched link (z-10): a button inside the link
           would be invalid, and would swallow the click either way. */}

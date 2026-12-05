@@ -6,6 +6,13 @@
   above the scroll cue (owner, 2026-12-05). Used as lg:short:*.
 */
 @custom-variant short (@media (height < 52rem));
+
+/*
+  A tablet on its side, or any window of that shape: lg to xl wide, wider
+  than tall. A case study's hero sets its text beside its shot there, so the
+  text steps down to fit a half-width column (article.css). Used as tabland:*.
+*/
+@custom-variant tabland (@media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem));
 /*
   Pages — the hero, chapters, scroll cue, chapter bar and figures every
   route is built from, the landing page included — live in their own file. The tokens
@@ -28,10 +35,10 @@
   Four families, and a class earns its place by being something you would say
   out loud. Everything else is a utility at the call site.
 
-    surface   .panel .chip .rail .work-shot-frame .menu-sheet .status-dot
+    surface   .panel .chip .rail .work-shot-frame .shot-window .menu-sheet .status-dot
               Things with a visible edge. They own background, rule and radius.
 
-    layout    .flow .datagrid .marquee
+    layout    .flow .datagrid .marquee .profile-card
               Things that arrange children. They own grid, columns and gap.
 
     type role .display .display-tight .label .meta .figure-value .figure-label
@@ -463,46 +470,44 @@
   }
 
   /*
-    The portrait scales with the height available, not the width.
+    The rail's profile: the portrait is always a square, so the whole face
+    shows in every window (owner, 2026-12-05). Landscape crops cut it off on
+    short screens, an iPad mini on its side among them.
 
-    The rail's text leaves the portrait what it has: a single size is either
-    timid on a large screen or overflows a small one. These steps are
-    measured against that slack rather than chosen for looking right in one
-    window. The first was 760px until 2026-10-31, when the rail's text had
-    grown (a two-line role and availability) and the rail scrolled at every
-    height under 900; at 800 it fits from 768 up. In rem (800 / 900 / 1040px
-    at the default font), because the slack is what the rail's text leaves,
-    and that text grows with a reader's larger default font while a px step
-    would not.
-
-    Only the height steps. The width is the rail's, so the photograph fills
-    its column above the nav and the résumé button, rather than a smaller
-    square leaving a gap on its right (2026-12-05). Below the tallest step it
-    is a landscape crop, held on the face by an object-position of
-    50% 12% (top of the head to the chin at 96px; object-top cut the hair). The first step is
-    96px, not 104: the name in capitals takes two lines, and at 104 the rail
-    was 3px over a 1366x768 window.
+    Two layouts, by the height the rail has. Tall enough (56.25rem, 900px at
+    the default font), the portrait is the rail's full width, 204px square,
+    with the name under it: in a monochrome interface the photograph is the
+    only colour, and on a tall screen it gets the room. Shorter, it is a
+    64px square beside the name, the layout the phone menu uses, which gives
+    the nav and the footer back their height. In rem, so a reader's larger
+    default font, which grows the rail's text, reaches the compact layout
+    sooner.
   */
-  .portrait {
-    width: 100%;
-    height: 96px;
+  .profile-card {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
   }
 
-  @media (height >= 50rem) {
-    .portrait {
-      height: 128px;
-    }
+  .portrait {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
   }
 
   @media (height >= 56.25rem) {
-    .portrait {
-      height: 168px;
+    .profile-card {
+      display: block;
     }
-  }
 
-  @media (height >= 65rem) {
     .portrait {
-      height: 204px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .profile-card-text {
+      margin-top: calc(var(--spacing) * 2.5);
     }
   }
 
@@ -825,18 +830,43 @@
   /*
     Phones and tablets: no hover to hold, so the pan plays on its own, down
     the page and back, with a beat at each end, while ShotPan says the card
-    is on screen and the reader has not paused it (data-pan). It plays only
+    (or a case study's tall capture) is on screen and the reader has not
+    paused it (data-pan). It plays only
     once the page has arrived. PreviewLoader loads the pages on the same
     breakpoint (media.stacked), which check:tokens holds to Tailwind's.
   */
   @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
-    .work-shot-image[data-loaded] {
+    .work-shot-image[data-loaded],
+    .shot-window img {
       animation: work-shot-pan calc(var(--pan, 4s) * 2.6) ease-in-out infinite;
       animation-play-state: paused;
     }
 
-    [data-pan="running"] .work-shot-image[data-loaded] {
+    [data-pan="running"] .work-shot-image[data-loaded],
+    [data-pan="running"] .shot-window img {
       animation-play-state: running;
+    }
+  }
+
+  /*
+    A case study's tall capture (Shot, when a page rather than a view), below
+    lg and only while ShotPan says a pan is possible (data-pan): a 16:10
+    window onto its top, which the pan above runs down. Without one (reduced
+    motion, Save-Data) the capture shows whole. The window is a size
+    container, so the pan's 100cqh is its own height.
+  */
+  @media (width < theme(--breakpoint-lg)) {
+    [data-pan] > .shot-window {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: clip;
+      container-type: size;
+    }
+
+    [data-pan] > .shot-window img {
+      position: absolute;
+      top: 0;
+      left: 0;
     }
   }
 

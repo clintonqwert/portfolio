@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ShotPan } from "@/components/home/shot-pan";
+import { ShotPan } from "@/components/shared/shot-pan";
 import { WorkShot } from "@/components/home/work-shot";
 import { ShotVideo } from "@/components/shared/shot-video";
 import type { AgentRole, WorkPreview, FeaturedWork } from "@/types/content";

@@ -1,6 +1,7 @@
 import Image, { getImageProps } from "next/image";
 
 import { media } from "@/lib/design-tokens";
+import { panDuration } from "@/lib/pan";
 import type { WorkPreview } from "@/types/content";
 
 /**
@@ -21,13 +22,11 @@ import type { WorkPreview } from "@/types/content";
  * lazy-loaded because a lazy image in view loads anyway. The window is a crop
  * of the page's top, so the page lands exactly over it.
  *
- * The pan runs at a steady pace: a long page takes longer to pass than a short
- * one, the way scrolling it would.
+ * The pan runs at a steady pace (panDuration): a long page takes longer to
+ * pass than a short one, the way scrolling it would.
  */
 export function WorkShot({ preview }: { preview: WorkPreview }) {
   const { window: top, page } = preview;
-  // ~1.75s per image-width of page: about 230px/s through a 390px window.
-  const pan = Math.min(10, Math.max(2.5, (page.height / page.width) * 1.75));
 
   const common = {
     src: page.src,
@@ -46,7 +45,7 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
   return (
     <figure
       className="work-shot-frame"
-      style={{ "--pan": `${pan.toFixed(2)}s` } as React.CSSProperties}
+      style={{ "--pan": panDuration(page.width, page.height) } as React.CSSProperties}
     >
       <Image
         src={top.src}

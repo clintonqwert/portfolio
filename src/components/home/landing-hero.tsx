@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { SkillMarquee } from "@/components/home/skill-marquee";
+import { ResumeButton } from "@/components/layout/resume-button";
 import { ScrollCue } from "@/components/layout/scroll-cue";
 import type { ProofPoint } from "@/types/content";
 import { EASE } from "@/components/ui/recipes";
@@ -14,8 +15,8 @@ import { EASE } from "@/components/ui/recipes";
  * case, unlike a secondary page's capitals (PRODUCT.md principle 3): this is
  * a statement to read, not a page's name.
  *
- * The accent appears twice here and nowhere else on the page: the primary
- * action and the one key figure (PRODUCT.md principle 5).
+ * The accent appears twice here: the résumé, the site's one call to act,
+ * and the one key figure (PRODUCT.md principle 5).
  */
 export function LandingHero({
   headline,
@@ -88,22 +89,23 @@ export function LandingHero({
             className="enter mt-8 flex flex-wrap gap-3 lg:short:mt-6"
             style={{ "--i": 3 } as React.CSSProperties}
           >
-            <a
-              href={`#${workId}`}
-              className={`inline-flex items-center gap-2 bg-accent px-5 py-3 font-mono text-sm text-canvas no-underline transition-colors ${EASE} hover:bg-ink`}
-            >
-              View selected work
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a
+            {/* The résumé is the accent, as everywhere on the site (owner,
+                2026-12-05), so the way to the work beside it is outlined:
+                the two actions of this pair never both shout.
+                Desktop only: below lg the profile above the hero carries
+                the résumé, so the page offers it once. */}
+            <ResumeButton
               href={resume.href}
-              download
-              // Desktop only: below lg the profile above the hero carries the
-              // résumé, in the accent, so the page offers it once.
-              className={`hidden items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline lg:inline-flex transition-colors ${EASE} hover:border-ink`}
+              className="hidden gap-4 px-5 py-3 font-mono text-sm font-normal normal-case tracking-normal lg:flex"
             >
               Download résumé
-              <span className="text-faint">PDF, {resume.size}</span>
+              <span>PDF, {resume.size}</span>
+            </ResumeButton>
+            <a
+              href={`#${workId}`}
+              className={`inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline transition-colors ${EASE} hover:border-ink`}
+            >
+              View selected work
               <span aria-hidden="true">↓</span>
             </a>
           </div>

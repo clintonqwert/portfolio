@@ -1,28 +1,23 @@
 import Image from "next/image";
 
 import { Location } from "@/components/layout/profile-details";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import type { ProfileSummary } from "@/types/content";
 
 /**
- * Profile block at the top of the rail.
+ * Profile block at the top of the rail: the portrait, the name, the role and
+ * where.
  *
- * The portrait leads at the rail's own width rather than sitting beside the
- * name as a 72px avatar. In a monochrome interface the photograph is the only
- * colour on the page, which is the whole premise of the palette — showing it at
- * thumbnail size wastes the one element carrying any warmth, and left the rail
- * with 210px of dead space beneath the nav.
+ * The portrait is always square, so the whole face shows in every window.
+ * On a tall screen it is the rail's full width with the name under it; on a
+ * shorter one it is a 64px square beside the name (.profile-card and
+ * .portrait in globals.css hold the two layouts and where they switch).
  *
- * It fills the rail's width, and its height steps with the viewport's
- * (.portrait): square on a tall screen, a landscape crop held on the face on
- * a short one, where the rail has less slack.
- *
- * The toggle moves onto the name row. It is chrome, and it should not be
- * competing with a face for the top-left corner.
+ * The theme toggle is in the rail's footer, beside the résumé, so the name
+ * has the whole width in either layout.
  */
 export function ProfileCard({ profile }: { profile: ProfileSummary }) {
   return (
-    <div>
+    <div className="profile-card">
       <Image
         src={profile.portrait.src}
         alt={profile.portrait.alt}
@@ -33,21 +28,18 @@ export function ProfileCard({ profile }: { profile: ProfileSummary }) {
         // offscreen-images). Lazy and hidden means never fetched; on a desktop
         // it is in view at load and arrives at once.
         fetchPriority="high"
-        className="portrait shrink-0 bg-sunk object-cover object-[50%_12%] shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="portrait bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
 
-      <div className="mt-2.5 flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="font-display text-base font-semibold uppercase leading-[1.15] tracking-[0.02em] text-rail-ink">
-            {profile.name}
-            <span aria-hidden="true">.</span>
-          </p>
-          <p className="mt-1 font-display text-3xs uppercase leading-snug tracking-[0.08em] text-rail-muted">
-            {profile.role}
-          </p>
-          <Location area={profile.area} className="mt-0.5" />
-        </div>
-        <ThemeToggle className="shrink-0" />
+      <div className="profile-card-text min-w-0">
+        <p className="font-display text-base font-semibold uppercase leading-[1.15] tracking-[0.02em] text-rail-ink">
+          {profile.name}
+          <span aria-hidden="true">.</span>
+        </p>
+        <p className="mt-1 font-display text-3xs uppercase leading-snug tracking-[0.08em] text-rail-muted">
+          {profile.role}
+        </p>
+        <Location area={profile.area} className="mt-0.5" />
       </div>
     </div>
   );

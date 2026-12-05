@@ -145,32 +145,31 @@
   }
 
   /*
-    A tablet on its side (lg to xl, wider than tall): the stacked shot had
-    almost no height left under the text, so it went. Here the text runs
-    full width, and under it the shot is a square, cropped from the page's
-    top, beside the facts box (owner, 2026-12-05). The square is the smaller
-    of its column's width and the row's height less the caption, in the
-    media cell's own container units.
+    A tablet on its side (lg to xl, wider than tall): the text and the shot
+    side by side, the facts box under both (owner, 2026-12-05), as from xl
+    but with the shot square, cropped from the page's top, so it fits the
+    height the row has. The square is the smaller of its column's width and
+    the row's height less the caption, in the media cell's container units.
+    The text steps down to fit its half (tabland: in page-hero.tsx). The
+    media query is the tabland variant's; keep the two together.
   */
   @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem) {
     .hero-fit .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      grid-template-rows: auto minmax(0, 1fr);
-    }
-
-    .hero-fit .hero-grid > :first-child {
-      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: center;
     }
 
     .hero-fit .hero-media {
-      grid-row: 2;
-      grid-column: 1;
+      align-self: stretch;
     }
 
     .hero-fit .hero-grid > .titleblock {
-      grid-row: 2;
-      grid-column: 2;
-      align-self: start;
+      grid-column: 1 / -1;
+    }
+
+    .hero-fit .hero-media .shot {
+      justify-content: center;
     }
 
     .hero-fit .hero-media .shot-frame {

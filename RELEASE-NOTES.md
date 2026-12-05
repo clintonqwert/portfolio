@@ -62,8 +62,23 @@ shipped them, newest first.
   driven by the reader's scroll; now each pans down and back while its card
   is on screen, under the same Play/Pause button as the Riflessi recording,
   which is one shared component now.
-- **A tablet on its side keeps its hero shot,** as a square beside the facts
-  box, and the rail's short portrait crop holds the face.
+- **A tablet on its side sets the hero's text beside its shot,** square
+  and cropped from the page's top, over the facts box; the text steps down
+  a size to fit its half.
+- **The portrait is always a square,** so the whole face shows everywhere:
+  full width on a tall screen, a 64px avatar beside the name on a short
+  one (an iPad mini on its side cut it off).
+- **One set of contact links:** four 40px icon buttons (email, GitHub,
+  LinkedIn, the DriftPilot DP mark) in the rail, the menu and the phone
+  profile. The phone profile's résumé is exactly their width.
+- **"Open to work" is a status label** with the glowing dot, which never
+  wraps, and the roles are the line under it.
+- **Every résumé link is the orange button,** in the hero, the contact block
+  and every page's close too; in the hero, "View selected work" is the
+  outlined one beside it. The rail's theme toggle sits beside the résumé.
+- **The phone menu fits one screen,** down to 375x800.
+- **A case study's tall capture pans on a phone** through a 16:10 window,
+  with the same Pause as the work cards.
 - **Shared chrome.** Stroke icons (`ui/icons.tsx`) and the hairline control
   recipe (`ui/recipes.ts`) replace copies in five files; the theme toggle is
   icon-only, and the unused contact layouts are gone.
@@ -71,8 +86,9 @@ shipped them, newest first.
   present then gone on scroll at ten tablet sizes, covering nothing in any
   hero at seven, and every page's first line at one height on a phone. It
   also covers the bar's breadcrumb, the sheet's pill, Esc and navigation
-  from the sheet, the profile's links and résumé, and the phone pan's Pause
-  and Play.
+  from the sheet, the profile's links and résumé (and that the two match in
+  width), the phone pan's Pause and Play, a square portrait at four window
+  sizes, and the menu fitting a 375x800 screen.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track

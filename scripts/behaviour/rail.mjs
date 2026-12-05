@@ -31,6 +31,19 @@ export async function run() {
     await page.close();
   }
 
+  // ── the portrait is a square in every window ────────────────────────────
+  // So the whole face shows: full width on a tall screen, a 64px avatar on a
+  // short one, never a landscape crop (owner, 2026-12-05).
+  for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 1080]]) {
+    const page = await open("/", { width, height });
+    const box = await page.evaluate(() => {
+      const r = document.querySelector(".rail .portrait")?.getBoundingClientRect();
+      return r ? [Math.round(r.width), Math.round(r.height)] : null;
+    });
+    check(box !== null && box[0] === box[1], `${width}x${height}: the rail's portrait is square (${box?.join("x")})`);
+    await page.close();
+  }
+
   // ── where you are, on a desktop ──────────────────────────────────────────
   const heights = new Set();
   for (const path of ROUTES) {
@@ -112,6 +125,13 @@ export async function run() {
       s.open && s.modal && s.marked === 1 && s.pill && s.expanded === "true" && s.locked,
       `Menu opens a modal sheet with the page as a pill (open ${s.open}, modal ${s.modal}, marked ${s.marked}, expanded ${s.expanded}, page locked ${s.locked})`,
     );
+
+    // The whole menu on one screen of a 375x800 phone, links and all.
+    const fits = await page.evaluate(() => {
+      const sheet = document.querySelector("dialog#site-menu");
+      return sheet ? sheet.scrollHeight - sheet.clientHeight : null;
+    });
+    check(fits !== null && fits <= 0, `the menu fits one 375x800 screen (${fits}px over)`);
 
     await page.keyboard.press("Escape");
     // aria-expanded follows the dialog's close event through a React render,

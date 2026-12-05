@@ -1,7 +1,7 @@
 import { Icon, type IconName } from "@/components/ui/icons";
-import { CONTROL_LABEL, EASE, RING_CONTROL } from "@/components/ui/recipes";
+import { RING_CONTROL } from "@/components/ui/recipes";
 import { cn } from "@/lib/utils";
-import type { ContactLink } from "@/types/content";
+import type { ContactLink, ProfileSummary } from "@/types/content";
 
 /**
  * The parts of the profile a reader acts on: where this person is, whether
@@ -21,25 +21,40 @@ export function Location({ area, className }: { area: string; className?: string
 }
 
 /**
- * Availability, stated rather than buried. The dot is the accent with a
- * glow (.status-dot), the one live signal in the chrome: open to work, now.
- * text-pretty keeps it on one line where it fits and balances the break
- * where it does not.
+ * Availability as a status and what it covers. The status is a small ringed
+ * label with the glowing accent dot (.status-dot), short enough never to
+ * wrap, so the dot always sits beside its word; the roles are the line under
+ * it and wrap freely. A dot beside a two-line sentence had to pick a line to
+ * sit on, and it looked lost on either (owner, 2026-12-05).
+ *
+ * `align` centres both lines in the phone profile; elsewhere they sit flush
+ * left with the rest of the rail.
  */
-export function Availability({ text, className }: { text: string; className?: string }) {
+export function Availability({
+  availability,
+  align = "start",
+  className,
+}: {
+  availability: ProfileSummary["availability"];
+  align?: "center" | "start";
+  className?: string;
+}) {
   return (
-    <p className={cn("flex items-center gap-2.5 text-pretty meta text-rail-ink", className)}>
-      <span aria-hidden="true" className="status-dot" />
-      {text}
-    </p>
+    <div className={cn("flex flex-col gap-1.5", align === "center" ? "items-center text-center" : "items-start", className)}>
+      <p className="inline-flex items-center gap-2 px-2 py-1 font-display text-3xs font-semibold uppercase leading-none tracking-[0.1em] text-rail-ink shadow-[inset_0_0_0_1px_var(--color-rail-line)]">
+        <span aria-hidden="true" className="status-dot" />
+        {availability.status}
+      </p>
+      <p className="text-pretty meta text-rail-muted">{availability.roles}</p>
+    </div>
   );
 }
 
-const ICON: Record<ContactLink["kind"], IconName | null> = {
+const ICON: Record<ContactLink["kind"], IconName> = {
   email: "mail",
   github: "github",
   linkedin: "linkedin",
-  site: null,
+  studio: "driftpilot",
 };
 
 /**
@@ -47,73 +62,46 @@ const ICON: Record<ContactLink["kind"], IconName | null> = {
  * reader checks. They were once only in JSON-LD, invisible to the person being
  * asked to verify.
  *
- * `grid` is the desktop rail's: short labels two to a row, so four links take
- * two rows and the rail fits a 768px window without scrolling. py-2 is a
- * floor, not a rhythm choice: it keeps each link over the 24px WCAG 2.2
- * target minimum at this type size (py-1 once measured 23.3px).
- *
- * `icons` is the phone's, in the profile and the menu: email, GitHub and
- * LinkedIn as 40px icon buttons and the studio as a labelled one beside them.
- * As bare text in a row they read as captions, not links (owner, 2026-12-05).
- * The ring is what every control in the chrome wears.
- *
- * Either way, each link is named by its short label and full address (Label
- * in Name), and hovering shows the address.
+ * One row of 40px icon buttons, the same in the rail, the phone menu and the
+ * phone profile (owner, 2026-12-05): email, GitHub, LinkedIn, and the
+ * studio's DP mark. Four of them are 184px, which fits the rail's 204px
+ * column in one row. Each is named by its label and full address (Label in
+ * Name), and hovering shows the address. 40px clears the 24px WCAG 2.2
+ * target floor and sits in Apple's and Material's touch range.
  */
 export function ContactLinks({
   links,
-  layout,
   align = "start",
   className,
 }: {
   links: ContactLink[];
-  layout: "grid" | "icons";
-  /** Icons only: centred in the phone profile, flush left in the menu. */
+  /** Centred in the phone profile, flush left elsewhere. */
   align?: "center" | "start";
   className?: string;
 }) {
-  const icons = layout === "icons";
   return (
     <ul
       className={cn(
-        icons
-          ? cn("flex flex-wrap items-center gap-2", align === "center" ? "justify-center" : "justify-start")
-          : "grid grid-cols-2 gap-x-3 font-mono text-3xs",
+        "flex flex-wrap items-center gap-2",
+        align === "center" ? "justify-center" : "justify-start",
         className,
       )}
     >
-      {links.map(({ kind, href, address, label }) => {
-        const icon = ICON[kind];
-        return (
-          <li key={href} className="min-w-0">
-            <a
-              href={href}
-              aria-label={label !== address ? `${label} ${address}` : undefined}
-              title={address}
-              className={
-                icons
-                  ? cn(
-                      RING_CONTROL,
-                      "h-10 no-underline hover:text-accent hover:shadow-[inset_0_0_0_1px_var(--color-accent)]",
-                      icon ? "w-10" : cn("gap-1.5 px-3", CONTROL_LABEL),
-                    )
-                  : cn("block truncate py-2 text-rail-muted no-underline transition-colors hover:text-accent", EASE)
-              }
-            >
-              {icons && icon ? (
-                <Icon name={icon} />
-              ) : icons ? (
-                <>
-                  {label}
-                  <span aria-hidden="true">↗</span>
-                </>
-              ) : (
-                label
-              )}
-            </a>
-          </li>
-        );
-      })}
+      {links.map(({ kind, href, address, label }) => (
+        <li key={href}>
+          <a
+            href={href}
+            aria-label={`${label} ${address}`}
+            title={address}
+            className={cn(
+              RING_CONTROL,
+              "size-10 no-underline hover:text-accent hover:shadow-[inset_0_0_0_1px_var(--color-accent)]",
+            )}
+          >
+            <Icon name={ICON[kind]} />
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

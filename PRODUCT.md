@@ -106,10 +106,12 @@ which is the thing the reader actually cannot verify from code.
    The deep teal `#0F5C6B` that preceded it was retired on 2026-09-21 at his
    request; it was never his mark, and this is. For v2 he added one hue,
    signal orange (2026-10-31), and it goes in three places only: the primary
-   action (the overview's "View selected work", and the résumé download in
-   the rail, the phone menu and the phone profile, set apart from the nav's
-   ink pill on 2026-12-05), the one key figure, a link under the
-   pointer, and the availability dot, the one live signal (2026-12-05). It says "act
+   action, which is the résumé download wherever it appears (the rail, the
+   phone menu and profile, the overview's hero and contact block, and every
+   page's close; 2026-12-05), the one key figure, a link under the pointer,
+   and the availability dot, the one live signal (2026-12-05). Where the
+   résumé sits beside another action, that one is outlined ("View selected
+   work" in the hero). It says "act
    here". Hierarchy is still carried by weight, case and rule, never by hue.
    A second hue, a tinted surface, or the accent on decoration would undo the
    identity, not extend it.

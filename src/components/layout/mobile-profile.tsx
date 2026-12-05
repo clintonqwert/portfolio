@@ -47,11 +47,14 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
         </p>
         <Location area={profile.area} className="mt-1.5" />
 
-        <Availability text={profile.availability} className="mt-4 justify-center text-center md:mt-3 md:justify-start md:text-left" />
+        <Availability availability={profile.availability} align="center" className="mt-4 md:mt-3 md:items-start md:text-left" />
 
-        <div className="mt-5 flex w-full flex-col items-center gap-3 md:mt-4 md:flex-row md:items-stretch">
-          <ContactLinks links={profile.contacts} layout="icons" align="center" className="md:justify-start" />
-          <ResumeButton href={profile.resumeHref} className="w-full max-w-sm py-3 text-sm md:w-48 md:py-2.5" />
+        {/* The links, and the résumé under them at exactly their width:
+            w-fit sizes the column to the row of icons, and the button
+            stretches to it (owner, 2026-12-05). */}
+        <div className="mt-5 flex w-fit flex-col items-stretch gap-2 md:mt-4">
+          <ContactLinks links={profile.contacts} align="center" />
+          <ResumeButton href={profile.resumeHref} className="py-3 text-sm" />
         </div>
       </div>
     </section>

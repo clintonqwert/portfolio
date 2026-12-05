@@ -1,7 +1,10 @@
 import Image from "next/image";
 
 import { ShotCaption } from "@/components/shared/shot-caption";
+import { ShotPan } from "@/components/shared/shot-pan";
 import { media } from "@/lib/design-tokens";
+import { panDuration } from "@/lib/pan";
+import { cn } from "@/lib/utils";
 import type { ImageSlot } from "@/types/content";
 
 /**
@@ -12,6 +15,14 @@ import type { ImageSlot } from "@/types/content";
  * is chosen for the layout the hero is actually in.
  */
 export const HERO_SIZES = `${media.xl} 560px, ${media.lg} calc(100vw - 332px), 100vw`;
+
+/**
+ * Height over width past which a capture is a page to pan through rather
+ * than a view to show whole: the AutoSync inventory and the Tadvantage SEO
+ * page are. Never a hero's: the tablet hero sizes its frame itself
+ * (.hero-fit), and a pan window inside it would fight that.
+ */
+const TALL = 0.8;
 
 /**
  * A screenshot shown at the size the work deserves, captioned like a figure on
@@ -25,6 +36,10 @@ export const HERO_SIZES = `${media.xl} 560px, ${media.lg} calc(100vw - 332px), 1
  * The hero shot unveils once on load and drifts as the hero leaves; a figure
  * further down reveals as it scrolls into view instead, since by the time a
  * reader reaches it a load animation has long since finished unseen.
+ *
+ * A tall capture, on a phone or tablet, shows through a 16:10 window and
+ * pans down the page on its own with a Pause button, the same as the
+ * overview's work cards (ShotPan, .shot-window). From lg it shows whole.
  */
 export function Shot({
   image,
@@ -57,21 +72,32 @@ export function Shot({
   );
 
   const source = image.source;
+  // A capture taller than wide is a page, not a view: below lg it shows
+  // through a window and pans down it, like a work card (see TALL).
+  const tall = !hero && image.height / image.width > TALL;
+  const frameClass = cn("shot-frame", tall && "shot-window");
+  const frameStyle = tall
+    ? ({ "--pan": panDuration(image.width, image.height) } as React.CSSProperties)
+    : undefined;
+  const frame = source ? (
+    <a
+      href={source.href}
+      className={frameClass}
+      style={frameStyle}
+      aria-label={`${image.alt} — open ${source.label}`}
+    >
+      {img}
+    </a>
+  ) : (
+    <div className={frameClass} style={frameStyle}>
+      {img}
+    </div>
+  );
 
   return (
     <div className={hero ? "shot-drift" : undefined}>
       <figure className={hero ? "shot" : "shot-reveal"}>
-        {source ? (
-          <a
-            href={source.href}
-            className="shot-frame"
-            aria-label={`${image.alt} — open ${source.label}`}
-          >
-            {img}
-          </a>
-        ) : (
-          <div className="shot-frame">{img}</div>
-        )}
+        {tall ? <ShotPan>{frame}</ShotPan> : frame}
         <ShotCaption
           figure={figure}
           caption={caption}

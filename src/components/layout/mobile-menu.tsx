@@ -126,14 +126,14 @@ export function MobileMenu({
 
           {profile}
 
-          <nav aria-label="Sections" className="sheet mt-5">
-            <div className="border-t border-rail-line pt-3">
+          <nav aria-label="Sections" className="sheet mt-4">
+            <div className="border-t border-rail-line pt-2">
               <RailNav links={links} variant="sheet" />
             </div>
           </nav>
 
-          <div className="sheet mt-auto pb-6">
-            <div className="border-t border-rail-line pt-4">{footer}</div>
+          <div className="sheet mt-auto pb-4">
+            <div className="border-t border-rail-line pt-3">{footer}</div>
           </div>
         </div>
       </dialog>

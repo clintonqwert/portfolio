@@ -38,13 +38,16 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
         </div>
 
         <div className="border-t border-rail-line pt-3">
-          <Availability text={profile.availability} className="mb-3" />
+          <Availability availability={profile.availability} />
 
-          <ResumeButton href={profile.resumeHref} />
-
-          <div className="mt-2">
-            <ContactLinks links={profile.contacts} layout="grid" />
+          {/* The résumé and the theme beside it, one row, so the rail's two
+              controls that are not links sit together. */}
+          <div className="mt-3 flex items-stretch gap-2">
+            <ResumeButton href={profile.resumeHref} className="flex-1" />
+            <ThemeToggle className="w-10" />
           </div>
+
+          <ContactLinks links={profile.contacts} className="mt-2" />
         </div>
       </div>
 
@@ -56,11 +59,9 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
           profile={<SheetProfile profile={profile} />}
           footer={
             <>
-              <Availability text={profile.availability} className="mb-3" />
-              <ResumeButton href={profile.resumeHref} className="py-3 text-sm" />
-              <div className="mt-4">
-                <ContactLinks links={profile.contacts} layout="icons" />
-              </div>
+              <Availability availability={profile.availability} />
+              <ResumeButton href={profile.resumeHref} className="mt-3 py-3 text-sm" />
+              <ContactLinks links={profile.contacts} className="mt-2" />
             </>
           }
         />
@@ -76,7 +77,7 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
  */
 function SheetProfile({ profile }: { profile: ProfileSummary }) {
   return (
-    <div className="sheet flex items-center gap-4 pt-5">
+    <div className="sheet flex items-center gap-4 pt-4">
       <Image
         src={profile.portrait.src}
         alt={profile.portrait.alt}

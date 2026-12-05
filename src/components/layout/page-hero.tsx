@@ -107,7 +107,7 @@ export function PageHero({
               className={cn(
                 "display-hero hero-title mt-5 text-ink",
                 media
-                  ? "text-[clamp(2rem,3.4vw,3.4rem)]"
+                  ? "text-[clamp(2rem,3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
                   : "max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.25rem)]",
               )}
             >
@@ -127,7 +127,12 @@ export function PageHero({
 
             {lede ? (
               <p
-                className="enter mt-6 max-w-[56ch] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed"
+                className={cn(
+                  "enter mt-6 max-w-[56ch] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed",
+                  // Beside a shot on a tablet on its side, the lede has half
+                  // the width (.hero-fit, article.css), so it steps down too.
+                  media ? "tabland:mt-4 tabland:text-base" : "",
+                )}
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {lede}

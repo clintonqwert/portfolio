@@ -112,11 +112,17 @@ export async function run() {
           portrait: img !== null && img.getBoundingClientRect().width > 0,
           links: card ? card.querySelectorAll("a[href]:not([download])").length : 0,
           resume: card?.querySelector("a[download]") !== null,
+          // The résumé is exactly as wide as the row of links above it.
+          widths: card
+            ? [card.querySelector("ul"), card.querySelector("a[download]")].map((el) =>
+                Math.round(el?.getBoundingClientRect().width ?? 0),
+              )
+            : [0, 1],
         };
       });
       check(
-        profile.shown && profile.portrait && profile.links === 4 && profile.resume,
-        `stacked overview (${at}) shows the profile: portrait, ${profile.links} contact links${profile.resume ? " and the résumé" : ", no résumé"}`,
+        profile.shown && profile.portrait && profile.links === 4 && profile.resume && profile.widths[0] === profile.widths[1],
+        `stacked overview (${at}) shows the profile: portrait, ${profile.links} contact links${profile.resume ? " and the résumé" : ", no résumé"}, links ${profile.widths[0]}px and résumé ${profile.widths[1]}px wide`,
       );
       const shots = await page.evaluate(() => ({
         windows: [...document.querySelectorAll("img.work-shot-window")].filter((i) => i.offsetParent !== null).length,
