@@ -89,6 +89,9 @@ shipped them, newest first.
   unchanged.
 - **Tablets start every hero where phones do,** 40px under the bar; the
   argument centres in the screen only from lg.
+- **The contact icons are centred under the résumé** in the rail and the
+  menu, and the phone profile reads "Open to work | Metro Vancouver" on one
+  line, the roles under it.
 - **The rail's theme toggle sits directly under the portrait,** beside the
   name on a tall screen and under the avatar on a short one: one grid,
   two arrangements.

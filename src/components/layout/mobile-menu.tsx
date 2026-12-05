@@ -11,6 +11,9 @@ import { media } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
 import type { NavEntry } from "@/lib/content/navigation";
 
+/** Menu, and Close in the same place on the sheet: one look for both. */
+const BAR_BUTTON = cn(RING_CONTROL, CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5");
+
 /**
  * The phone's navigation: a bar that says where you are, and a labelled Menu
  * button that opens the rail as a full-screen sheet.
@@ -80,7 +83,7 @@ export function MobileMenu({
             sheet.current?.showModal();
             setOpen(true);
           }}
-          className={cn(RING_CONTROL, CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5")}
+          className={BAR_BUTTON}
         >
           <Icon name="menu" className="size-3.5" />
           Menu
@@ -105,7 +108,7 @@ export function MobileMenu({
             <button
               type="button"
               onClick={close}
-              className={cn(RING_CONTROL, CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5")}
+              className={BAR_BUTTON}
             >
               <Icon name="close" className="size-3.5" />
               Close

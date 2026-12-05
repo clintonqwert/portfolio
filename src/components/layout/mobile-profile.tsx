@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Availability, ContactLinks, Location } from "@/components/layout/profile-details";
+import { Availability, ContactLinks } from "@/components/layout/profile-details";
 import { ResumeButton } from "@/components/layout/resume-button";
 import type { ProfileSummary } from "@/types/content";
 
@@ -45,15 +45,19 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
         <p className="mt-4 font-display text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-ink md:mt-0">
           {profile.role}
         </p>
-        <Location area={profile.area} className="mt-1.5" />
 
-        <Availability availability={profile.availability} align="center" className="mt-4 md:mt-3 md:items-start md:text-left" />
+        <Availability
+          availability={profile.availability}
+          area={profile.area}
+          align="center"
+          className="mt-3 md:mt-2.5 md:items-start md:text-left"
+        />
 
         {/* The links, and the résumé under them at exactly their width:
             w-fit sizes the column to the row of icons, and the button
             stretches to it (owner, 2026-12-05). */}
         <div className="mt-5 flex w-fit flex-col items-stretch gap-2 md:mt-4">
-          <ContactLinks links={profile.contacts} align="center" />
+          <ContactLinks links={profile.contacts} />
           <ResumeButton href={profile.resumeHref} className="py-3 text-sm" />
         </div>
       </div>

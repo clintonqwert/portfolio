@@ -68,7 +68,7 @@ The portrait is always square, with the theme toggle directly under it:
 full width on a tall screen (from 58rem), the name under it and the
 toggle beside the name; a 64px avatar on a shorter one, the toggle under it
 and the name beside both. The footer has the availability (a status label
-and the roles), the résumé and the contacts. The résumé download is in
+and the roles), the résumé and the contacts, centred under it. The résumé download is in
 the accent everywhere on the site, and the contacts are the same four icon
 buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
 
@@ -85,11 +85,11 @@ with the breadcrumb under it (the pages drop their own below 1024px), and a
 modal `<dialog>`, so focus stays in it and Esc closes it) with 44px rows,
 the portrait, role and an icon-only theme toggle at the top, and the résumé
 and contacts at the foot. On the overview the hero opens with a profile card
-(portrait, role title, a pin and "Metro Vancouver", availability, icon
-links, résumé), centred on a phone and in a row on a tablet, and the skills
-strip is its rule. The bar has the name, so the card leaves it out, and the
-headline says what the work is rather than repeating the title. The menu's
-contacts are the same icon buttons.
+(portrait, role title, "Open to work | Metro Vancouver" on one line with
+the roles under it, icon links, résumé), centred on a phone and in a row on
+a tablet, and the skills strip is its rule. The bar has the name, so the
+card leaves it out, and the headline says what the work is rather than
+repeating the title. The menu's contacts are the same icon buttons.
 
 On a phone or a tablet every page's first line sits 40px under the bar (the
 hero centres only from lg). On a phone, heroes are only

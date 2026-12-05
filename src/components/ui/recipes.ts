@@ -15,5 +15,5 @@ export const EASE = "duration-[var(--duration-fast)] ease-[var(--ease-out-quart)
  */
 export const RING_CONTROL = `inline-flex cursor-pointer items-center justify-center text-rail-ink shadow-[inset_0_0_0_1px_var(--color-rail-line)] transition-[color,box-shadow] hover:shadow-[inset_0_0_0_1px_var(--color-rail-ink)] ${EASE}`;
 
-/** The small-capitals label inside a ring control: Menu, Close, the studio link. */
+/** The small-capitals label inside a ring control: the bar's Menu and Close. */
 export const CONTROL_LABEL = "font-display text-xs font-medium uppercase leading-4 tracking-[0.08em]";
