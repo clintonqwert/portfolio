@@ -55,58 +55,67 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
 
 const EASE = "duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]";
 
+/**
+ * One row of the rail, shared by links and by a heading that is also a page.
+ *
+ * The page you are on is an ink pill: the row is the site's .chip, its label
+ * set semibold, and its number reversed with it. Other rows answer the
+ * pointer with the sunk fill and ink text, and nothing moves, so the rows hold
+ * still from page to page.
+ *
+ * 5px padding on a 20px line is a 30px row. The floor is the 24px WCAG 2.2
+ * target minimum. A 32px row (py-1.5) put the rail 11px over a 1366x768
+ * window, so the rows give back the 2px each.
+ * outline-offset-2 keeps the focus ring off the pill's own ink, where an
+ * ink ring would vanish.
+ */
+function rowClass(current: boolean) {
+  return `group relative flex items-center gap-2 px-2.5 py-[5px] font-display text-md leading-5 no-underline outline-offset-2 transition-colors ${EASE} ${
+    current ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink"
+  }`;
+}
+
 function RailList({ links }: { links: NavEntry[] }) {
   const pathname = usePathname();
   const isCurrent = (href: string) => href === pathname;
 
   return (
-    <ul>
+    <ul className="space-y-px">
       {grouped(links).map((item) => {
         if (item.kind === "link") {
           return <RailLink key={item.href} link={item} current={isCurrent(item.href)} />;
         }
 
         const { heading } = item;
-        // A section label above a cluster of related links, styled like
-        // every other small-caps label on the site rather than as a nav
-        // item — it is context, not a fourth level of the drop cap.
-        //
-        // py-2 rather than the smaller pt-4/pb-1 this shipped with first:
-        // that pairing measured 19px tall, under the WCAG 2.2 24px target
-        // floor, because label text is 10px against the real links' 12px.
-        // The my-2 on the <li> is what separates the group from its
-        // neighbours — margin, not padding, so it doesn't inflate the link's
-        // own hit area — and the margins collapse, so the practice pages
-        // after the last group get the same 8px the groups do between them.
-        const row = "relative flex items-baseline py-2 pl-2.5 label";
         const current = heading.href ? isCurrent(heading.href) : false;
+        // my-2 separates a group from its neighbours. The margins collapse,
+        // so the pages after the last group get the same 8px the groups do.
         return (
           <li key={heading.label} className="my-2">
             {heading.href ? (
-              // A heading that is also a page (AutoTrader.ca) carries a
-              // number and answers the pointer like any link; one that is
-              // not (DriftPilot Studio) has neither, which is how a reader
-              // tells them apart without either looking like a button.
+              // A heading that is also a page (AutoTrader.ca) is a row like
+              // any link, with a number. One that is not (DriftPilot Studio)
+              // is a small muted caption with neither, which is how a reader
+              // tells them apart.
               <Link
                 href={heading.href}
                 aria-current={current ? "page" : undefined}
-                className={`group ${row} no-underline transition-colors ${EASE} ${
-                  current ? "font-medium text-rail-ink" : "text-rail-muted hover:text-rail-ink"
-                }`}
+                className={rowClass(current)}
               >
-                <Marker current={current} className="left-0 top-2 bottom-2" />
                 {heading.label}
                 {heading.index ? <Index value={heading.index} current={current} /> : null}
               </Link>
             ) : (
-              <span className={`${row} text-rail-muted`}>{heading.label}</span>
+              <span className="block px-2.5 pb-1 pt-1.5 font-display text-2xs font-medium text-rail-muted">
+                {heading.label}
+              </span>
             )}
 
-            {/* The rule down the group's left edge ties its pages to the
-                heading, and the current one is marked on it. */}
-            <ul className="ml-2.5 border-l border-rail-line">
+            {/* The group's pages are set in under their heading, so the pill
+                on a nested page starts at the indent too. */}
+            <ul className="ml-3 mt-px space-y-px">
               {item.links.map((link) => (
-                <RailLink key={link.href} link={link} current={isCurrent(link.href)} nested />
+                <RailLink key={link.href} link={link} current={isCurrent(link.href)} />
               ))}
             </ul>
           </li>
@@ -116,58 +125,15 @@ function RailList({ links }: { links: NavEntry[] }) {
   );
 }
 
-function RailLink({
-  link,
-  current,
-  nested = false,
-}: {
-  link: NavLink;
-  current: boolean;
-  nested?: boolean;
-}) {
-  // The drop cap is decorative splitting of one word, so the label is
-  // given to assistive tech whole and the spans are hidden from it.
-  const [first = "", ...rest] = [...link.label];
+function RailLink({ link, current }: { link: NavLink; current: boolean }) {
   return (
     <li>
       <Link
         href={link.href}
         aria-current={current ? "page" : undefined}
-        aria-label={link.label}
-        // py-1.5 is a floor, not a rhythm choice: at this type size
-        // anything less puts the row under the 24px WCAG 2.2 target
-        // minimum. It shipped at 3px once and measured 22.8px.
-        // A nested link (myGarage under AutoTrader.ca, Riflessi under
-        // DriftPilot Studio) is set in by its group's margin and rule rather
-        // than by a smaller type size, so the 24px target floor still holds.
-        className={`group relative flex items-baseline py-1.5 no-underline transition-colors ${EASE} ${
-          nested ? "pl-3.5" : "pl-2.5"
-        } ${current ? "text-rail-ink" : "text-rail-muted hover:text-rail-ink"}`}
+        className={rowClass(current)}
       >
-        {/* Nested, the marker sits on the group's 1px rule: 3px wide from
-            2px left of the link's edge, so it is centred on the line. */}
-        <Marker
-          current={current}
-          className={nested ? "-left-[2px] top-1.5 bottom-1.5" : "left-0 top-1.5 bottom-1.5"}
-        />
-        {/* One size in both states. The current page's first letter used to
-            grow from lg to xl, and the rail stays mounted across navigations,
-            so every row under it jumped 2px on each click. The marker, the
-            weight and the number's chip already say where you are. */}
-        <span
-          aria-hidden="true"
-          className={`font-display text-lg font-bold leading-none text-rail-ink transition-transform ${EASE} group-hover:translate-x-0.5`}
-        >
-          {first}
-        </span>
-        <span
-          aria-hidden="true"
-          className={`font-display text-xs uppercase leading-none tracking-[0.06em] transition-transform ${EASE} group-hover:translate-x-0.5 ${
-            current ? "font-semibold text-rail-ink" : "font-medium"
-          }`}
-        >
-          {rest.join("")}
-        </span>
+        <span className="min-w-0 truncate">{link.label}</span>
         <Index value={link.index} current={current} />
       </Link>
     </li>
@@ -175,40 +141,19 @@ function RailLink({
 }
 
 /**
- * The rule beside the page you are on. Marked three ways — this rule, the
- * weight and the number's chip — so position never rests on colour alone.
- * Square, like everything else here. It reaches 60% on hover too, not just on
- * the current page: a link should answer before it's clicked, the same way a
- * work card's hairline firms up under the cursor.
- */
-function Marker({ current, className }: { current: boolean; className: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute w-[3px] bg-rail-ink transition-opacity ${EASE} ${className} ${
-        current ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-      }`}
-    />
-  );
-}
-
-/**
  * The page's number, right-aligned like a contents page. It is the number the
  * page's hero and chapter bar carry, so the "02" a reader sees there can be
- * found here; on the current page it is the hero's own ink chip. The padding
- * is there in both states so the digits stay in one column.
- *
- * -my-0.5 takes the chip's padding back out of the row's height. Aligned on
- * the baseline, the padding hung below the drop cap's descent and made every
- * link row 1px taller: 9px over the rail, more than it had to spare at 768px.
- * tracking-normal because a heading row's .label tracks its text 0.1em.
+ * found here. Inside the pill it takes the pill's paper colour; elsewhere it
+ * recedes until its row is hovered. data-index is what the behaviour check
+ * reads to hold it equal to the hero's.
  */
 function Index({ value, current }: { value: string; current: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`-my-0.5 ml-auto px-1.5 py-0.5 meta leading-none tracking-normal transition-colors ${EASE} ${
-        current ? "chip" : "text-rail-muted group-hover:text-rail-ink"
+      data-index
+      className={`ml-auto meta leading-none transition-colors ${EASE} ${
+        current ? "" : "text-rail-muted group-hover:text-rail-ink"
       }`}
     >
       {value}
@@ -264,8 +209,8 @@ function BarNav({ links }: { links: NavEntry[] }) {
               <Link
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`block whitespace-nowrap px-2.5 py-1.5 font-display text-xs font-medium uppercase tracking-[0.04em] no-underline transition-colors ${EASE} ${
-                  isActive ? "chip" : "text-rail-muted"
+                className={`block whitespace-nowrap px-2.5 py-1.5 font-display text-sm leading-4 no-underline transition-colors ${EASE} ${
+                  isActive ? "chip font-semibold" : "font-medium text-rail-muted hover:text-rail-ink"
                 }`}
               >
                 {link.label}

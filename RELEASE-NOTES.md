@@ -14,6 +14,17 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **The rail is redesigned.** The drop cap and the tracked capitals are
+  gone: every nav label is sentence-case Archivo at 14px, and the current
+  page is an ink pill (the site's `.chip`) with its number reversed inside
+  it. Other rows take the sunk fill on hover, and nothing moves. Nested pages
+  are set in under their heading without the rule, "DriftPilot Studio" is a
+  small caption, and the focus ring sits outside the pill. The name, role,
+  Résumé buttons, theme toggle and the phone strip's pills drop their
+  capitals too, and the rail spells myGarage as the case study does. Rows
+  are 30px, so the rail still fits a 1366×768 window, and `check:behaviour`
+  now checks that the current page is a pill and reads its number from
+  `[data-index]`.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track

@@ -39,7 +39,8 @@ export async function run() {
       const marked = [...document.querySelectorAll('.rail [aria-current="page"]')];
       return {
         count: marked.length,
-        rail: marked[0]?.querySelector(".chip")?.textContent.trim() ?? null,
+        rail: marked[0]?.querySelector("[data-index]")?.textContent.trim() ?? null,
+        pill: marked[0]?.classList.contains("chip") ?? false,
         hero: document.querySelector("#top .chip")?.textContent.trim() ?? null,
         rows: document.querySelector('.rail nav[aria-label="Sections"] > ul')?.getBoundingClientRect().height,
       };
@@ -48,8 +49,8 @@ export async function run() {
     // The overview's hero has no number chip; every other page's does.
     const numbered = path === "/" ? r.rail !== null : r.rail !== null && r.rail === r.hero;
     check(
-      r.count === 1 && numbered,
-      `${path}: the rail marks ${r.count} page(s), numbered ${r.rail}${path === "/" ? "" : ` (hero ${r.hero})`}`,
+      r.count === 1 && r.pill && numbered,
+      `${path}: the rail marks ${r.count} page(s)${r.pill ? " as an ink pill" : ", not as a pill"}, numbered ${r.rail}${path === "/" ? "" : ` (hero ${r.hero})`}`,
     );
     await page.close();
   }

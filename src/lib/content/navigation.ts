@@ -57,12 +57,7 @@ export async function getNavLinks(): Promise<NavEntry[]> {
     // the heading doubles as that page's own link.
     { kind: "heading", label: "AutoTrader.ca", href: "/autotrader", index: "01" },
     { kind: "link", href: "/work/tadvantage", label: "Tadvantage", index: "02", indent: true },
-    // Capitalised here only: RailNav renders a label's first character large
-    // and forces the rest to uppercase for a drop-cap effect, so a label
-    // starting lowercase rendered as "mYGARAGE". The case study itself keeps
-    // "myGarage" everywhere else, matching how the feature is actually named
-    // in its own prose and in the track record.
-    { kind: "link", href: "/work/mygarage", label: "MyGarage", index: "03", indent: true },
+    { kind: "link", href: "/work/mygarage", label: "myGarage", index: "03", indent: true },
     { kind: "link", href: "/work/luxury-tax", label: "Luxury tax", index: "04", indent: true },
 
     // No href: DriftPilot the studio has no landing page of its own on this
@@ -91,8 +86,7 @@ export async function getNavLinks(): Promise<NavEntry[]> {
  *
  * Derived from getNavLinks rather than written out again, so the reading path
  * a page's footer offers can never disagree with the rail beside it. Case
- * studies carry their own name and headline: the rail's "MyGarage" is
- * capitalised only for its drop cap (see above), and a footer is not a rail.
+ * studies carry their own name and headline, since a footer is not a rail.
  */
 export async function getReadingOrder(): Promise<PageLink[]> {
   const [entries, studies] = await Promise.all([getNavLinks(), getCaseStudies()]);

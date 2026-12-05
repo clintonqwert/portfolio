@@ -41,7 +41,7 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
           <a
             href={RESUME.href}
             download
-            className="chip display flex items-center justify-between gap-2 px-3 py-2 text-2xs uppercase tracking-[0.08em] no-underline transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:opacity-80"
+            className="chip flex items-center justify-between gap-2 px-3 py-2 font-display text-sm font-semibold no-underline outline-offset-2 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:opacity-80"
           >
             Résumé
             <span aria-hidden="true">↓</span>
@@ -57,7 +57,7 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
       <header className="sticky top-0 z-[var(--z-rail)] border-b border-rail-line bg-rail lg:hidden">
         <div className="flex items-center justify-between gap-3 px-3 py-2">
           <Link href="/" className="no-underline">
-            <span className="font-display text-md font-bold text-rail-ink">
+            <span className="font-display text-md font-semibold text-rail-ink">
               {NAME}
             </span>
           </Link>
@@ -66,7 +66,7 @@ export function SiteRail({ links }: { links: NavEntry[] }) {
             <a
               href={RESUME.href}
               download
-              className="chip display px-3 py-1.5 text-3xs uppercase tracking-[0.08em] no-underline"
+              className="chip px-3 py-1.5 font-display text-xs leading-4 font-semibold no-underline outline-offset-2"
             >
               Résumé ↓
             </a>
