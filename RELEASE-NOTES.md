@@ -14,100 +14,78 @@ shipped them, newest first.
 
 ## Unreleased
 
-- **The rail is redesigned.** The drop cap is gone: every nav label is
-  set in capitals, the voice of the hero titles, and the current page is an
-  ink pill (the site's `.chip`) with its number reversed inside it. Other
-  rows take the sunk fill on hover, and nothing moves. Nested pages are set
-  in under their heading without the rule, and the focus ring sits outside
-  the pill. The portrait fills the rail's width instead of leaving a gap on
-  its right, and the rail still fits a 1366×768 window.
-- **The overview's headline is in capitals,** like every other page's hero
-  (owner, 2026-12-05). PRODUCT.md records the change.
-- **The résumé button is in the accent,** in the rail, the phone menu and
-  the phone profile, so it reads as an action and not as a nav row.
-- **The phone has a menu.** The strip of ten pills that scrolled sideways
-  under the bar is gone. The bar, in the page's gutter, has the name with
-  the breadcrumb under it, and a labelled Menu button; the pages drop their
-  own breadcrumb below 1024px. Menu opens the rail's own list as a
-  full-screen sheet with 44px rows, the portrait and role with an icon-only
-  theme toggle beside them, then the résumé and contacts. The sheet is a
-  modal `<dialog>`: focus stays in it, Esc closes it, the page under it
-  stops scrolling, and choosing a page closes it.
-- **The overview's phone profile opens the hero.** Centred on a phone, in
-  a row on a tablet: portrait, place, availability, the links as icon
-  buttons (email, GitHub, LinkedIn) with driftpilot.ca as a labelled
-  button, then the résumé. It repeats neither the name (in the bar) nor the
-  role (the headline under it), and the skills strip is its rule instead of
-  a line. The hero's own résumé button shows only on a desktop.
-- **The availability dot is the accent, and glows.** A halo, and a slow
-  ring under normal motion only.
-- **Every phone hero starts 40px under the bar** and is as tall as its
-  content, so pages read the same from the top and no short hero leaves an
-  empty screen. `--bar-height` is 57px, the menu bar's real height (it was
-  still the old two-row bar's 89px).
-- **No scroll cue on phones; on a tablet the hero fits above it.** A hero
-  with a shot is one screen tall from md to xl, the shot taking the height
-  that is left (cropped from its top, gone under 8rem). The overview's
-  headline is two lines in capitals (22ch), and it tightens its spacing on
-  desktop windows under 52rem tall.
-- **The overview's headline is "I build web products end to end."** (owner,
-  2026-12-05). The role title is back under the portrait in the phone
-  profile, so the headline says what the work is instead of repeating it;
-  the lede is the rest of the sentence. The social card shows both.
-- **Location is "Metro Vancouver" with a pin** in the rail, the menu and the
-  phone profile. The structured data and screening facts keep the city.
-- **The menu's contacts are icon buttons,** like the phone profile's, and
-  the availability line wraps only when it has to.
-- **A phone's work-card pans play on their own, with Pause.** They were
-  driven by the reader's scroll; now each pans down and back while its card
-  is on screen, under the same Play/Pause button as the Riflessi recording,
-  which is one shared component now.
-- **A tablet on its side sets the hero's text beside its shot,** square
-  and cropped from the page's top, over the facts box; the text steps down
-  a size to fit its half.
-- **The portrait is always a square,** so the whole face shows everywhere:
-  full width on a tall screen, a 64px avatar beside the name on a short
-  one (an iPad mini on its side cut it off).
-- **One set of contact links:** four 40px icon buttons (email, GitHub,
-  LinkedIn, the DriftPilot DP mark) in the rail, the menu and the phone
-  profile. The phone profile's résumé is exactly their width.
-- **"Open to work" is a status label** with the glowing dot, which never
-  wraps, and the roles are the line under it.
-- **Every résumé link is the orange button,** in the hero, the contact block
-  and every page's close too; in the hero, "View selected work" is the
-  outlined one beside it.
-- **The CR mark is on the site,** as a wordmark with the name beside it on
-  two lines ("Clinton Jay / Ramonida."): at the head of the rail, and in the
-  phone bar and the menu's bar with the breadcrumb under it. It links
-  home and inverts in the dark theme. The rail's profile card leads with the
-  role now the name is above it, and its large portrait starts at 58rem
-  (928px), where the rail has the room. The bar is 71px (`--bar-height`),
-  and the menu's rows are 38px so it still fits a 375x800 screen.
-- **Every name and hero title ends on a full stop,** as the rail's name and
-  the overview's headline did: the phone bar, the menu, every page's title
-  and the social card. Drawn, so the titles' text and search snippets are
-  unchanged.
-- **Tablets start every hero where phones do,** 40px under the bar; the
-  argument centres in the screen only from lg.
-- **The contact icons are centred under the résumé** in the rail and the
-  menu, and the phone profile reads "Open to work | Metro Vancouver" on one
-  line, the roles under it.
-- **The rail's theme toggle sits directly under the portrait,** beside the
-  name on a tall screen and under the avatar on a short one: one grid,
-  two arrangements.
-- **The phone menu fits one screen,** down to 375x800.
-- **A case study's tall capture pans on a phone** through a 16:10 window,
-  with the same Pause as the work cards.
-- **Shared chrome.** Stroke icons (`ui/icons.tsx`) and the hairline control
-  recipe (`ui/recipes.ts`) replace copies in five files; the theme toggle is
-  icon-only, and the unused contact layouts are gone.
-- **Checks.** `check:behaviour` holds the cue absent at five phone sizes,
-  present then gone on scroll at ten tablet sizes, covering nothing in any
-  hero at seven, and every page's first line at one height on a phone. It
-  also covers the bar's breadcrumb, the sheet's pill, Esc and navigation
-  from the sheet, the profile's links and résumé (and that the two match in
-  width), the phone pan's Pause and Play, a square portrait at four window
-  sizes, and the menu fitting a 375x800 screen.
+- **UX: the rail, the phone menu, and heroes that fit tablets.**
+  - **The rail is an ink-pill index.** Nav labels are set in capitals, and
+    the current page is an ink pill (the site's `.chip`) with its number
+    reversed inside it. Other rows take the sunk fill on hover, and nothing
+    moves. Nested pages are set in under their heading, and the focus ring
+    sits outside the pill. The rail still fits a 1366×768 window.
+  - **The CR mark is on the site,** as a wordmark with the name beside it on
+    two lines ("Clinton Jay / Ramonida."), at the head of the rail and in the
+    phone's bars, linking home. It is drawn from the rail's ink and paper
+    tokens through a mask, so the dark theme's mark is not the light one
+    inverted. Every name and hero title ends on a full stop, drawn, so the
+    titles' text and search snippets are unchanged.
+  - **The rail's profile:** a square portrait, so the whole face shows in
+    every window: the rail's full width from 58rem (928px) tall, a 64px
+    avatar below that. The role and "Metro Vancouver" with a pin sit beside
+    or under it, and the icon-only theme toggle directly under it. The
+    footer has "Open to work" as a status label with the availability dot,
+    the roles under it, the résumé, and four 40px contact icon buttons
+    (email, GitHub, LinkedIn, the DriftPilot DP mark), centred.
+  - **The phone has a menu.** The sideways strip of ten pills is gone. The
+    bar (71px, `--bar-height`, which it takes rather than measures) has the
+    wordmark with the breadcrumb under it, and a labelled Menu button; the
+    pages drop their own breadcrumb below 1024px. Menu opens a modal
+    `<dialog>`: the profile, the rail's own list with 38px rows, then the
+    availability, the résumé and the contacts, on one 375×800 screen. Focus
+    stays in it, Esc closes it, the page under it stops scrolling, and
+    choosing a page closes it.
+  - **The overview's headline is "I build web products end to end."**, in
+    capitals like every other hero (owner, 2026-12-05); the lede is the rest
+    of the sentence, and the social card shows both. Below 1024px a profile
+    opens the hero: portrait, role, "Open to work | Metro Vancouver", the
+    contact icons and the résumé at exactly their width, centred on a phone
+    and in a row on a tablet, with the skills strip as its rule. The hero
+    tightens its spacing on desktop windows under 52rem tall.
+  - **The résumé is the orange button everywhere:** the rail, the menu, the
+    phone profile, the hero, the contact block and every page's close. Beside
+    it in the hero, "View selected work" is outlined. The accent's places are
+    now the résumé, the one key figure, link hover and the availability dot
+    (owner, 2026-12-05), and AGENTS.md, PRODUCT.md and the README say so.
+  - **Heroes on phones and tablets.** Every page's first line sits 40px under
+    the bar; a phone's hero is as tall as its content. There is no scroll cue
+    on a phone, nor in a window of a tablet's width shorter than any tablet
+    (md to xl, under 48rem tall), where the cue landed on the facts box. On
+    a tablet the cue stays, and a hero with a shot fits one screen: the shot
+    takes the height left, cropped from its top and never taller than its
+    picture, and goes under 8rem. A tablet on its side sets the text beside
+    a square shot, over the facts box, a size smaller.
+  - **Pans play on their own on a phone, with Pause.** A work card's page
+    pans down and back while at least half of it is on screen, under the
+    same Play/Pause button as the Riflessi recording. A case study's tall
+    capture does the same through a 16:10 window that is there in the first
+    paint, so nothing under it moves when the script arrives. Under reduced
+    motion or Save-Data nothing pans and the capture shows whole.
+  - **Location is "Metro Vancouver"** in the rail, the menu and the phone
+    profile. The structured data and the screening facts keep the city.
+  - **Shared parts.** The profile reaches the chrome as props
+    (`getProfileSummary`), so no component imports the content layer, and
+    the nav's types live with the others in `src/types/content.ts`. The
+    icons (`ui/icons.tsx`), the hairline control (`ui/recipes.ts`), the
+    résumé button (in three sizes), the Play/Pause button, the pan
+    (`ShotPan`) and its pace (`panDuration`) are each defined once.
+  - **Checks.** `check:behaviour` holds the cue absent at five phone sizes
+    and three short windows, present then gone on scroll at ten tablet
+    sizes, and covering nothing in any hero at all thirteen, where every
+    hero shot must also fill its frame. It holds every page's first line at
+    one height, the phone bar at `--bar-height` on every page and the 404,
+    the tall capture's window before any script, the bar's breadcrumb, the
+    sheet (its pill, Esc, navigation), the profile's links and résumé, the
+    pans' Pause and Play, a square portrait at four window sizes, and the
+    menu fitting a 375×800 screen. Each screen size reuses one page across
+    the routes, and entrance animations are finished rather than waited
+    for, so the suite runs in 36s locally where it took 154s.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track
