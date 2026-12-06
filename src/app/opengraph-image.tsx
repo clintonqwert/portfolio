@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-import { FACTS, LEDE, LOCATION, NAME, ROLE_TITLE } from "@/lib/content/profile";
+import { FACTS, HEADLINE, LEDE, LOCATION, NAME, ROLE_TITLE } from "@/lib/content/profile";
 
 /**
  * The Open Graph card, generated at build time rather than shipped as a PNG.
@@ -74,7 +74,7 @@ export default async function OpengraphImage() {
               color: INK,
             }}
           >
-            {NAME}
+            {`${NAME}.`}
           </div>
           <div
             style={{
@@ -85,9 +85,10 @@ export default async function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            {/* The position, not the headline: the card already names the
-                role above, and the headline starts with it. */}
-            {LEDE}
+            {/* The headline and lede together: one sentence split across two
+                lines on the page, and the lede alone starts mid-thought. The
+                role title is the card's own line above. */}
+            {`${HEADLINE} ${LEDE}`}
           </div>
         </div>
           <img src={mark} width={120} height={101} alt="" />

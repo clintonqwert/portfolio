@@ -14,6 +14,78 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **UX: the rail, the phone menu, and heroes that fit tablets.**
+  - **The rail is an ink-pill index.** Nav labels are set in capitals, and
+    the current page is an ink pill (the site's `.chip`) with its number
+    reversed inside it. Other rows take the sunk fill on hover, and nothing
+    moves. Nested pages are set in under their heading, and the focus ring
+    sits outside the pill. The rail still fits a 1366×768 window.
+  - **The CR mark is on the site,** as a wordmark with the name beside it on
+    two lines ("Clinton Jay / Ramonida."), at the head of the rail and in the
+    phone's bars, linking home. It is drawn from the rail's ink and paper
+    tokens through a mask, so the dark theme's mark is not the light one
+    inverted. Every name and hero title ends on a full stop, drawn, so the
+    titles' text and search snippets are unchanged.
+  - **The rail's profile:** a square portrait, so the whole face shows in
+    every window: the rail's full width from 58rem (928px) tall, a 64px
+    avatar below that. The role and "Metro Vancouver" with a pin sit beside
+    or under it, and the icon-only theme toggle directly under it. The
+    footer has "Open to work" as a status label with the availability dot,
+    the roles under it, the résumé, and four 40px contact icon buttons
+    (email, GitHub, LinkedIn, the DriftPilot DP mark), centred.
+  - **The phone has a menu.** The sideways strip of ten pills is gone. The
+    bar (71px, `--bar-height`, which it takes rather than measures) has the
+    wordmark with the breadcrumb under it, and a labelled Menu button; the
+    pages drop their own breadcrumb below 1024px. Menu opens a modal
+    `<dialog>`: the profile, the rail's own list with 38px rows, then the
+    availability, the résumé and the contacts, on one 375×800 screen. Focus
+    stays in it, Esc closes it, the page under it stops scrolling, and
+    choosing a page closes it.
+  - **The overview's headline is "I build web products end to end."**, in
+    capitals like every other hero (owner, 2026-12-05); the lede is the rest
+    of the sentence, and the social card shows both. Below 1024px a profile
+    opens the hero: portrait, role, "Open to work | Metro Vancouver", the
+    contact icons and the résumé at exactly their width, centred on a phone
+    and in a row on a tablet, with the skills strip as its rule. The hero
+    tightens its spacing on desktop windows under 52rem tall.
+  - **The résumé is the orange button everywhere:** the rail, the menu, the
+    phone profile, the hero, the contact block and every page's close. Beside
+    it in the hero, "View selected work" is outlined. The accent's places are
+    now the résumé, the one key figure, link hover and the availability dot
+    (owner, 2026-12-05), and AGENTS.md, PRODUCT.md and the README say so.
+  - **Heroes on phones and tablets.** Every page's first line sits 40px under
+    the bar; a phone's hero is as tall as its content. There is no scroll cue
+    on a phone, nor in a window of a tablet's width shorter than any tablet
+    (md to xl, under 48rem tall), where the cue landed on the facts box. On
+    a tablet the cue stays, and a hero with a shot fits one screen: the shot
+    takes the height left, cropped from its top and never taller than its
+    picture, and goes under 8rem. A tablet on its side sets the text beside
+    a square shot, over the facts box, a size smaller.
+  - **Pans play on their own on a phone, with Pause.** A work card's page
+    pans down and back while at least half of it is on screen, under the
+    same Play/Pause button as the Riflessi recording. A case study's tall
+    capture does the same through a 16:10 window that is there in the first
+    paint, so nothing under it moves when the script arrives. Under reduced
+    motion or Save-Data nothing pans and the capture shows whole.
+  - **Location is "Metro Vancouver"** in the rail, the menu and the phone
+    profile. The structured data and the screening facts keep the city.
+  - **Shared parts.** The profile reaches the chrome as props
+    (`getProfileSummary`), so no component imports the content layer, and
+    the nav's types live with the others in `src/types/content.ts`. The
+    icons (`ui/icons.tsx`), the hairline control (`ui/recipes.ts`), the
+    résumé button (in three sizes), the Play/Pause button, the pan
+    (`ShotPan`) and its pace (`panDuration`) are each defined once.
+  - **Checks.** `check:behaviour` holds the cue absent at five phone sizes
+    and three short windows, present then gone on scroll at ten tablet
+    sizes, and covering nothing in any hero at all thirteen, where every
+    hero shot must also fill its frame. It holds every page's first line at
+    one height, the phone bar at `--bar-height` on every page and the 404,
+    the tall capture's window before any script, the bar's breadcrumb, the
+    sheet (its pill, Esc, navigation), the profile's links and résumé, the
+    pans' Pause and Play, a square portrait at four window sizes, and the
+    menu fitting a 375×800 screen. Each screen size reuses one page across
+    the routes, and entrance animations are finished rather than waited
+    for, so the suite runs in 36s locally where it took 154s.
 - **v2: the overview is a landing page.** `/` leads with what Clinton builds
   and four proof points that each link to the page owning the fact, then the
   work as four cards named by capability, how the work is done, the track
@@ -22,8 +94,9 @@ shipped them, newest first.
   as a template with its source and measurements. Every new line was written
   and approved in a private brief first, and the secondary figures moved to
   the pages that own them.
-  - The headline is "Senior full-stack product engineer", the role title
-    follows it, and the roles sought add product roles.
+  - The role title becomes "Senior Full-Stack Product Engineer", and the
+    roles sought add product roles. (The headline that shipped with it was
+    replaced on 2026-12-05; see above.)
   - Riflessi's card plays its scroll recording; the others pan their live
     page on hover, loading it only then.
   - The scroll cue holds on the first screen of every page, under the

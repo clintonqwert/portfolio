@@ -1,15 +1,16 @@
 import Image, { getImageProps } from "next/image";
 
 import { media } from "@/lib/design-tokens";
+import { panDuration } from "@/lib/pan";
 import type { WorkPreview } from "@/types/content";
 
 /**
  * A work card's screenshot: a fixed window onto the top of a whole page,
  * which pans down the page while the card is hovered or keyboard-focused,
  * and returns to the top when the pointer leaves. On a phone there is no
- * hover, so the reader's own scroll drives the pan (.work-shot-frame's view
- * timeline). Off under reduced motion either way, and then the whole page is
- * never fetched.
+ * hover, so the pan plays on its own while the card is on screen, with a
+ * Pause button (ShotPan). Off under reduced motion either way, and then the
+ * whole page is never fetched.
  *
  * Two images, one on the other. At rest only the window loads: the page's
  * top, which is all the frame shows. The whole page is an <img> that is always
@@ -21,13 +22,11 @@ import type { WorkPreview } from "@/types/content";
  * lazy-loaded because a lazy image in view loads anyway. The window is a crop
  * of the page's top, so the page lands exactly over it.
  *
- * The pan runs at a steady pace: a long page takes longer to pass than a short
- * one, the way scrolling it would.
+ * The pan runs at a steady pace (panDuration): a long page takes longer to
+ * pass than a short one, the way scrolling it would.
  */
 export function WorkShot({ preview }: { preview: WorkPreview }) {
   const { window: top, page } = preview;
-  // ~1.75s per image-width of page: about 230px/s through a 390px window.
-  const pan = Math.min(10, Math.max(2.5, (page.height / page.width) * 1.75));
 
   const common = {
     src: page.src,
@@ -37,8 +36,8 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
     sizes: SHOT_SIZES,
   } as const;
   const { props: whole } = getImageProps({ ...common, quality: 90 });
-  // Phones pan the page as it scrolls by rather than on a held hover, so it
-  // is passing, not studied: a lighter encode is the right trade there.
+  // Phones play the pan on their own rather than on a held hover, so it is
+  // watched in passing, not studied: a lighter encode is the right trade.
   const {
     props: { srcSet: narrowSrcSet },
   } = getImageProps({ ...common, quality: 75 });
@@ -46,7 +45,7 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
   return (
     <figure
       className="work-shot-frame"
-      style={{ "--pan": `${pan.toFixed(2)}s` } as React.CSSProperties}
+      style={{ "--pan": panDuration(page.width, page.height) } as React.CSSProperties}
     >
       <Image
         src={top.src}

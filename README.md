@@ -60,8 +60,51 @@ client-side data fetching.
 
 The rail carries the profile — avatar, name, role, location, theme toggle — at
 top-left, then navigation, then availability, the résumé download and the
-contacts. Every page sits beside it in `<main>`, which takes the scroll at
-≥1024px so the rail never moves.
+contacts. Its labels are capitals, and the page you are on is an ink pill
+with its number. Every page sits beside it in `<main>`, which takes the
+scroll at ≥1024px so the rail never moves.
+
+The portrait is always square, with the theme toggle directly under it:
+full width on a tall screen (from 58rem), the role under it and the
+toggle beside the role; a 64px avatar on a shorter one, the toggle under it
+and the role beside both. The footer has the availability (a status label
+and the roles), the résumé and the contacts, centred under it. The résumé download is in
+the accent everywhere on the site, and the contacts are the same four icon
+buttons everywhere: email, GitHub, LinkedIn and the DriftPilot mark.
+
+The wordmark (`Wordmark`: the CR mark, `public/brand/cr-mark.png`, and the
+name beside it on two lines, "Clinton Jay / Ramonida.") heads the rail, the
+phone bar and the menu's bar, and links home. The mark is drawn from tokens
+in both themes, the rail's ink with the letters cut through to the rail,
+through a mask derived from the PNG (`cr-mark-mask.png`), so the dark theme is
+never the light one inverted. Under it in the bars is the breadcrumb, flush with the mark. The name
+and every hero title end on a full stop, drawn rather than written into the
+content.
+
+Below 1024px the rail becomes a sticky bar in the page's gutter: the wordmark,
+with the breadcrumb under it (the pages drop their own below 1024px), and a
+**Menu** button. Menu opens the rail's own list as a full-screen sheet (a
+modal `<dialog>`, so focus stays in it and Esc closes it) with 38px rows,
+so the whole menu fits a 375×800 screen,
+the portrait, role and an icon-only theme toggle at the top, and the résumé
+and contacts at the foot. On the overview the hero opens with a profile card
+(portrait, role title, "Open to work | Metro Vancouver" on one line with
+the roles under it, icon links, résumé), centred on a phone and in a row on
+a tablet, and the skills strip is its rule. The bar has the name, so the
+card leaves it out, and the headline says what the work is rather than
+repeating the title. The menu's contacts are the same icon buttons.
+
+On a phone or a tablet every page's first line sits 40px under the bar (the
+hero centres only from lg). On a phone, heroes are only
+as tall as their content, and there is no scroll cue; nor is there in a
+window of a tablet's width shorter than any tablet (md to xl, under 48rem
+tall). On a tablet the cue stays, and a hero with a shot fits one screen: the
+shot takes the height left, cropped from its top, never taller than its
+picture, and goes under 8rem. On a tablet on its side
+(lg to xl, landscape) the text and a square shot sit side by side over the
+facts box, the text a size smaller (the `tabland` variant).
+The overview tightens its spacing on desktop windows under 52rem tall (the
+`short` variant).
 
 ### The landing page
 
@@ -73,17 +116,25 @@ work** (four cards named by the capability each proves), **How I work**,
 **Experience**, **What's next, and what's still missing** (the roadmap's stages
 and the open gaps), and **Start a conversation**, the page's one ink block.
 
+Chrome shares two small modules: `src/components/ui/icons.tsx` (the stroke
+icons and the filled marks) and `src/components/ui/recipes.ts` (the hairline control, its label
+and the transition timing), so a control is styled in one place.
+
 A work card shows its live page through a window onto a whole-page capture
 that pans down while the card is hovered or focused, a scroll preview of the
 site; the whole page loads only on that intent. On a phone the cards stack,
-and each page pans as its card scrolls past (a CSS view timeline, no script;
-with Save-Data on, the window stays on the page's top and no whole page is
-fetched). Riflessi's card plays its scroll recording instead, and the AI
+and each page pans down and back on its own while its card is on screen,
+with a Pause button, as the Riflessi recording has (ShotPan; with Save-Data
+or reduced motion, the window stays on the page's top and no whole page is
+fetched). A case study's tall capture does the same below lg, through a
+16:10 window that is there in the first paint, so nothing moves when the
+page's script arrives. Riflessi's card plays its scroll recording instead, and the AI
 card shows the five roles. `check:behaviour` holds the actions, the
 nothing-at-rest promise, the card links and heights, and the pan.
 
-The accent (signal orange) appears on the primary action, the one key figure
-and link hover, and nowhere else (PRODUCT.md principle 5).
+The accent (signal orange) appears on the primary action (the résumé download,
+wherever it appears), the one key figure, link hover and the availability dot,
+and nowhere else (PRODUCT.md principle 5).
 
 v1's overview was a one-screen dashboard deck of tiles. Project OS keeps it as
 a template, with its source and its measurements, in

@@ -91,10 +91,10 @@ which is the thing the reader actually cannot verify from code.
    serves orientation — where you are, that there is more — and never
    performance for its own sake. One headline face throughout — Archivo
    widened, at a medium weight, after architech-template, whose scroll cue
-   the site also borrows (2026-09-26). It differs in case on purpose: the
-   landing's headline is a sentence and stays in sentence case, while a
-   secondary page's hero title is set in capitals, alone on its screen with
-   room around it (2026-09-25). The v1 overview was a one-screen deck of
+   the site also borrows (2026-09-26). Every hero headline is set in
+   capitals, the landing's included, and so are the rail's labels: the
+   landing's sentence-case headline (2026-09-25) moved to capitals by the
+   owner's decision on 2026-12-05. The v1 overview was a one-screen deck of
    tiles, dense because it was scanned; Project OS keeps it as a template.
 4. **The gaps are load-bearing.** Weaknesses are published in the same visual
    register as strengths. Never soften, hide, or visually demote them.
@@ -105,9 +105,13 @@ which is the thing the reader actually cannot verify from code.
    which is strictly monochrome and lets colour arrive through photography.
    The deep teal `#0F5C6B` that preceded it was retired on 2026-09-21 at his
    request; it was never his mark, and this is. For v2 he added one hue,
-   signal orange (2026-10-31), and it goes in three places only: the primary
-   action, the one key figure, and a link under the pointer. It says "act
-   here". Hierarchy is still carried by weight, case and rule, never by hue.
+   signal orange (2026-10-31), and it goes in four places only: the primary
+   action, which is the résumé download wherever it appears (the rail, the
+   phone menu and profile, the overview's hero and contact block, and every
+   page's close; 2026-12-05), the one key figure, a link under the pointer,
+   and the availability dot, the one live signal (2026-12-05). Where the
+   résumé sits beside another action, that one is outlined ("View selected
+   work" in the hero). It says "act here". Hierarchy is still carried by weight, case and rule, never by hue.
    A second hue, a tinted surface, or the accent on decoration would undo the
    identity, not extend it.
 

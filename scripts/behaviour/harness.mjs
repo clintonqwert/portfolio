@@ -18,6 +18,28 @@ export const ROUTES = [
 /** A case study with a hero shot, figures, an ink chapter and a diagram-free first chapter. */
 export const STUDY = "/work/riflessi";
 
+/**
+ * The screens the layout promises are checked on, one list each, so a check
+ * that adds a device adds it everywhere. Phones, upright and on their side.
+ */
+export const PHONES = [[375, 812], [390, 844], [430, 932], [844, 390], [932, 430]];
+
+/**
+ * The common tablet CSS viewports, upright and on their side: iPad mini,
+ * iPad, iPad Air, iPad Pro 11 and 12.9, Galaxy Tab S, and Surface Pro.
+ */
+export const TABLETS = [
+  [768, 1024], [1024, 768], [810, 1080], [820, 1180], [1180, 820],
+  [834, 1194], [1024, 1366], [1366, 1024], [800, 1280], [912, 1368],
+];
+
+/**
+ * Windows of a tablet's width that are shorter than any tablet: a small
+ * laptop's browser, a 7-inch tablet on its side. The hero is not fitted to
+ * hold its cue there, so the cue is not drawn (article.css).
+ */
+export const SHORT_WINDOWS = [[1024, 600], [900, 560], [1024, 640]];
+
 /** The landing's DriftPilot card, and the whole-page image its hover pans. */
 export const DRIFTPILOT_CARD = '.work-card:has(a[href="/work/driftpilot"])';
 export const DRIFTPILOT_PAGE = `${DRIFTPILOT_CARD} img.work-shot-image`;
@@ -56,9 +78,11 @@ export const check = (ok, what) => {
  * Hover and pointer come from the launch flags above; reduced motion is set
  * per page, so a check that needs it says so.
  */
-export async function open(path, { width, height, reduced = false, font, saveData = false, theme }) {
+export async function open(path, { width, height, reduced = false, font, saveData = false, theme, script = true }) {
   const page = await browser.newPage();
   await page.setViewport({ width, height });
+  // Without script: what the first paint draws, before hydration changes it.
+  if (!script) await page.setJavaScriptEnabled(false);
   // A stored theme, as the pre-paint script reads it; unset, the system's.
   if (theme) {
     await page.evaluateOnNewDocument((t) => {
@@ -84,10 +108,32 @@ export async function open(path, { width, height, reduced = false, font, saveDat
     if (host && !ORIGIN.includes(host)) r.abort().catch(() => {});
     else r.continue().catch(() => {});
   });
-  await page.goto(`${ORIGIN}${path}`, { waitUntil: "load", timeout: 30000 });
-  await page.evaluate(() => document.fonts.ready);
+  await visit(page, path);
   return page;
 }
+
+/**
+ * Load another route in a page that is already open, keeping its viewport
+ * and reader settings. A check that walks every route at one size reuses
+ * one page rather than opening a tab per route.
+ */
+export async function visit(page, path) {
+  await page.goto(`${ORIGIN}${path}`, { waitUntil: "load", timeout: 30000 });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+/**
+ * Bring the page to rest at once: every entrance animation (the headline's
+ * words, the reveals) jumps to its end, so a measurement sees where things
+ * settle without waiting a second and more for them to arrive. Loops and
+ * scroll-driven animations never end, so they are left alone.
+ */
+export const settle = (page) =>
+  page.evaluate(() => {
+    for (const a of document.getAnimations()) {
+      if (a.timeline === document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime)) a.finish();
+    }
+  });
 
 /** Whichever element is scrolling: <main> at desktop, the document below it. */
 export const scrollTo = (page, y) =>

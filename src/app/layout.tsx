@@ -8,6 +8,7 @@ import "./globals.css";
 import { SiteRail } from "@/components/layout/site-rail";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { getNavLinks } from "@/lib/content/navigation";
+import { getProfileSummary } from "@/lib/content/profile";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/seo";
 
 /*
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const navLinks = await getNavLinks();
+  const [navLinks, profile] = await Promise.all([getNavLinks(), getProfileSummary()]);
 
   return (
     // suppressHydrationWarning: ThemeScript sets data-theme before React runs,
@@ -78,7 +79,7 @@ export default async function RootLayout({
           Skip to content
         </a>
 
-        <SiteRail links={navLinks} />
+        <SiteRail links={navLinks} profile={profile} />
 
         {/* The rail's own border-r frames the left edge; this is its mirror
             on the right, so the whole >=1024px viewport reads as one ruled
