@@ -5,15 +5,16 @@ import { ResumeButton } from "@/components/layout/resume-button";
 import { ScrollCue } from "@/components/layout/scroll-cue";
 import type { ProofPoint } from "@/types/content";
 import { EASE } from "@/components/ui/recipes";
+import { cn } from "@/lib/utils";
 
 /**
  * The landing's first screen: who this is, what they do, the proof, and the
  * two things a reader came to do — see the work, or take the résumé.
  *
  * Built from the secondary pages' hero parts (.hero, .sheet, the per-word
- * rise, .titleblock, the scroll cue) so the two read as one system. Sentence
- * case, unlike a secondary page's capitals (PRODUCT.md principle 3): this is
- * a statement to read, not a page's name.
+ * rise, .titleblock, the scroll cue) so the two read as one system. Set in
+ * capitals like every page's hero title (owner, 2026-12-05; PRODUCT.md
+ * principle 3), so every page's first line speaks in one voice.
  *
  * The accent appears twice here: the résumé, the site's one call to act,
  * and the one key figure (PRODUCT.md principle 5).
@@ -92,11 +93,13 @@ export function LandingHero({
             {/* The résumé is the accent, as everywhere on the site (owner,
                 2026-12-05), so the way to the work beside it is outlined:
                 the two actions of this pair never both shout.
-                Desktop only: below lg the profile above the hero carries
-                the résumé, so the page offers it once. */}
+                Below lg, when the profile above the hero is given, it
+                carries the résumé, so the page offers it once; without one
+                this button is the résumé on every screen. */}
             <ResumeButton
               href={resume.href}
-              className="hidden gap-4 px-5 py-3 font-mono text-sm font-normal normal-case tracking-normal lg:flex"
+              size="large"
+              className={cn("gap-4", profile ? "hidden lg:flex" : "")}
             >
               Download résumé
               <span>PDF, {resume.size}</span>

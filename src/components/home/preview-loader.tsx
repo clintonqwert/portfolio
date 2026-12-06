@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { media } from "@/lib/design-tokens";
+import { savingData } from "@/lib/reader-preferences";
 
 /**
  * Gives a work card's whole-page image its source on intent: a pointer over
@@ -99,9 +100,4 @@ function load(img: HTMLImageElement) {
   delete img.dataset.src;
   delete img.dataset.srcset;
   delete img.dataset.srcsetNarrow;
-}
-
-function savingData(): boolean {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return connection?.saveData === true;
 }

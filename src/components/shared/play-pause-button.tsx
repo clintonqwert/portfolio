@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,9 +32,7 @@ export function PlayPauseButton({
         className,
       )}
     >
-      <svg aria-hidden="true" viewBox="0 0 10 10" className="size-2.5 shrink-0" fill="currentColor">
-        {playing ? <path d="M2 1h2v8H2zM6 1h2v8H6z" /> : <path d="M2.5 1v8l6.5-4z" />}
-      </svg>
+      <Icon name={playing ? "pause" : "play"} className="size-2.5" />
       {playing ? "Pause" : "Play"}
     </button>
   );

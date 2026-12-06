@@ -40,7 +40,8 @@ export function ContactBlock({
             paper, since the button's usual ink would vanish into the block. */}
         <ResumeButton
           href={resume.href}
-          className="px-5 py-3 font-mono text-sm font-normal normal-case tracking-normal hover:bg-canvas hover:text-ink"
+          size="large"
+          className="hover:bg-canvas hover:text-ink"
         >
           Download résumé
         </ResumeButton>

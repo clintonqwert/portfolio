@@ -117,8 +117,12 @@
       height: 100%;
     }
 
+    /* The frame shrinks to the height left, never grows past its image: a
+       tall tablet upright has more room than a 16:10 shot needs, and a
+       frame that grew into it showed up to 256px of empty frame under the
+       picture. The room left over sits under the caption. */
     .hero-fit .hero-media .shot-frame {
-      flex: 1 1 0;
+      flex: 0 1 auto;
       min-height: 0;
       overflow: hidden;
     }
@@ -210,7 +214,7 @@
     Largest Contentful Paint back by the whole stagger.
   */
   /* The face itself is .display-hero (globals.css), shared with the
-     landing's headline; the capitals are the secondary hero's alone. */
+     landing's headline, which is set in capitals too (owner, 2026-12-05). */
   .hero-title {
     text-transform: uppercase;
     line-height: 1.04;
@@ -310,6 +314,20 @@
     phone on its side; a tablet on its side is still over 700px tall.
   */
   @media (width < theme(--breakpoint-md)), (height < 30rem) {
+    .scroll-cue-dock {
+      display: none;
+    }
+  }
+
+  /*
+    Nor a window of a tablet's width that is shorter than any tablet: under
+    48rem (768px) tall between md and xl. A tablet's hero is fitted to hold
+    its text, facts and the cue (.hero-fit); a shorter window has no room
+    for all three, and the cue, held at the foot of the screen, landed on
+    the facts box (1024x600, 900x560). The shortest tablet the hero is
+    fitted to is 1024x768, an iPad on its side.
+  */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height < 48rem) {
     .scroll-cue-dock {
       display: none;
     }

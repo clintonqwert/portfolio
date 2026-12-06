@@ -8,8 +8,7 @@ import { ResumeButton } from "@/components/layout/resume-button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Wordmark } from "@/components/layout/wordmark";
 
-import type { NavEntry } from "@/lib/content/navigation";
-import type { ProfileSummary } from "@/types/content";
+import type { NavEntry, ProfileSummary } from "@/types/content";
 
 /**
  * The navigation rail. Fixed full-height chrome at ≥1024px; below that, a
@@ -50,7 +49,7 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
       </div>
 
       {/* ── mobile bar ─────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-[var(--z-rail)] border-b border-rail-line bg-rail lg:hidden">
+      <header className="sticky top-0 z-[var(--z-rail)] h-[var(--bar-height)] border-b border-rail-line bg-rail lg:hidden">
         <MobileMenu
           links={links}
           name={profile.name}
@@ -58,7 +57,7 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
           footer={
             <>
               <Availability availability={profile.availability} />
-              <ResumeButton href={profile.resumeHref} className="mt-3 py-3 text-sm" />
+              <ResumeButton href={profile.resumeHref} size="touch" className="mt-3" />
               <ContactLinks links={profile.contacts} className="mt-2" />
             </>
           }

@@ -58,7 +58,7 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
             stretches to it (owner, 2026-12-05). */}
         <div className="mt-5 flex w-fit flex-col items-stretch gap-2 md:mt-4">
           <ContactLinks links={profile.contacts} />
-          <ResumeButton href={profile.resumeHref} className="py-3 text-sm" />
+          <ResumeButton href={profile.resumeHref} size="touch" />
         </div>
       </div>
     </section>

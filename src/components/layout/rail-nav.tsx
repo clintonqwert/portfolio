@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { EASE } from "@/components/ui/recipes";
-import type { NavEntry, NavHeading, NavLink } from "@/lib/content/navigation";
+import { cn } from "@/lib/utils";
+import type { NavEntry, NavHeading, NavLink } from "@/types/content";
 
 /**
  * Rail navigation that knows which page you are on.
@@ -48,7 +49,7 @@ export function BarCrumbs({ links }: { links: NavEntry[] }) {
   trail.push({ label: page.label });
 
   return (
-    <nav aria-label="Breadcrumb" data-bar-crumbs className="mt-0.5 min-w-0">
+    <nav aria-label="Breadcrumb" data-bar-crumbs className="mt-1.5 min-w-0">
       <ol className="flex items-center gap-1.5 truncate font-display text-3xs font-medium uppercase leading-4 tracking-[0.08em] text-rail-muted">
         {trail.map((crumb, i) => {
           const last = i === trail.length - 1;
@@ -59,7 +60,7 @@ export function BarCrumbs({ links }: { links: NavEntry[] }) {
                   {crumb.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined} className={`truncate ${last ? "text-rail-ink" : ""}`}>
+                <span aria-current={last ? "page" : undefined} className={cn("truncate", last && "text-rail-ink")}>
                   {crumb.label}
                 </span>
               )}
@@ -113,11 +114,12 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
  * outline-offset-2 keeps the focus ring off the pill's own ink.
  */
 function rowClass(current: boolean, roomy: boolean) {
-  return `group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors ${EASE} ${
-    roomy ? "py-[9px] text-sm" : "py-[5px] text-xs"
-  } ${
-    current ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink"
-  }`;
+  return cn(
+    "group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors",
+    EASE,
+    roomy ? "py-[9px] text-sm" : "py-[5px] text-xs",
+    current ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink",
+  );
 }
 
 function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
@@ -205,9 +207,11 @@ function Index({ value, current }: { value: string; current: boolean }) {
     <span
       aria-hidden="true"
       data-index
-      className={`ml-auto meta leading-none transition-colors ${EASE} ${
-        current ? "" : "text-rail-muted group-hover:text-rail-ink"
-      }`}
+      className={cn(
+        "ml-auto meta leading-none transition-colors",
+        EASE,
+        !current && "text-rail-muted group-hover:text-rail-ink",
+      )}
     >
       {value}
     </span>

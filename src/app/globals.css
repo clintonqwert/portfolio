@@ -247,12 +247,12 @@
 @layer base {
   html {
     /*
-      The mobile top bar's height, measured: the wordmark's two-line name
-      and the breadcrumb under it (70px with the bar's padding) and its 1px
-      rule. It was 89px while the bar had a second row of page pills; the
-      menu replaced that row on 2026-12-05. Every size in the bar is px, so
-      a reader's larger default font does not change it. One number, used
-      by the hero and anchor offsets.
+      The mobile top bar's height. The bar takes it (the header, and the
+      menu sheet's own bar), so the hero and anchor offsets that read it can
+      never disagree with the bar, on a page with a breadcrumb or without
+      one. 71px holds the wordmark's two-line name, the breadcrumb under it
+      and the 1px rule, with the room the bar had. Every size in the bar is
+      px, so a reader's larger default font does not change what it holds.
     */
     --bar-height: 71px;
 
@@ -480,8 +480,8 @@
     One grid, two arrangements, by the height the rail has. Shorter than
     58rem (928px at the default font; the wordmark above it leaves too
     little of the slack 900px had), the portrait is a 64px square with
-    the toggle under it and the role beside both, the layout the phone menu
-    uses, which gives the nav and the footer their height. Taller, the
+    the toggle under it and the role beside both, which gives the nav and
+    the footer their height. Taller, the
     portrait is the rail's full width, 204px square, with the role under it
     on the left and the toggle on the right: in a monochrome interface the
     photograph is the only colour, and on a tall screen it gets the room. In
@@ -514,10 +514,28 @@
     grid-area: toggle;
   }
 
-  /* The CR mark (BrandMark) is ink on paper; in the dark theme it inverts
-     to paper on ink, as an ink chip does, so it still reads as the block. */
-  [data-theme="dark"] .brand-mark {
-    filter: invert(1);
+  /*
+    The CR mark (BrandMark): a block of the rail's ink with the letters cut
+    through to the rail behind it, so the light theme draws ink on paper and
+    the dark one paper on ink from the same two tokens, never by inverting
+    the light image. The mask is the PNG's block as alpha (cr-mark-mask.png,
+    derived from cr-mark.png); the height comes from the caller and the
+    width follows the mark's own proportion. Forced colours would drop the
+    background, so there it takes the system's text colour.
+  */
+  .brand-mark {
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 360 / 303;
+    background-color: var(--color-rail-ink);
+    mask: url("/brand/cr-mark-mask.png") center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .brand-mark {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
   }
 
   @media (height >= 58rem) {
@@ -860,9 +878,9 @@
     Phones and tablets: no hover to hold, so the pan plays on its own, down
     the page and back, with a beat at each end, while ShotPan says the card
     (or a case study's tall capture) is on screen and the reader has not
-    paused it (data-pan). It plays only
-    once the page has arrived. PreviewLoader loads the pages on the same
-    breakpoint (media.stacked), which check:tokens holds to Tailwind's.
+    paused it (data-pan="running"). Until the script says so it holds at the
+    top. PreviewLoader loads the pages on the same breakpoint
+    (media.stacked), which check:tokens holds to Tailwind's.
   */
   @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
     .work-shot-image[data-loaded],
@@ -879,20 +897,23 @@
 
   /*
     A case study's tall capture (Shot, when a page rather than a view), below
-    lg and only while ShotPan says a pan is possible (data-pan): a 16:10
-    window onto its top, which the pan above runs down. Without one (reduced
-    motion, Save-Data) the capture shows whole. The window is a size
-    container, so the pan's 100cqh is its own height.
+    lg with motion allowed: a 16:10 window onto its top, which the pan above
+    runs down. It is set here, in the first paint, not when the script
+    arrives: drawn whole and then windowed, the capture shrank by about
+    200px on a phone and moved everything under it. ShotPan sets
+    data-pan="off" where a pan is not possible after all (Save-Data), and
+    there it shows whole. Under reduced motion it is never windowed. The
+    window is a size container, so the pan's 100cqh is its own height.
   */
-  @media (width < theme(--breakpoint-lg)) {
-    [data-pan] > .shot-window {
+  @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
+    :not([data-pan="off"]) > .shot-window {
       position: relative;
       aspect-ratio: 16 / 10;
       overflow: clip;
       container-type: size;
     }
 
-    [data-pan] > .shot-window img {
+    :not([data-pan="off"]) > .shot-window img {
       position: absolute;
       top: 0;
       left: 0;

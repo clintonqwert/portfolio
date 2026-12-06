@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/icons";
 import { CONTROL_LABEL, RING_CONTROL } from "@/components/ui/recipes";
 import { media } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
-import type { NavEntry } from "@/lib/content/navigation";
+import type { NavEntry } from "@/types/content";
 
 /** Menu, and Close in the same place on the sheet: one look for both. */
 const BAR_BUTTON = cn(RING_CONTROL, CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5");
@@ -70,9 +70,10 @@ export function MobileMenu({
   return (
     <>
       {/* The page's own gutter (.sheet), so the mark starts on the same line
-          as the headline under it. The sheet's own bar holds the same
-          wordmark and breadcrumb, so Close lands exactly where Menu was. */}
-      <div className="sheet flex items-center justify-between gap-3 py-2.5">
+          as the headline under it. The bar's height is --bar-height, set on
+          the header, and the sheet's own bar takes the same height with the
+          same wordmark and breadcrumb, so Close lands exactly where Menu was. */}
+      <div className="sheet flex h-full items-center justify-between gap-3">
         <Wordmark name={name} size="bar" below={<BarCrumbs links={links} />} />
         <button
           type="button"
@@ -103,7 +104,7 @@ export function MobileMenu({
         className="menu-sheet m-0 h-dvh max-h-none w-full max-w-none bg-rail p-0 text-rail-ink lg:hidden"
       >
         <div className="flex min-h-full flex-col">
-          <div className="sheet sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-rail-line bg-rail py-2.5">
+          <div className="sheet sticky top-0 z-10 flex h-[var(--bar-height)] shrink-0 items-center justify-between gap-3 border-b border-rail-line bg-rail">
             <Wordmark name={name} size="bar" below={<BarCrumbs links={links} />} />
             <button
               type="button"

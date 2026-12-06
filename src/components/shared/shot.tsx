@@ -72,8 +72,9 @@ export function Shot({
   );
 
   const source = image.source;
-  // A capture taller than wide is a page, not a view: below lg it shows
-  // through a window and pans down it, like a work card (see TALL).
+  // A capture past TALL (height over 0.8 of its width) is a page, not a
+  // view: below lg it shows through a window and pans down it, like a work
+  // card.
   const tall = !hero && image.height / image.width > TALL;
   const frameClass = cn("shot-frame", tall && "shot-window");
   const frameStyle = tall

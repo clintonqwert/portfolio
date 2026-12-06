@@ -342,3 +342,33 @@ export interface ProfileSummary {
   contacts: ContactLink[];
 }
 
+/** A page in the rail, and in every list drawn from it (the sheet, the reading path). */
+export interface NavLink {
+  kind: "link";
+  href: string;
+  label: string;
+  /** Mono index shown in the rail. These are ordered views, not decoration. */
+  index: string;
+  /** Nested under the heading directly above it, rather than a top-level view. */
+  indent?: boolean;
+}
+
+/**
+ * A section label above a cluster of related links — AutoTrader.ca above
+ * Tadvantage/myGarage/Luxury tax, DriftPilot Studio above DriftPilot/Riflessi.
+ * (Numbers are the rail's, and every surface that numbers a page — a page's
+ * hero, its chapter bar, the close that offers it next —
+ * takes them from here.)
+ * Not itself a numbered view: it carries no index unless it is also a real
+ * page (`href` set), in which case it is both the label and the umbrella
+ * page's own link.
+ */
+export interface NavHeading {
+  kind: "heading";
+  label: string;
+  href?: string;
+  index?: string;
+}
+
+/** The rail's entries, in order: page links, and the headings above their groups. */
+export type NavEntry = NavLink | NavHeading;

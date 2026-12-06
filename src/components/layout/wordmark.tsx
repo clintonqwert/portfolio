@@ -17,7 +17,8 @@ const SIZE = {
  * the mark is decorative.
  *
  * `below` sits under the mark and the name, flush with the mark's left
- * edge (owner, 2026-12-05): the bar's breadcrumb. It is outside the link,
+ * edge (owner, 2026-12-05): the bar's breadcrumb, which sets its own space
+ * above it, so a page without one leaves no gap. It is outside the link,
  * since it holds links of its own.
  */
 export function Wordmark({
@@ -32,7 +33,10 @@ export function Wordmark({
   className?: string;
 }) {
   const s = SIZE[size];
+  // Given names, then the surname; a one-word name is the second line alone.
   const split = name.lastIndexOf(" ");
+  const first = split > 0 ? name.slice(0, split) : null;
+  const last = split > 0 ? name.slice(split + 1) : name;
   return (
     <div className={cn("min-w-0", className)}>
       <Link href="/" className="flex items-center gap-3 no-underline">
@@ -43,14 +47,14 @@ export function Wordmark({
             s.text,
           )}
         >
-          <span className="block">{name.slice(0, split)}</span>
+          {first ? <span className="block">{first}</span> : null}
           <span className="block">
-            {name.slice(split + 1)}
+            {last}
             <span aria-hidden="true">.</span>
           </span>
         </span>
       </Link>
-      {below ? <div className="mt-1">{below}</div> : null}
+      {below}
     </div>
   );
 }

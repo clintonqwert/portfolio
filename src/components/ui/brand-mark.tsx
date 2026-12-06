@@ -1,25 +1,18 @@
-import Image from "next/image";
-
 import { cn } from "@/lib/utils";
 
 /**
  * The CR mark: the site's logo, the negative-space CR from the brand sheet
- * (public/brand/cr-mark.png, also on the social card). Ink in the light
- * theme; in the dark theme .brand-mark inverts it to paper, as an ink chip
- * does, so it is always the block that stands out from the rail.
+ * (public/brand/cr-mark.png, also on the social card).
+ *
+ * Drawn from tokens in both themes rather than inverted for dark: the block
+ * is the rail's ink and the letters are cut through to the rail behind it,
+ * through a mask derived from the PNG (cr-mark-mask.png). So it is ink on
+ * paper in the light theme and paper on ink in the dark one, the pair
+ * check:contrast already holds, and it follows the palette if that changes.
+ * The shape lives in .brand-mark (globals.css); a height sets its size.
  *
  * Decorative: whatever holds it names the destination.
  */
 export function BrandMark({ className }: { className?: string }) {
-  return (
-    <Image
-      src="/brand/cr-mark.png"
-      alt=""
-      aria-hidden="true"
-      width={360}
-      height={303}
-      sizes="48px"
-      className={cn("brand-mark h-7 w-auto shrink-0", className)}
-    />
-  );
+  return <span aria-hidden="true" className={cn("brand-mark h-7", className)} />;
 }
