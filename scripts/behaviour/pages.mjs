@@ -1,5 +1,5 @@
-/** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and not on phones, and reduced motion stopping every loop and reveal. */
-import { becomes, check, open, ROUTES, scrollTo, STUDY } from "./harness.mjs";
+/** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
+import { becomes, check, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
@@ -46,35 +46,36 @@ export async function run() {
     );
     await page.close();
   }
-  // ── the scroll cue: not on a phone, on every tablet ──────────────────────
+  // ── the scroll cue: not on a phone or a short window, on every tablet ──
   // A phone scrolls without being told, so the cue is gone there, upright
-  // and on its side (owner, 2026-12-05). A tablet keeps it: shown on arrival,
-  // on screen, and gone once scrolling starts. The tablets are the common
-  // CSS viewports, upright and on their side: iPad mini, iPad, iPad Air,
-  // iPad Pro 11 and 12.9, Galaxy Tab S, and Surface Pro.
+  // and on its side (owner, 2026-12-05), and so is it in a window of a
+  // tablet's width that is shorter than any tablet, where the hero has no
+  // room to hold it. A tablet keeps it: shown on arrival, on screen, and
+  // gone once scrolling starts.
   const shown = () => {
     const dock = document.querySelector(".scroll-cue-dock");
     if (!dock || getComputedStyle(dock).display === "none") return false;
     const r = dock.getBoundingClientRect();
     return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
   };
-  for (const [width, height] of [[375, 812], [390, 844], [430, 932], [844, 390], [932, 430]]) {
-    for (const path of [STUDY, "/"]) {
-      const page = await open(path, { width, height });
-      const hidden = await page.evaluate(() => {
-        const dock = document.querySelector(".scroll-cue-dock");
-        return dock !== null && getComputedStyle(dock).display === "none";
-      });
-      check(hidden, `${path} at ${width}x${height} (phone): no scroll cue`);
+  const hidden = () => {
+    const dock = document.querySelector(".scroll-cue-dock");
+    return dock !== null && getComputedStyle(dock).display === "none";
+  };
+  for (const [kind, sizes] of [["phone", PHONES], ["short window", SHORT_WINDOWS]]) {
+    for (const [width, height] of sizes) {
+      const page = await open(STUDY, { width, height });
+      for (const path of [STUDY, "/"]) {
+        if (path !== STUDY) await visit(page, path);
+        check(await page.evaluate(hidden), `${path} at ${width}x${height} (${kind}): no scroll cue`);
+      }
       await page.close();
     }
   }
-  for (const [width, height] of [
-    [768, 1024], [1024, 768], [810, 1080], [820, 1180], [1180, 820],
-    [834, 1194], [1024, 1366], [1366, 1024], [800, 1280], [912, 1368],
-  ]) {
+  for (const [width, height] of TABLETS) {
+    const page = await open(STUDY, { width, height });
     for (const path of [STUDY, "/"]) {
-      const page = await open(path, { width, height });
+      if (path !== STUDY) await visit(page, path);
       const arrived = await becomes(page, shown);
       await scrollTo(page, 250);
       const away = await becomes(
@@ -82,97 +83,125 @@ export async function run() {
         () => document.querySelector(".scroll-cue")?.dataset.away === "true",
       );
       check(arrived && away, `${path} at ${width}x${height} (tablet): cue on arrival ${arrived}, gone on scroll ${away}`);
-      await page.close();
     }
+    await page.close();
   }
+
   // ── a tablet's hero fits above the cue, on every page ───────────────────
   // The cue holds at the foot of the screen, so whatever reaches it is
   // covered. On a tablet a hero fits its screen instead: a shot takes the
   // height left, and the overview tightens on a short window. An element
   // the cue overlaps is a failure; one clipped inside its frame is not.
-  for (const [width, height] of [[768, 1024], [1024, 768], [810, 1080], [820, 1180], [1180, 820], [834, 1194], [800, 1280]]) {
+  // A hero shot's frame is never taller than its picture: on a tall tablet
+  // upright it once grew past it, and showed empty frame under the shot.
+  for (const [width, height] of [...TABLETS, ...SHORT_WINDOWS]) {
     const hits = [];
+    const gaps = [];
+    const page = await open(ROUTES[0], { width, height });
     for (const path of ROUTES) {
-      const page = await open(path, { width, height });
-      await new Promise((r) => setTimeout(r, 1200));
-      const hit = await page.evaluate(() => {
-        const d = document.querySelector(".scroll-cue")?.getBoundingClientRect();
-        if (!d) return "no cue";
+      if (path !== ROUTES[0]) await visit(page, path);
+      await settle(page);
+      const { hit, band } = await page.evaluate(() => {
+        const frame = document.querySelector("#top .hero-media .shot-frame");
+        const img = frame?.querySelector("img");
+        // Inside the frame's hairline: clientHeight leaves the border out.
+        const band = frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
+        const dock = document.querySelector(".scroll-cue-dock");
+        if (!dock || getComputedStyle(dock).display === "none") return { hit: null, band };
+        const d = document.querySelector(".scroll-cue").getBoundingClientRect();
         const seen = (el) => {
           const b = el.getBoundingClientRect();
-          const frame = el.closest(".shot-frame")?.getBoundingClientRect();
-          const bottom = frame ? Math.min(b.bottom, frame.bottom) : b.bottom;
+          const clip = el.closest(".shot-frame")?.getBoundingClientRect();
+          const bottom = clip ? Math.min(b.bottom, clip.bottom) : b.bottom;
           return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
         };
         const over = [...document.querySelectorAll("#top h1, #top p, #top img, #top a, #top dt, #top dd, #top li")]
           .filter((el) => !el.closest(".scroll-cue-dock") && getComputedStyle(el).visibility !== "hidden" && seen(el));
-        return over.length ? over[0].tagName.toLowerCase() : null;
+        return { hit: over.length ? over[0].tagName.toLowerCase() : null, band };
       });
       if (hit) hits.push(`${path} (${hit})`);
-      await page.close();
+      if (band > 1) gaps.push(`${path} (${band}px)`);
     }
+    await page.close();
     check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
+    check(gaps.length === 0, `${width}x${height}: every hero shot fills its frame${gaps.length ? ` — empty frame on ${gaps.join(", ")}` : ""}`);
   }
 
   // ── a phone's and a tablet's first line, the same on every page ─────────
-  // 40px under the bar: the overview's portrait and every page's kicker.
+  // 40px under the bar: the overview's portrait and every page's kicker. On
+  // the phone, the bar is the height every offset reads (--bar-height) on
+  // every page, the 404 included, which has no breadcrumb to fill it.
   for (const [width, height] of [[390, 844], [820, 1180]]) {
     const tops = [];
-    for (const path of ROUTES) {
-      const page = await open(path, { width, height });
-      tops.push(
-        await page.evaluate(async () => {
-          // Measured at rest: the kicker rises into place, and the loops
-          // (the marquee, the status dot) never finish, so they are skipped.
-          // Scroll-driven animations never finish either, so only the
-          // document timeline's are waited for, and never past 2s.
-          await Promise.race([
-            Promise.all(
-              document
-                .getAnimations()
-                .filter((a) => a.timeline === document.timeline && a.effect?.getTiming().iterations !== Infinity)
-                .map((a) => a.finished.catch(() => {})),
-            ),
-            new Promise((r) => setTimeout(r, 2000)),
-          ]);
-          const bar = document.querySelector("header").getBoundingClientRect().bottom;
-          // The overview's portrait, or a page's kicker line (the chip's own
-          // line, which the chip is centred in).
-          const first =
-            document.querySelector('#top section[aria-label="Profile"] img') ??
-            document.querySelector("#top .chip")?.parentElement;
-          return first ? Math.round(first.getBoundingClientRect().top - bar) : null;
-        }),
-      );
-      await page.close();
+    const bars = [];
+    const page = await open(ROUTES[0], { width, height });
+    for (const path of [...ROUTES, "/no-such-page"]) {
+      if (path !== ROUTES[0]) await visit(page, path);
+      await settle(page);
+      const m = await page.evaluate(() => {
+        const header = document.querySelector("header").getBoundingClientRect();
+        const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-height"));
+        // The overview's portrait, or a page's kicker line (the chip's own
+        // line, which the chip is centred in).
+        const first =
+          document.querySelector('#top section[aria-label="Profile"] img') ??
+          document.querySelector("#top .chip")?.parentElement;
+        return {
+          top: first ? Math.round(first.getBoundingClientRect().top - header.bottom) : null,
+          bar: Math.round(header.height) === Math.round(want) ? null : `${Math.round(header.height)}px, not ${want}px`,
+        };
+      });
+      if (path !== "/no-such-page") tops.push(m.top);
+      if (m.bar) bars.push(`${path} (${m.bar})`);
     }
+    await page.close();
     check(
       tops.every((t) => t !== null && t === tops[0]),
       `at ${width}x${height} every page's first line starts the same distance under the bar (${tops.join(", ")}px)`,
     );
+    if (width < 1024) {
+      check(bars.length === 0, `at ${width}x${height} the bar is --bar-height on every page and the 404${bars.length ? ` — ${bars.join(", ")}` : ""}`);
+    }
   }
+
   // ── a case study's tall capture on a phone ─────────────────────────────
   // It shows through a 16:10 window and pans with a Pause button, like a
-  // work card; with reduced motion there is no pan, so it shows whole.
-  for (const reduced of [false, true]) {
-    const page = await open("/autotrader", { width: 390, height: 844, reduced });
-    await page.evaluate(() => {
+  // work card. The window is there in the first paint, before any script,
+  // so nothing under it moves when the page hydrates. With reduced motion or
+  // Save-Data there is no pan, so it shows whole.
+  for (const { label, reduced = false, saveData = false, script = true } of [
+    { label: "" },
+    { label: ", before scripts", script: false },
+    { label: ", reduced motion", reduced: true },
+    { label: ", saving data", saveData: true },
+  ]) {
+    const page = await open("/autotrader", { width: 390, height: 844, reduced, saveData, script });
+    const found = await page.evaluate(() => {
       const f = document.querySelector(".shot-window");
-      window.scrollTo(0, window.scrollY + f.getBoundingClientRect().top - 150);
+      if (f) window.scrollTo(0, window.scrollY + f.getBoundingClientRect().top - 150);
+      return f !== null;
     });
-    await new Promise((r) => setTimeout(r, 800));
-    const r = await page.evaluate(() => {
+    if (!found) {
+      check(false, `/autotrader at 390px${label}: the tall capture (.shot-window) is missing`);
+      await page.close();
+      continue;
+    }
+    const windowed = !reduced && !saveData;
+    // The pan's button arrives with the script, and only where it can pan.
+    const pause = script && windowed
+      ? await becomes(page, () => document.querySelector('button[aria-label="Pause the scroll"]') !== null)
+      : await page.evaluate(() => document.querySelector('button[aria-label$="the scroll"]') !== null);
+    if (saveData) await becomes(page, () => document.querySelector('[data-pan="off"]') !== null);
+    const ratio = await page.evaluate(() => {
       const frame = document.querySelector(".shot-window").getBoundingClientRect();
-      return {
-        ratio: Math.round((frame.width / frame.height) * 100) / 100,
-        pause: document.querySelector('button[aria-label="Pause the scroll"]') !== null,
-      };
+      return Math.round((frame.width / frame.height) * 100) / 100;
     });
+    const wantPause = script && windowed;
     check(
-      reduced ? !r.pause && r.ratio < 1 : r.pause && r.ratio === 1.6,
-      reduced
-        ? `/autotrader at 390px, reduced motion: the tall capture shows whole, no Pause (width/height ${r.ratio})`
-        : `/autotrader at 390px: the tall capture pans in a 16:10 window with Pause (width/height ${r.ratio}, Pause ${r.pause})`,
+      (windowed ? ratio === 1.6 : ratio < 1) && pause === wantPause,
+      windowed
+        ? `/autotrader at 390px${label}: the tall capture is a 16:10 window${wantPause ? " with Pause" : ""} (width/height ${ratio}, Pause ${pause})`
+        : `/autotrader at 390px${label}: the tall capture shows whole, no Pause (width/height ${ratio}, Pause ${pause})`,
     );
     await page.close();
   }

@@ -175,12 +175,16 @@ export async function run() {
       await new Promise((r) => setTimeout(r, 700));
       held.push(await y());
       check(hasPause && held[0] === held[1], `stacked (${at}): Pause holds the pan (${held.join(" → ")}px)`);
-      await page.click('button[aria-label="Play the scroll"]');
-      const resumed = await becomes(page, (from) => {
+      // Without a Pause there is no Play to press: report it, don't crash
+      // the run on a missing button.
+      const play = 'button[aria-label="Play the scroll"]';
+      const hasPlay = (await page.$(play)) !== null;
+      if (hasPlay) await page.click(play);
+      const resumed = hasPlay && await becomes(page, (from) => {
         const img = document.querySelector("figure.work-shot-frame img.work-shot-image");
         return Math.round(new DOMMatrix(getComputedStyle(img).transform).m42) !== from;
       }, held[1]);
-      check(resumed, `stacked (${at}): Play picks the pan up again`);
+      check(resumed, `stacked (${at}): Play picks the pan up again${hasPlay ? "" : " (no Play button)"}`);
     } else if (reduced) {
       await new Promise((r) => setTimeout(r, 800));
       const s = await state();

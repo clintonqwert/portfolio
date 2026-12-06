@@ -16,15 +16,18 @@
  *    duplicate would silently retarget the cue, the chapter bar and deep links.
  *  - The scroll cue shows on arrival, hides once scrolling starts, returns at
  *    the top, and — as a link — lands the first chapter just under the chapter
- *    bar, with the hash updated.
+ *    bar, with the hash updated. It is drawn on tablets and not on phones or
+ *    short windows, and on a tablet it covers nothing in any hero, whose
+ *    shot fills its frame.
  *  - The chapter bar appears once the hero has gone and names the chapter.
  *  - On a phone the overview carries the rail's profile — portrait, role and
  *    every contact link — and each work card's screenshot loads as it nears
- *    the viewport and pans as it scrolls past. The same at 1023px, and at
- *    1100px with a 20px default font, where the rem breakpoint still stacks
- *    the cards: layout, pan and loader agree on where it ends. Under reduced
- *    motion no page is fetched or panned, and with Save-Data on no page is
- *    fetched for being scrolled past.
+ *    the viewport and pans on its own while on screen, with a Pause that
+ *    holds it. The same at 1023px, and at 1100px with a 20px default font,
+ *    where the rem breakpoint still stacks the cards: layout, pan and loader
+ *    agree on where it ends. Under reduced motion no page is fetched or
+ *    panned, and with Save-Data on no page is fetched for being scrolled
+ *    past. A case study's tall capture is windowed from the first paint.
  *  - The reading path: the rail's order, every page's hero number and every
  *    page's "next" agree, AutoTrader.ca first.
  *  - A case study's screen recording fetches nothing until seen, plays in view,
@@ -33,8 +36,8 @@
  *  - Under prefers-reduced-motion nothing loops or reveals.
  *  - The rail fits its window without scrolling from 768px tall, marks one
  *    page on every route with the number its hero carries, and holds its rows
- *    still from page to page. On a phone the bar shows the current page's
- *    pill, clear of the strip's faded ends.
+ *    still from page to page. On a phone the bar names the current page and
+ *    is --bar-height on every page, and its Menu opens the same list.
  *  - Keyboard focus is visible inside every ink block. The ring is accent and
  *    accent is ink, so inside a chip it once drew ink on ink — identical
  *    colours, invisible focus — and neither Lighthouse nor check:contrast can
@@ -46,7 +49,9 @@
  *
  * Needs a server, like check-overflow. Waits on conditions rather than fixed
  * sleeps: the cue and the bar are IntersectionObserver-driven, so they update
- * a frame or two after a scroll, and CI runners are not fast.
+ * a frame or two after a scroll, and CI runners are not fast. A check that
+ * measures a resting layout finishes the entrance animations (settle) rather
+ * than waiting for them, and walks the routes in one page per screen size.
  *
  * usage: node scripts/check-behaviour.mjs [origin]
  */
