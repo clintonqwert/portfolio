@@ -14,6 +14,17 @@ shipped them, newest first.
 
 ## Unreleased
 
+Nothing yet.
+
+## v2.0.0 — 2026-12-06
+
+A major: a redesign. The overview becomes a landing page that scrolls (#32),
+with one accent colour (#31). The rail numbers its pages (#34), then becomes
+an ink-pill index as the phone gets a menu and the CR mark comes onto the site
+(#35). The agent rules move to `AGENTS.md` (#33). Milestones are newest first;
+where a later one changes an earlier one's detail (the phone's strip of pills,
+the location line), the later one is what shipped.
+
 - **UX: the rail, the phone menu, and heroes that fit tablets.**
   - **The rail is an ink-pill index.** Nav labels are set in capitals, and
     the current page is an ink pill (the site's `.chip`) with its number
