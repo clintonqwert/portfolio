@@ -1,30 +1,26 @@
 import Image from "next/image";
 
+import { Location } from "@/components/layout/profile-details";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { LOCATION_SHORT, NAME, PORTRAIT, ROLE_TITLE } from "@/lib/content/profile";
+import type { ProfileSummary } from "@/types/content";
 
 /**
- * Profile block at the top of the rail.
+ * Profile block in the rail, under the wordmark that carries the name: the
+ * portrait, the role and where.
  *
- * The portrait leads at the rail's own width rather than sitting beside the
- * name as a 72px avatar. In a monochrome interface the photograph is the only
- * colour on the page, which is the whole premise of the palette — showing it at
- * thumbnail size wastes the one element carrying any warmth, and left the rail
- * with 210px of dead space beneath the nav.
- *
- * It is square because the frame is square; a 4:5 crop would only be cropped
- * back. Sizing lives in .portrait, which steps with viewport height — the rail
- * has 78px of slack on a short screen and 360px on a tall one.
- *
- * The toggle moves onto the name row. It is chrome, and it should not be
- * competing with a face for the top-left corner.
+ * The portrait is always square, so the whole face shows in every window,
+ * and the theme toggle sits directly under it (owner, 2026-12-05). On a tall
+ * screen the portrait is the rail's full width, with the role under it and
+ * the toggle beside the role; on a shorter one it is a 64px square with the
+ * toggle under it and the role beside both. .profile-card in globals.css
+ * holds the two arrangements and where they switch; the markup is the same.
  */
-export function ProfileCard() {
+export function ProfileCard({ profile }: { profile: ProfileSummary }) {
   return (
-    <div>
+    <div className="profile-card">
       <Image
-        src={PORTRAIT.src}
-        alt={PORTRAIT.alt}
+        src={profile.portrait.src}
+        alt={profile.portrait.alt}
         width={208}
         height={208}
         // Not `priority`: that preloads it, and below lg the rail is hidden,
@@ -32,22 +28,17 @@ export function ProfileCard() {
         // offscreen-images). Lazy and hidden means never fetched; on a desktop
         // it is in view at load and arrives at once.
         fetchPriority="high"
-        className="portrait shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="portrait bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
 
-      <div className="mt-2.5 flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="display text-base uppercase leading-[1.15] tracking-[0.02em] text-rail-ink">
-            {NAME}
-            <span aria-hidden="true">.</span>
-          </p>
-          <p className="mt-0.5 font-mono text-3xs uppercase leading-snug tracking-[0.09em] text-rail-ink">
-            {ROLE_TITLE}
-          </p>
-          <p className="mt-0.5 meta text-rail-muted">{LOCATION_SHORT}</p>
-        </div>
-        <ThemeToggle iconOnly className="shrink-0" />
+      <div className="profile-card-text min-w-0">
+        <p className="font-display text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-rail-ink">
+          {profile.role}
+        </p>
+        <Location area={profile.area} className="mt-1.5" />
       </div>
+
+      <ThemeToggle className="profile-card-toggle" />
     </div>
   );
 }

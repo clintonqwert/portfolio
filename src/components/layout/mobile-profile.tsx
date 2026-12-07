@@ -1,54 +1,64 @@
 import Image from "next/image";
 
 import { Availability, ContactLinks } from "@/components/layout/profile-details";
-import { LOCATION, NAME, PORTRAIT, ROLE_TITLE } from "@/lib/content/profile";
+import { ResumeButton } from "@/components/layout/resume-button";
+import type { ProfileSummary } from "@/types/content";
 
 /**
- * The rail's profile, for a phone.
+ * The rail's profile, for a phone or tablet: it opens the overview's hero
+ * below lg, and the skills strip under it is its rule.
  *
- * Below lg the rail gives way to a slim bar — name, theme, résumé — so the
- * portrait, role, location, availability and every contact link beyond email
- * simply did not exist on a phone: a recruiter on mobile could not reach
- * LinkedIn or GitHub at all. This puts them back at the top of the overview
- * as a card: the portrait beside the name, the way a business card is laid
- * out, then whether this person is open to work and how to check and reach
- * them. It shares its parts with the rail (profile-details), so the two can
- * never list different links.
+ * Centred on a phone, as design systems set a profile header at compact
+ * width (SAP Fiori's iOS and Android profile headers centre their content on
+ * a narrow screen): one column, read top to bottom. On a tablet, which is
+ * not compact, the portrait sits beside the rest, left-aligned, which also
+ * leaves the hero room to fit its screen above the scroll cue.
  *
- * The overview only. On a case study the reader has already chosen to read;
- * the bar and the page's own close carry the name, résumé and email there.
+ * The portrait, then the role title under it, as the rail has it; the
+ * headline below says what the work is, so the two no longer repeat
+ * (owner, 2026-12-05). The name is in the bar above. Then where, whether this
+ * person is open to work, the links as buttons, and the résumé in the
+ * accent, in thumb reach. The overview's own résumé button gives way to this
+ * one below lg, so the page offers it once.
+ *
+ * It shares its parts with the rail (profile-details, ResumeButton), so the
+ * two can never list different links.
  */
-export function MobileProfile() {
+export function MobileProfile({ profile }: { profile: ProfileSummary }) {
   return (
-    <section aria-label="Profile" className="px-3 pt-3 lg:hidden">
-      <div className="border-b border-line px-4 pb-4 pt-2">
-        <div className="flex items-start gap-4">
-          <Image
-            src={PORTRAIT.src}
-            alt={PORTRAIT.alt}
-            width={224}
-            height={224}
-            sizes="112px"
-            // Lazy on purpose: on a desktop this card is display:none, and a
-            // lazy image that is never shown is never fetched. On a phone it
-            // is at the top of the page, so it loads at once anyway.
-            className="size-28 shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
-          />
-          <div className="min-w-0 pt-0.5">
-            <p className="display text-lg uppercase leading-[1.1] tracking-[0.02em] text-rail-ink">
-              {NAME}
-              <span aria-hidden="true">.</span>
-            </p>
-            <p className="mt-1.5 font-mono text-3xs uppercase leading-snug tracking-[0.09em] text-rail-ink">
-              {ROLE_TITLE}
-            </p>
-            <p className="mt-1 meta text-rail-muted">{LOCATION}</p>
-          </div>
-        </div>
+    <section
+      aria-label="Profile"
+      className="flex flex-col items-center text-center md:flex-row md:items-start md:gap-6 md:text-left"
+    >
+      <Image
+        src={profile.portrait.src}
+        alt={profile.portrait.alt}
+        width={224}
+        height={224}
+        sizes="112px"
+        // Lazy on purpose: on a desktop this card is display:none, and a
+        // lazy image that is never shown is never fetched. On a phone it
+        // is at the top of the page, so it loads at once anyway.
+        className="size-28 shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+      />
+      <div className="flex w-full flex-col items-center md:w-auto md:flex-1 md:items-start">
+        <p className="mt-4 font-display text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-ink md:mt-0">
+          {profile.role}
+        </p>
 
-        <Availability className="mt-4" />
-        <div className="mt-1">
-          <ContactLinks layout="wrap" />
+        <Availability
+          availability={profile.availability}
+          area={profile.area}
+          align="center"
+          className="mt-3 md:mt-2.5 md:items-start md:text-left"
+        />
+
+        {/* The links, and the résumé under them at exactly their width:
+            w-fit sizes the column to the row of icons, and the button
+            stretches to it (owner, 2026-12-05). */}
+        <div className="mt-5 flex w-fit flex-col items-stretch gap-2 md:mt-4">
+          <ContactLinks links={profile.contacts} />
+          <ResumeButton href={profile.resumeHref} size="touch" />
         </div>
       </div>
     </section>

@@ -1,36 +1,7 @@
 import "server-only";
 
 import { getCaseStudies } from "@/lib/content/work";
-import type { PageLink } from "@/types/content";
-
-export interface NavLink {
-  kind: "link";
-  href: string;
-  label: string;
-  /** Mono index shown in the rail. These are ordered views, not decoration. */
-  index: string;
-  /** Nested under the heading directly above it, rather than a top-level view. */
-  indent?: boolean;
-}
-
-/**
- * A section label above a cluster of related links — AutoTrader.ca above
- * Tadvantage/myGarage/Luxury tax, DriftPilot Studio above DriftPilot/Riflessi.
- * (Numbers are the rail's, and every surface that numbers a page — a page's
- * hero, its chapter bar, the close that offers it next —
- * takes them from here.)
- * Not itself a numbered view: it carries no index unless it is also a real
- * page (`href` set), in which case it is both the label and the umbrella
- * page's own link.
- */
-export interface NavHeading {
-  kind: "heading";
-  label: string;
-  href?: string;
-  index?: string;
-}
-
-export type NavEntry = NavLink | NavHeading;
+import type { NavEntry, PageLink } from "@/types/content";
 
 /**
  * Rail navigation. The dashboard is the overview; every other entry is a view
@@ -57,12 +28,7 @@ export async function getNavLinks(): Promise<NavEntry[]> {
     // the heading doubles as that page's own link.
     { kind: "heading", label: "AutoTrader.ca", href: "/autotrader", index: "01" },
     { kind: "link", href: "/work/tadvantage", label: "Tadvantage", index: "02", indent: true },
-    // Capitalised here only: RailNav renders a label's first character large
-    // and forces the rest to uppercase for a drop-cap effect, so a label
-    // starting lowercase rendered as "mYGARAGE". The case study itself keeps
-    // "myGarage" everywhere else, matching how the feature is actually named
-    // in its own prose and in the track record.
-    { kind: "link", href: "/work/mygarage", label: "MyGarage", index: "03", indent: true },
+    { kind: "link", href: "/work/mygarage", label: "myGarage", index: "03", indent: true },
     { kind: "link", href: "/work/luxury-tax", label: "Luxury tax", index: "04", indent: true },
 
     // No href: DriftPilot the studio has no landing page of its own on this
@@ -91,8 +57,7 @@ export async function getNavLinks(): Promise<NavEntry[]> {
  *
  * Derived from getNavLinks rather than written out again, so the reading path
  * a page's footer offers can never disagree with the rail beside it. Case
- * studies carry their own name and headline: the rail's "MyGarage" is
- * capitalised only for its drop cap (see above), and a footer is not a rail.
+ * studies carry their own name and headline, since a footer is not a rail.
  */
 export async function getReadingOrder(): Promise<PageLink[]> {
   const [entries, studies] = await Promise.all([getNavLinks(), getCaseStudies()]);

@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { ProfileSummary } from "@/types/content";
+
 /**
  * Published facts about Clinton Jay Ramonida — the single source of truth for
  * anything this site claims.
@@ -21,8 +23,14 @@ import "server-only";
 
 export const NAME = "Clinton Jay Ramonida";
 export const LOCATION = "Vancouver, British Columbia";
-/** One line in the rail, and the location fact under the hero. */
-export const LOCATION_SHORT = "Vancouver, BC";
+/** The location as a screening fact (FACTS). The chrome shows LOCATION_AREA. */
+const LOCATION_SHORT = "Vancouver, BC";
+/**
+ * Where, as the profile shows it, beside a map pin: the rail, the phone menu
+ * and the overview's phone profile (owner, 2026-12-05). The structured data
+ * and the screening facts keep the city and province above.
+ */
+const LOCATION_AREA = "Metro Vancouver";
 /**
  * The role as it was done. At AutoTrader.ca the title was Software Engineer
  * (Full Stack-Product), then Senior Software Engineer, and the work was
@@ -42,10 +50,13 @@ export const ROLE_TITLE = "Senior Full-Stack Product Engineer";
 const ROLES_SOUGHT = "senior full-stack, product, AI-enabled & FDE roles";
 
 /**
- * Availability. Shown in the rail on every route — a reviewer should not have
- * to hunt for whether you are open to work.
+ * Availability as one sentence, for the overview's contact block. The chrome
+ * shows the same fact split in two (getProfileSummary).
  */
 export const AVAILABILITY = `Open to ${ROLES_SOUGHT}`;
+
+/** The roles sought as a line of their own, capitalised. */
+const ROLES_SOUGHT_LINE = `${ROLES_SOUGHT.charAt(0).toUpperCase()}${ROLES_SOUGHT.slice(1)}`;
 
 export const CONTACT = {
   email: "clintonramonida25@gmail.com",
@@ -94,6 +105,26 @@ export const RESUME = {
   size: "81 kB",
 } as const;
 
+/** The profile as the chrome shows it, read by the layout and the overview. */
+export async function getProfileSummary(): Promise<ProfileSummary> {
+  return {
+    name: NAME,
+    role: ROLE_TITLE,
+    area: LOCATION_AREA,
+    // The same fact as AVAILABILITY, split so the status reads as a label
+    // and the roles as the line under it (owner, 2026-12-05).
+    availability: { status: "Open to work", roles: ROLES_SOUGHT_LINE },
+    portrait: PORTRAIT,
+    resumeHref: RESUME.href,
+    contacts: [
+      { kind: "email", href: CONTACT_HREF.email, address: CONTACT.email, label: "Email" },
+      { kind: "github", href: CONTACT_HREF.github, address: CONTACT.github, label: "GitHub" },
+      { kind: "linkedin", href: CONTACT_HREF.linkedin, address: CONTACT.linkedin, label: "LinkedIn" },
+      { kind: "studio", href: CONTACT_HREF.studio, address: CONTACT.studio, label: "DriftPilot" },
+    ],
+  };
+}
+
 /**
  * Portrait.
  *
@@ -108,7 +139,7 @@ export const RESUME = {
  *
  * TO REPLACE: overwrite public/portrait.webp and keep it square.
  */
-export const PORTRAIT = {
+const PORTRAIT = {
   src: "/portrait.webp",
   alt: "Clinton Jay Ramonida",
 } as const;
@@ -123,22 +154,27 @@ export const PORTRAIT = {
  * be a question anyone has to ask.
  */
 export const FACTS = [
-  `${ROLES_SOUGHT.charAt(0).toUpperCase()}${ROLES_SOUGHT.slice(1)}`,
+  ROLES_SOUGHT_LINE,
   LOCATION_SHORT,
   "Hybrid preferred, remote or on-site welcome",
   "Canadian citizen, no sponsorship needed",
 ] as const;
 
 /**
- * The landing hero, in reading order: who this is, what they do, and the
- * proof. v2 (owner, 2026-10-31) leads with the capability and puts the
+ * The landing hero, in reading order: what they build, how far it goes,
+ * and the proof. v2 (owner, 2026-10-31) leads with the capability and puts the
  * automotive platform in the proof, as the evidence of scale rather than the
  * identity. Every line is in profile/portfolio-v2-brief.md with its source.
  */
-export const HEADLINE = "Senior full-stack product engineer.";
+export const HEADLINE = "I build web products end to end.";
 
-export const LEDE =
-  "I build web products end to end, from the interface and its APIs to the deploy and the performance budget.";
+/**
+ * The headline and the lede are the v2 brief's one sentence, split (owner,
+ * 2026-12-05): the role title moved under the portrait, where the rail and
+ * the phone profile show it, so the headline says what the work is rather
+ * than repeating the title beside it.
+ */
+export const LEDE = "From the interface and its APIs to the deploy and the performance budget.";
 
 /** "Most recently" would be wrong: DriftPilot is the most recent work. */
 export const PROOF_LINE =

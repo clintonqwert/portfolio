@@ -129,8 +129,8 @@ export const breakpoints = {
 
 /**
  * Media conditions built from them. `stacked` is everything below lg, where
- * the rail gives way to the slim bar and the work cards stack: the phone
- * profile card, and the screenshots that pan as they scroll past.
+ * the rail gives way to the bar and its menu and the work cards stack: the
+ * phone profile card, and the screenshot pans that play on their own.
  */
 export const media = {
   stacked: `(width < ${breakpoints.lg})`,

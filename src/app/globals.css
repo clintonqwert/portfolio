@@ -1,4 +1,18 @@
 @import "tailwindcss";
+
+/*
+  A desktop window that is short for its width (1024x768, an iPad on its
+  side at 1180x820): the overview's hero tightens its spacing so it fits
+  above the scroll cue (owner, 2026-12-05). Used as lg:short:*.
+*/
+@custom-variant short (@media (height < 52rem));
+
+/*
+  A tablet on its side, or any window of that shape: lg to xl wide, wider
+  than tall. A case study's hero sets its text beside its shot there, so the
+  text steps down to fit a half-width column (article.css). Used as tabland:*.
+*/
+@custom-variant tabland (@media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem));
 /*
   Pages — the hero, chapters, scroll cue, chapter bar and figures every
   route is built from, the landing page included — live in their own file. The tokens
@@ -21,16 +35,16 @@
   Four families, and a class earns its place by being something you would say
   out loud. Everything else is a utility at the call site.
 
-    surface   .panel .chip .rail .work-shot-frame
+    surface   .panel .chip .rail .work-shot-frame .shot-window .menu-sheet .status-dot
               Things with a visible edge. They own background, rule and radius.
 
-    layout    .flow .datagrid .marquee .strip
+    layout    .flow .datagrid .marquee .profile-card
               Things that arrange children. They own grid, columns and gap.
 
     type role .display .display-tight .label .meta .figure-value .figure-label
               How text is set — family, size, case, tracking, leading.
 
-    media     .portrait
+    media     .portrait .brand-mark
               Sizing for an image whose frame is part of the design.
 
   Two rules that keep it honest:
@@ -233,13 +247,14 @@
 @layer base {
   html {
     /*
-      The mobile top bar's height: two rows, measured at 375 and 390 wide,
-      where it does not wrap. Every size in the bar is px (the type scale and
-      --spacing both are), so a reader's larger default font does not change
-      it. One number, used by the hero, the scroll cue and anchor offsets,
-      rather than the same 89px typed into each of them.
+      The mobile top bar's height. The bar takes it (the header, and the
+      menu sheet's own bar), so the hero and anchor offsets that read it can
+      never disagree with the bar, on a page with a breadcrumb or without
+      one. 71px holds the wordmark's two-line name, the breadcrumb under it
+      and the 1px rule, with the room the bar had. Every size in the bar is
+      px, so a reader's larger default font does not change what it holds.
     */
-    --bar-height: 89px;
+    --bar-height: 71px;
 
     scroll-behavior: smooth;
     /* Anchored sections clear the sticky mobile bar, with a line of air. At
@@ -434,11 +449,10 @@
     pages it leads to speak in one voice. A page's kicker (hero and chapter
     bar) wears the same face.
 
-    The face is shared, the capitals are not. The landing's headline is a
-    full sentence, a statement to read, so it stays in sentence case; a
-    secondary hero's title is a page's name, set alone and large, and earns
-    its caps (2026-09-25). Recorded in PRODUCT.md, so neither gets "fixed"
-    back.
+    The capitals are shared too. The landing's headline was kept in
+    sentence case at first, as a statement to read (2026-09-25); the owner
+    set it in capitals on 2026-12-05 so every page's first line speaks in
+    one voice, and the rail's labels with it. Recorded in PRODUCT.md.
   */
   .display-hero {
     font-family: var(--font-display);
@@ -457,41 +471,90 @@
   }
 
   /*
-    The portrait scales with the height available, not the width.
+    The rail's profile: the portrait is always a square, so the whole face
+    shows in every window (owner, 2026-12-05). Landscape crops cut it off on
+    short screens, an iPad mini on its side among them. The theme toggle
+    sits directly under the portrait in both layouts. The name is in the
+    wordmark above the card.
 
-    The rail's text leaves the portrait what it has: a single size is either
-    timid on a large screen or overflows a small one. These steps are
-    measured against that slack rather than chosen for looking right in one
-    window. The first was 760px until 2026-10-31, when the rail's text had
-    grown (a two-line role and availability) and the rail scrolled at every
-    height under 900; at 800 it fits from 768 up. In rem (800 / 900 / 1040px
-    at the default font), because the slack is what the rail's text leaves,
-    and that text grows with a reader's larger default font while a px step
-    would not.
+    One grid, two arrangements, by the height the rail has. Shorter than
+    58rem (928px at the default font; the wordmark above it leaves too
+    little of the slack 900px had), the portrait is a 64px square with
+    the toggle under it and the role beside both, which gives the nav and
+    the footer their height. Taller, the
+    portrait is the rail's full width, 204px square, with the role under it
+    on the left and the toggle on the right: in a monochrome interface the
+    photograph is the only colour, and on a tall screen it gets the room. In
+    rem, so a reader's larger default font, which grows the rail's text,
+    reaches the compact layout sooner.
   */
-  .portrait {
-    width: 104px;
-    height: 104px;
+  .profile-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "photo text"
+      "toggle text";
+    column-gap: calc(var(--spacing) * 3);
+    row-gap: calc(var(--spacing) * 2);
+    align-items: start;
   }
 
-  @media (height >= 50rem) {
-    .portrait {
-      width: 128px;
-      height: 128px;
+  .profile-card > .portrait {
+    grid-area: photo;
+    width: 64px;
+    height: 64px;
+  }
+
+  .profile-card-text {
+    grid-area: text;
+    align-self: center;
+  }
+
+  .profile-card-toggle {
+    grid-area: toggle;
+  }
+
+  /*
+    The CR mark (BrandMark): a block of the rail's ink with the letters cut
+    through to the rail behind it, so the light theme draws ink on paper and
+    the dark one paper on ink from the same two tokens, never by inverting
+    the light image. The mask is the PNG's block as alpha (cr-mark-mask.png,
+    derived from cr-mark.png); the height comes from the caller and the
+    width follows the mark's own proportion. Forced colours would drop the
+    background, so there it takes the system's text colour.
+  */
+  .brand-mark {
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 360 / 303;
+    background-color: var(--color-rail-ink);
+    mask: url("/brand/cr-mark-mask.png") center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .brand-mark {
+      forced-color-adjust: none;
+      background-color: CanvasText;
     }
   }
 
-  @media (height >= 56.25rem) {
-    .portrait {
-      width: 168px;
-      height: 168px;
+  @media (height >= 58rem) {
+    .profile-card {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "photo photo"
+        "text toggle";
+      row-gap: calc(var(--spacing) * 2.5);
     }
-  }
 
-  @media (height >= 65rem) {
-    .portrait {
-      width: 203px;
-      height: 203px;
+    .profile-card > .portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .profile-card-text {
+      align-self: start;
     }
   }
 
@@ -678,30 +741,72 @@
   }
 
   /*
-    The phone bar's row of page links: one line that scrolls sideways, its
-    ends faded so a pill the edge cuts reads as "there is more" rather than
-    as clipped text. The fade is 16px, the list's own px-4, so at either end
-    of the scroll it falls on padding and a pill is only faded while the edge
-    actually crosses it. In px, like px-4, so the two stay equal at any
-    default font size. The scroll padding keeps a pill that keyboard focus
-    scrolls to clear of the fade.
+    The phone's menu sheet (MobileMenu), a modal <dialog> over the whole
+    screen. The page under it stops scrolling while it is open, so a swipe
+    past the end of the list doesn't carry on into the page. It fades in,
+    the one motion and the answer to a tap, and not at all under reduced
+    motion.
   */
-  .strip {
-    scroll-padding-inline: 16px;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 16px,
-      #000 calc(100% - 16px),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 16px,
-      #000 calc(100% - 16px),
-      transparent
-    );
+  html:has(dialog.menu-sheet[open]) {
+    overflow: hidden;
+  }
+
+  .menu-sheet::backdrop {
+    background-color: var(--color-rail);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-sheet[open] {
+      animation: sheet-in var(--duration-fast) var(--ease-out-quart);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /*
+    The availability dot: the accent, with a halo, and a ring that breathes
+    out from it three times on arrival, so "open to work" reads as live
+    (owner, 2026-12-05). The accent here is a signal, not decoration, which is the
+    job PRODUCT.md gives it. Under reduced motion the ring is not drawn and
+    the halo alone remains.
+  */
+  .status-dot {
+    position: relative;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-accent) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: var(--color-accent);
+      /* Three breaths, then still: anything that moves on its own for
+         more than five seconds needs a way to stop it (WCAG 2.2.2), and
+         a dot that settles needs none. */
+      animation: status-glow 2.4s var(--ease-out-quart) 3 both;
+    }
+  }
+
+  @keyframes status-glow {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(3.2);
+    }
   }
 }
 
@@ -759,7 +864,7 @@
     Hovered or keyboard-focused: pan down the whole page at a steady pace
     (--pan, set per image from its length), after a short pause so a pointer
     crossing the page does not set every card off. Hover-capable pointers
-    only, from lg; below it the reader's scroll drives the pan instead.
+    only, from lg; below it the pan plays on its own (ShotPan, below).
   */
   @media (width >= theme(--breakpoint-lg)) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     .work-card:hover .work-shot-image,
@@ -770,31 +875,65 @@
   }
 
   /*
-    Phones and tablets: no hover to hold, so the scroll drives the pan. The
-    frame names a view timeline and the page runs top to bottom while the
-    window is fully on screen. Where timelines are unsupported the window
-    stays put, showing the page's top. PreviewLoader loads the pages on the
-    same breakpoint (media.stacked), which check:tokens holds to Tailwind's.
+    Phones and tablets: no hover to hold, so the pan plays on its own, down
+    the page and back, with a beat at each end, while ShotPan says the card
+    (or a case study's tall capture) is on screen and the reader has not
+    paused it (data-pan="running"). Until the script says so it holds at the
+    top. PreviewLoader loads the pages on the same breakpoint
+    (media.stacked), which check:tokens holds to Tailwind's.
   */
-  @media (width < theme(--breakpoint-lg)) {
-    .work-shot-frame {
-      view-timeline: --work-shot block;
-    }
-  }
-
   @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .work-shot-image {
-        animation: work-shot-scroll linear both;
-        animation-timeline: --work-shot;
-        animation-range: contain 0% contain 100%;
-      }
+    .work-shot-image[data-loaded],
+    .shot-window img {
+      animation: work-shot-pan calc(var(--pan, 4s) * 2.6) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    [data-pan="running"] .work-shot-image[data-loaded],
+    [data-pan="running"] .shot-window img {
+      animation-play-state: running;
     }
   }
 
-  @keyframes work-shot-scroll {
-    to {
+  /*
+    A case study's tall capture (Shot, when a page rather than a view), below
+    lg with motion allowed: a 16:10 window onto its top, which the pan above
+    runs down. It is set here, in the first paint, not when the script
+    arrives: drawn whole and then windowed, the capture shrank by about
+    200px on a phone and moved everything under it. ShotPan sets
+    data-pan="off" where a pan is not possible after all (Save-Data), and
+    there it shows whole. Under reduced motion it is never windowed. The
+    window is a size container, so the pan's 100cqh is its own height.
+  */
+  @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
+    :not([data-pan="off"]) > .shot-window {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: clip;
+      container-type: size;
+    }
+
+    :not([data-pan="off"]) > .shot-window img {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  @keyframes work-shot-pan {
+    0%,
+    8% {
+      transform: none;
+    }
+
+    46%,
+    54% {
       transform: translateY(calc(-100% + 100cqh));
+    }
+
+    92%,
+    100% {
+      transform: none;
     }
   }
 }

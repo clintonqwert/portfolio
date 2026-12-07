@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 
 import { media } from "@/lib/design-tokens";
+import { savingData } from "@/lib/reader-preferences";
 
 /**
  * Gives a work card's whole-page image its source on intent: a pointer over
  * the card, or keyboard focus on it, on a hover-capable screen; on a phone, as
- * the card comes within 300px of the viewport, since the scroll drives that
- * pan. Nothing is fetched at rest, under reduced motion, or while saving data.
+ * the card comes within 300px of the viewport, ready for its pan to play.
+ * Nothing is fetched at rest, under reduced motion, or while saving data.
  *
  * Renders nothing; it watches its parent element.
  */
@@ -20,28 +21,27 @@ export function PreviewLoader() {
     if (!scope) return;
 
     const canPan = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-    // The phone pan (see .work-shot-frame): scroll-driven, below lg. The same
-    // three conditions as the CSS that runs it — width, motion, support — so
-    // no page is fetched that will not pan.
-    const scrollPan = window.matchMedia(`${media.stacked} and (prefers-reduced-motion: no-preference)`);
-    const timelines = CSS.supports("animation-timeline: view()");
+    // The phone pan (ShotPan, and work-shot-pan in globals.css): below lg,
+    // with motion allowed. The same conditions as the CSS that runs it, so no
+    // page is fetched that will not pan.
+    const stackedPan = window.matchMedia(`${media.stacked} and (prefers-reduced-motion: no-preference)`);
 
     let detachPointer: (() => void) | undefined;
-    let detachScroll: (() => void) | undefined;
+    let detachNear: (() => void) | undefined;
     const sync = () => {
       detachPointer?.();
-      detachScroll?.();
+      detachNear?.();
       detachPointer = canPan.matches ? onIntent(scope) : undefined;
-      detachScroll = scrollPan.matches && timelines && !savingData() ? nearViewport(scope) : undefined;
+      detachNear = stackedPan.matches && !savingData() ? nearViewport(scope) : undefined;
     };
     sync();
     canPan.addEventListener("change", sync);
-    scrollPan.addEventListener("change", sync);
+    stackedPan.addEventListener("change", sync);
     return () => {
       canPan.removeEventListener("change", sync);
-      scrollPan.removeEventListener("change", sync);
+      stackedPan.removeEventListener("change", sync);
       detachPointer?.();
-      detachScroll?.();
+      detachNear?.();
     };
   }, []);
 
@@ -100,9 +100,4 @@ function load(img: HTMLImageElement) {
   delete img.dataset.src;
   delete img.dataset.srcset;
   delete img.dataset.srcsetNarrow;
-}
-
-function savingData(): boolean {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return connection?.saveData === true;
 }

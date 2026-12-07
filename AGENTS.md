@@ -24,7 +24,9 @@ material work. The repository is the technical source of truth.
   (`06-Templates/dashboard-deck`). Keep the landing to what proves the
   headline: each proof point links to the page that owns its fact, and
   secondary figures belong on that page, not on `/`. The accent goes on the
-  primary action, the one key figure and link hover only.
+  primary action (the résumé download, wherever it appears), the one key
+  figure, link hover and the availability dot, and nowhere else (owner,
+  2026-12-05; PRODUCT.md principle 5).
 - **The rail must never hide its own content.** It is `position: fixed`, so
   anything past its edge cannot be scrolled to by the page. It carries
   `overflow-y-auto` for that reason; do not remove it to tidy a scrollbar away.

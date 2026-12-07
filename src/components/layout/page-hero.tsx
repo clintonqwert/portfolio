@@ -48,9 +48,13 @@ export function PageHero({
   cueLabel: string;
 }) {
   return (
-    <section id="top" aria-labelledby="page-title" className="hero">
-      <div className="sheet flex flex-1 flex-col pb-6 pt-6 lg:pb-8 lg:pt-8">
-        <nav aria-label="Breadcrumb" className="enter">
+    <section id="top" aria-labelledby="page-title" className={cn("hero", media ? "hero-fit" : "")}>
+      {/* pt-10 with no centring below lg: every page's first line sits 40px
+          under the bar on a phone or a tablet, the same on every page
+          (owner, 2026-12-05). From lg the argument centres, as before. */}
+      <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8">
+        {/* Desktop only: below lg the bar's second line is the breadcrumb. */}
+        <nav aria-label="Breadcrumb" className="enter hidden lg:block">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 label text-faint">
             {trail.map((crumb, i) => {
               const last = i === trail.length - 1;
@@ -80,7 +84,7 @@ export function PageHero({
             headline pinned to the top and a gap at the bottom. */}
         <div
           className={cn(
-            "my-auto grid gap-x-12 gap-y-10 pt-10 lg:pt-12",
+            "hero-grid grid gap-x-12 gap-y-10 lg:my-auto lg:pt-12",
             media ? "xl:grid-cols-12 xl:items-center" : "",
           )}
         >
@@ -97,14 +101,19 @@ export function PageHero({
 
             {/* One span per word, so each can rise a beat after the last
                 (.hero-word). The heading is named from the plain title, so
-                assistive tech reads the sentence, not a list of words. */}
+                assistive tech reads the sentence, not a list of words.
+                Every title ends on a full stop, as the name and the
+                overview's headline do: the site's one piece of punctuation
+                as identity (owner, 2026-12-05). It is drawn, not in the
+                content, so a title's own text and search snippets are
+                unchanged. */}
             <h1
               id="page-title"
               aria-label={title}
               className={cn(
                 "display-hero hero-title mt-5 text-ink",
                 media
-                  ? "text-[clamp(2rem,3.4vw,3.4rem)]"
+                  ? "text-[clamp(2rem,3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
                   : "max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.25rem)]",
               )}
             >
@@ -116,6 +125,7 @@ export function PageHero({
                     style={{ "--w": i } as React.CSSProperties}
                   >
                     {word}
+                    {i === words.length - 1 && !/[.!?]$/.test(word) ? "." : null}
                   </span>
                   {i < words.length - 1 ? " " : null}
                 </span>
@@ -124,7 +134,12 @@ export function PageHero({
 
             {lede ? (
               <p
-                className="enter mt-6 max-w-[56ch] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed"
+                className={cn(
+                  "enter mt-6 max-w-[56ch] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed",
+                  // Beside a shot on a tablet on its side, the lede has half
+                  // the width (.hero-fit, article.css), so it steps down too.
+                  media ? "tabland:mt-4 tabland:text-base" : "",
+                )}
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {lede}
@@ -132,7 +147,9 @@ export function PageHero({
             ) : null}
           </div>
 
-          {media ? <div className="xl:col-span-6">{media}</div> : null}
+          {/* .hero-media: on a tablet the hero is one screen tall and the
+              shot takes the height that is left (article.css, .hero-fit). */}
+          {media ? <div className="hero-media xl:col-span-6">{media}</div> : null}
 
           {specs.length > 0 ? (
             <dl
