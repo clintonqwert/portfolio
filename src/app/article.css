@@ -1,8 +1,8 @@
 /*
-  Secondary pages: every route off the deck.
+  Pages: the landing and every route it leads to.
 
   Split out of globals.css once this layer had grown past the point where the
-  deck and the documents it opens were easy to tell apart in one file. The
+  old deck and the documents it opened were easy to tell apart in one file. The
   class families and naming rules are the ones documented at the top of
   globals.css, and every colour, duration and easing here is a token from its
   @theme. The few fixed sizes (the sheet's measure, the cue's track, the
@@ -11,7 +11,7 @@
 @layer components {
   /*
     Chapter prose: one measured column at reading size. Not the 15px body —
-    the deck's density is the point of the deck, but a chapter is read
+    a chapter is read
     start to finish, and 17px/1.65 is what keeps a long paragraph from
     feeling like a wall. Never flowed into multi-column: balance fills
     whatever height it is given, which once turned every short case study
@@ -29,10 +29,10 @@
 
   /*
     ── secondary pages ───────────────────────────────────────────────
-    Every route off the deck is a document the deck indexes: a hero that
-    holds the first viewport, then chapters that scroll. The deck is dense
-    because it is scanned; these are paced because they are read. The rail
-    stays fixed beside both, so moving between them never moves the frame.
+    Every route is a document: a hero that holds the first viewport, then
+    chapters that scroll. The landing is the same, with its work as cards in
+    a wide row. The rail stays fixed beside all of them, so moving between
+    them never moves the frame.
   */
 
   /*
@@ -82,6 +82,126 @@
   }
 
   /*
+    A hero with a shot, on a tablet, fits one screen (owner, 2026-12-05).
+    Between md and xl the shot stacks under the text, and at full width it
+    pushed the hero past the fold, where the scroll cue held over the facts
+    box. Here the hero is exactly the screen, the text, the facts and the
+    cue keep their height, and the shot takes what is left, cropped from its
+    top, where a page's identity is. Under 8rem it is not worth showing, so
+    it goes (a size container query), rather than a sliver.
+  */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height >= 30rem) {
+    .hero-fit {
+      height: calc(100svh - var(--bar-height));
+    }
+
+    /* The grid fills the hero, and only the shot's row takes the height
+       left over: text, shot, facts. A grid, since the element is one by
+       utility, and a utility outranks this layer. */
+    .hero-fit .hero-grid {
+      flex: 1 1 auto;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-height: 0;
+      margin-block: 0;
+    }
+
+    .hero-fit .hero-media {
+      min-height: 0;
+      container-type: size;
+    }
+
+    .hero-fit .hero-media .shot-drift,
+    .hero-fit .hero-media .shot {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* The frame shrinks to the height left, never grows past its image: a
+       tall tablet upright has more room than a 16:10 shot needs, and a
+       frame that grew into it showed up to 256px of empty frame under the
+       picture. The room left over sits under the caption. */
+    .hero-fit .hero-media .shot-frame {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* max-height, not height: the image carries h-auto, a utility, which
+       outranks this layer. Capped at the frame, cover crops it from the top. */
+    .hero-fit .hero-media .shot-frame img {
+      max-height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    @container (height < 8rem) {
+      .hero-fit .hero-media .shot-drift {
+        display: none;
+      }
+    }
+  }
+
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (height >= 30rem) {
+    .hero-fit {
+      height: 100dvh;
+    }
+  }
+
+  /*
+    A tablet on its side (lg to xl, wider than tall): the text and the shot
+    side by side, the facts box under both (owner, 2026-12-05), as from xl
+    but with the shot square, cropped from the page's top, so it fits the
+    height the row has. The square is the smaller of its column's width and
+    the row's height less the caption, in the media cell's container units.
+    The text steps down to fit its half (tabland: in page-hero.tsx). The
+    media query is the tabland variant's; keep the two together.
+  */
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem) {
+    .hero-fit .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .hero-fit .hero-media {
+      align-self: stretch;
+    }
+
+    .hero-fit .hero-grid > .titleblock {
+      grid-column: 1 / -1;
+    }
+
+    .hero-fit .hero-media .shot {
+      justify-content: center;
+    }
+
+    .hero-fit .hero-media .shot-frame {
+      flex: none;
+      width: min(100cqw, calc(100cqh - 2.25rem));
+      aspect-ratio: 1 / 1;
+    }
+
+    /* min-height fills the square (the image's own h-auto would leave a
+       16:9 strip in it); cover crops the page to it from the top. */
+    .hero-fit .hero-media .shot-frame img {
+      min-height: 100%;
+    }
+  }
+
+  /*
+    A phone's hero is as tall as what it says, no taller. The screen-tall
+    hero was the scroll cue's stage, and phones have no cue (below), so a
+    short hero left an empty screen under it before the first chapter. Same
+    test as the cue's: under md wide, or a phone on its side.
+  */
+  @media (width < theme(--breakpoint-md)), (height < 30rem) {
+    .hero {
+      min-height: 0;
+    }
+  }
+
+  /*
     The hero headline, after architech-template's: capitals at a medium
     weight, set large, each word rising into place a beat after the one
     before. Archivo widened a little rather than a second family — the
@@ -93,8 +213,8 @@
     opacity is not counted as painted until it arrives, which would push
     Largest Contentful Paint back by the whole stagger.
   */
-  /* The face itself is .display-hero (globals.css), shared with the deck's
-     headline and tile titles; the capitals are the hero's alone. */
+  /* The face itself is .display-hero (globals.css), shared with the
+     landing's headline, which is set in capitals too (owner, 2026-12-05). */
   .hero-title {
     text-transform: uppercase;
     line-height: 1.04;
@@ -156,12 +276,78 @@
     exactly this — markers, not surfaces. A paper halo keeps the thread
     readable where it crosses a dark screenshot.
   */
+  /*
+    Where the cue sits: last in the hero's flow, lined up with the
+    headline's first letter, and sticky to the bottom of the screen. When the
+    hero fits its viewport the cue rests at the hero's foot, as it always
+    has; when the content runs past the fold, a phone or a short window, it
+    holds at the bottom of the screen instead of following the content down
+    out of sight. So it is on the first screen of every page, in the same
+    place, and leaves once scrolling starts. Sticky rather than fixed: it
+    keeps the sheet's left edge, which a fixed element would have to compute.
+  */
+  .scroll-cue-dock {
+    position: sticky;
+    bottom: max(calc(var(--spacing) * 5), env(safe-area-inset-bottom));
+    margin-top: auto;
+    padding-top: calc(var(--spacing) * 10);
+    z-index: var(--z-sticky);
+  }
+
+  @media (width >= theme(--breakpoint-lg)) {
+    .scroll-cue-dock {
+      bottom: calc(var(--spacing) * 8);
+    }
+  }
+
+  @media (width >= theme(--breakpoint-lg)) and (height < 52rem) {
+    .scroll-cue-dock {
+      padding-top: calc(var(--spacing) * 6);
+    }
+  }
+
+  /*
+    Phones go without it (owner, 2026-12-05): on a phone, scrolling is what
+    a page is for, and the cue held over the hero's foot covered its buttons
+    on the overview. Tablets keep it, since a tablet page can look finished
+    at the fold. A phone is under md wide, or under 30rem tall, which is a
+    phone on its side; a tablet on its side is still over 700px tall.
+  */
+  @media (width < theme(--breakpoint-md)), (height < 30rem) {
+    .scroll-cue-dock {
+      display: none;
+    }
+  }
+
+  /*
+    Nor a window of a tablet's width that is shorter than any tablet: under
+    48rem (768px) tall between md and xl. A tablet's hero is fitted to hold
+    its text, facts and the cue (.hero-fit); a shorter window has no room
+    for all three, and the cue, held at the foot of the screen, landed on
+    the facts box (1024x600, 900x560). The shortest tablet the hero is
+    fitted to is 1024x768, an iPad on its side.
+  */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height < 48rem) {
+    .scroll-cue-dock {
+      display: none;
+    }
+  }
+
+  /*
+    A borderless square of paper behind it (owner, 2026-10-31): where the
+    hero runs past the screen and the cue holds over content, it covers that
+    content cleanly instead of tangling with it, and where it rests on empty
+    page it cannot be seen. The padding is taken back with a negative margin,
+    so the dot still sits on the headline's first letter.
+  */
   .scroll-cue {
     display: inline-flex;
     align-items: flex-start;
     gap: calc(var(--spacing) * 2.5);
+    padding: calc(var(--spacing) * 3);
+    margin: calc(var(--spacing) * -3);
     color: var(--color-ink);
-    filter: drop-shadow(0 0 1px var(--color-canvas));
+    background-color: var(--color-canvas);
     transition:
       opacity var(--duration-normal) var(--ease-out-quart),
       transform var(--duration-normal) var(--ease-out-quart);
@@ -389,7 +575,7 @@
 
   /*
     A screenshot on a secondary page. The frame is a hairline that firms to
-    ink when the shot links to the live site, the same answer a deck tile
+    ink when the shot links to the live site, the same answer a work card
     gives. The image drifts a little slower than the page as the hero leaves,
     which is the whole of the parallax: a few dozen pixels, on the frame
     rather than the image, so nothing is ever cropped to make room for it.

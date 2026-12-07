@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ResumeButton } from "@/components/layout/resume-button";
 import { cn } from "@/lib/utils";
 import type { PageLink } from "@/types/content";
 
@@ -8,7 +9,7 @@ import type { PageLink } from "@/types/content";
  *
  * Next is the dominant move — the reader who got this far is the one worth
  * keeping — so it takes the full sheet in display type. Previous, related
- * reading and the way back to the deck sit beneath it at reading size, and the
+ * reading and the way back to the overview sit beneath it at reading size, and the
  * last line is the two actions the whole site exists to earn: an email, and
  * the résumé.
  */
@@ -126,14 +127,7 @@ export function PageClose({
           >
             {email.label}
           </a>
-          <a
-            href={resume.href}
-            download
-            className="chip display ml-auto flex items-center gap-3 px-3 py-2 text-2xs uppercase tracking-[0.08em] no-underline transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:opacity-80"
-          >
-            Résumé
-            <span aria-hidden="true">↓</span>
-          </a>
+          <ResumeButton href={resume.href} className="ml-auto gap-3" />
         </div>
       </div>
     </footer>

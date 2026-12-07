@@ -16,6 +16,132 @@ shipped them, newest first.
 
 Nothing yet.
 
+## v2.0.0 — 2026-12-06
+
+A major: a redesign. The overview becomes a landing page that scrolls (#32),
+with one accent colour (#31). The rail numbers its pages (#34), then becomes
+an ink-pill index as the phone gets a menu and the CR mark comes onto the site
+(#35). The agent rules move to `AGENTS.md` (#33). Milestones are newest first;
+where a later one changes an earlier one's detail (the phone's strip of pills,
+the location line), the later one is what shipped.
+
+- **UX: the rail, the phone menu, and heroes that fit tablets.**
+  - **The rail is an ink-pill index.** Nav labels are set in capitals, and
+    the current page is an ink pill (the site's `.chip`) with its number
+    reversed inside it. Other rows take the sunk fill on hover, and nothing
+    moves. Nested pages are set in under their heading, and the focus ring
+    sits outside the pill. The rail still fits a 1366×768 window.
+  - **The CR mark is on the site,** as a wordmark with the name beside it on
+    two lines ("Clinton Jay / Ramonida."), at the head of the rail and in the
+    phone's bars, linking home. It is drawn from the rail's ink and paper
+    tokens through a mask, so the dark theme's mark is not the light one
+    inverted. Every name and hero title ends on a full stop, drawn, so the
+    titles' text and search snippets are unchanged.
+  - **The rail's profile:** a square portrait, so the whole face shows in
+    every window: the rail's full width from 58rem (928px) tall, a 64px
+    avatar below that. The role and "Metro Vancouver" with a pin sit beside
+    or under it, and the icon-only theme toggle directly under it. The
+    footer has "Open to work" as a status label with the availability dot,
+    the roles under it, the résumé, and four 40px contact icon buttons
+    (email, GitHub, LinkedIn, the DriftPilot DP mark), centred.
+  - **The phone has a menu.** The sideways strip of ten pills is gone. The
+    bar (71px, `--bar-height`, which it takes rather than measures) has the
+    wordmark with the breadcrumb under it, and a labelled Menu button; the
+    pages drop their own breadcrumb below 1024px. Menu opens a modal
+    `<dialog>`: the profile, the rail's own list with 38px rows, then the
+    availability, the résumé and the contacts, on one 375×800 screen. Focus
+    stays in it, Esc closes it, the page under it stops scrolling, and
+    choosing a page closes it.
+  - **The overview's headline is "I build web products end to end."**, in
+    capitals like every other hero (owner, 2026-12-05); the lede is the rest
+    of the sentence, and the social card shows both. Below 1024px a profile
+    opens the hero: portrait, role, "Open to work | Metro Vancouver", the
+    contact icons and the résumé at exactly their width, centred on a phone
+    and in a row on a tablet, with the skills strip as its rule. The hero
+    tightens its spacing on desktop windows under 52rem tall.
+  - **The résumé is the orange button everywhere:** the rail, the menu, the
+    phone profile, the hero, the contact block and every page's close. Beside
+    it in the hero, "View selected work" is outlined. The accent's places are
+    now the résumé, the one key figure, link hover and the availability dot
+    (owner, 2026-12-05), and AGENTS.md, PRODUCT.md and the README say so.
+  - **Heroes on phones and tablets.** Every page's first line sits 40px under
+    the bar; a phone's hero is as tall as its content. There is no scroll cue
+    on a phone, nor in a window of a tablet's width shorter than any tablet
+    (md to xl, under 48rem tall), where the cue landed on the facts box. On
+    a tablet the cue stays, and a hero with a shot fits one screen: the shot
+    takes the height left, cropped from its top and never taller than its
+    picture, and goes under 8rem. A tablet on its side sets the text beside
+    a square shot, over the facts box, a size smaller.
+  - **Pans play on their own on a phone, with Pause.** A work card's page
+    pans down and back while at least half of it is on screen, under the
+    same Play/Pause button as the Riflessi recording. A case study's tall
+    capture does the same through a 16:10 window that is there in the first
+    paint, so nothing under it moves when the script arrives. Under reduced
+    motion or Save-Data nothing pans and the capture shows whole.
+  - **Location is "Metro Vancouver"** in the rail, the menu and the phone
+    profile. The structured data and the screening facts keep the city.
+  - **Shared parts.** The profile reaches the chrome as props
+    (`getProfileSummary`), so no component imports the content layer, and
+    the nav's types live with the others in `src/types/content.ts`. The
+    icons (`ui/icons.tsx`), the hairline control (`ui/recipes.ts`), the
+    résumé button (in three sizes), the Play/Pause button, the pan
+    (`ShotPan`) and its pace (`panDuration`) are each defined once.
+  - **Checks.** `check:behaviour` holds the cue absent at five phone sizes
+    and three short windows, present then gone on scroll at ten tablet
+    sizes, and covering nothing in any hero at all thirteen, where every
+    hero shot must also fill its frame. It holds every page's first line at
+    one height, the phone bar at `--bar-height` on every page and the 404,
+    the tall capture's window before any script, the bar's breadcrumb, the
+    sheet (its pill, Esc, navigation), the profile's links and résumé, the
+    pans' Pause and Play, a square portrait at four window sizes, and the
+    menu fitting a 375×800 screen. Each screen size reuses one page across
+    the routes, and entrance animations are finished rather than waited
+    for, so the suite runs in 36s locally where it took 154s.
+- **v2: the overview is a landing page.** `/` leads with what Clinton builds
+  and four proof points that each link to the page owning the fact, then the
+  work as four cards named by capability, how the work is done, the track
+  record, what is unfinished (the roadmap's stages and the open gaps), and a
+  contact block. It replaces the one-screen deck; Project OS keeps the deck
+  as a template with its source and measurements. Every new line was written
+  and approved in a private brief first, and the secondary figures moved to
+  the pages that own them.
+  - The role title becomes "Senior Full-Stack Product Engineer", and the
+    roles sought add product roles. (The headline that shipped with it was
+    replaced on 2026-12-05; see above.)
+  - Riflessi's card plays its scroll recording; the others pan their live
+    page on hover, loading it only then.
+  - The scroll cue holds on the first screen of every page, under the
+    headline's first letter, and leaves after 64px of scrolling.
+  - The rail fits without scrolling from 768px tall: short contact labels,
+    "Vancouver, BC", and the portrait's first step moved to 800px.
+  - `check:behaviour` checks the landing instead of the deck, is split into
+    one module per surface, and now fails if the rail scrolls at 768px tall
+    or more; `check:overflow` drops the deck's tiles and viewports.
+- **v2: one accent colour.** Signal orange joins the monochrome palette for
+  the primary action, the one key figure and link hover, and nowhere else.
+  It clears 5.00:1 in the light theme and 8.53:1 in the dark one, as text and
+  under text, and `check:contrast` holds it there. Focus rings, which used
+  the accent token while it was ink, now use ink itself. PRODUCT.md
+  principle 5 records the change.
+- **One set of agent instructions.** The rules moved from `CLAUDE.md` to
+  `AGENTS.md`, which Codex reads, and `CLAUDE.md` imports it. The Codex copy
+  had been untracked, and it still described the deck.
+- **The rail says where you are.** Each page in the rail carries its number,
+  and the current page's number is the same ink chip as its hero's. A rule
+  down each group ties its pages to their heading, with the current page
+  marked on it. AutoTrader.ca, a page as well as a heading, is numbered and
+  answers the pointer like a link, and the practice pages stand apart from
+  DriftPilot Studio. The current link's first letter no longer grows, which
+  had moved every row under it 2px on each click. The rail has 7.5px to
+  spare at 768px tall, up from 5.5px. The theme toggle is drawn with a
+  hairline instead of a grey fill.
+  - On a phone the bar's strip opens with the current page centred. It used
+    to open at its start, with the current page off-screen on most routes.
+    Its ends fade where the edge cuts a pill.
+  - `check:behaviour` now checks that the rail marks one page on every
+    route, with its hero's number, and that its rows hold still from page to
+    page. It also checks that a phone shows the current pill.
+
 ## v1.0.1 — 2026-10-31
 
 A patch: the résumé and the release role from #28, and the overview's

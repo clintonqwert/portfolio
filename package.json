@@ -1,6 +1,6 @@
 {
   "name": "clintonramonida-portfolio",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,7 +8,6 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:behaviour": "node scripts/check-behaviour.mjs",
-    "measure:shots": "node scripts/measure-shots.mjs",
     "build": "npm run check:claims && npm run check:tokens && npm run check:logos && npm run check:contrast && next build",
     "start": "next start",
     "lint": "eslint .",
