@@ -2,15 +2,16 @@
 /**
  * Fail the build if the content layer carries a retired claim.
  *
- * Several claims were removed from this site's source material in September 2026
+ * Claims have been removed from this site's source material since September 2026
  * because the repositories did not support them, or because they contradicted a
  * verified fact. They are easy to reintroduce by accident when editing prose, and
  * a wrong claim on a portfolio is worse than a missing one — it is exactly the
  * kind of thing an interviewer probes.
  *
- * A line may quote a retired claim in order to warn against it. That is forgiven
- * only when the same line carries an explicit warning cue, so the exemption
- * cannot silently cover a real regression.
+ * A code comment may quote a retired claim in order to warn against it. That is
+ * forgiven only when the same line, or the one above it, carries an explicit
+ * warning cue. Rendered copy is never forgiven this way, so the exemption cannot
+ * silently cover a real regression.
  *
  * usage: node scripts/check-claims.mjs   (also runs in CI and before build)
  */
