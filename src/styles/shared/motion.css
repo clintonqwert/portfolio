@@ -1,0 +1,94 @@
+/*
+  Entrances and drawn lines that several components share. Each starts from an
+  already-visible state, and none runs under reduced motion.
+*/
+@layer components {
+  /*
+    Entrance enhances an already-visible default: content is never gated behind
+    a transition, so headless renderers and background tabs still show it.
+
+    Scroll-driven, so there is no observer and no per-frame script: the
+    browser ties progress to the element's own passage through the viewport.
+    `--i` staggers siblings by shifting each one's range rather than by a
+    delay, which a scroll timeline has no use for. Browsers without
+    view-timeline support simply show everything, already in place.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rise {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(var(--i, 0) * 6%) entry calc(42% + var(--i, 0) * 6%);
+      }
+    }
+  }
+
+  /* Movement only. It used to fade up from 40% too, which left text in the
+     lower part of the screen below contrast while it was being read —
+     Lighthouse flagged the stack list on a phone. A rise without the fade
+     still reads as arriving, at full contrast throughout. */
+  @keyframes rise {
+    from {
+      transform: translateY(14px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /*
+    One entrance on load, for the hero's supporting parts — kicker, lede,
+    title block, cue. Not the headline and not the shot: those are what the
+    page is measured on first, and they arrive already in place. Starts at
+    30% rather than nothing, so a paused background tab still shows them.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: enter var(--duration-slow) var(--ease-out-quart) both;
+      animation-delay: calc(80ms + var(--i, 0) * 70ms);
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0.3;
+      transform: translateY(10px);
+    }
+  }
+
+  /*
+    One word of a hero's headline, rising a beat after the one before (--w).
+    Words start at 15% and a short way down, never at nothing: the headline
+    is often the largest paint on the page, and an element held at zero
+    opacity is not counted as painted until it arrives, which would push
+    Largest Contentful Paint back by the whole stagger.
+  */
+  .hero-word {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-word {
+      animation: word-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(80ms + var(--w, 0) * 55ms);
+    }
+  }
+
+  @keyframes word-rise {
+    from {
+      opacity: 0.15;
+      transform: translateY(0.4em);
+    }
+  }
+
+  /* A hairline drawn in from its left end: the chapter rule, the flow diagram's
+     arrows and the chapter bar's progress. */
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

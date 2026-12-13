@@ -2,11 +2,14 @@
   Pages: the landing and every route it leads to.
 
   Split out of globals.css once this layer had grown past the point where the
-  old deck and the documents it opened were easy to tell apart in one file. The
-  class families and naming rules are the ones documented at the top of
-  globals.css, and every colour, duration and easing here is a token from its
-  @theme. The few fixed sizes (the sheet's measure, the cue's track, the
-  arrowheads) are drawing dimensions, stated where they are set.
+  old deck and the documents it opened were easy to tell apart in one file.
+  What several components share has moved on to src/styles/shared/; the rest
+  moves to its component's own file as that component converts.
+
+  Every colour, duration and easing here is a token from globals.css' @theme,
+  and every width query is Tailwind's own breakpoint (theme(--breakpoint-*)).
+  The few fixed sizes (the cue's track, the arrowheads) are drawing
+  dimensions, stated where they are set.
 */
 @layer components {
   /*
@@ -34,52 +37,6 @@
     a wide row. The rail stays fixed beside all of them, so moving between
     them never moves the frame.
   */
-
-  /*
-    The page's measure and gutter, shared by the hero, every chapter and the
-    close so their edges line up the whole way down. Named for the drawing
-    sheet a title block sits on.
-
-    Every width query in this file is Tailwind's own breakpoint
-    (theme(--breakpoint-*)), so these layouts switch where the lg: utilities
-    and the rail do, including for a reader with a larger default font.
-  */
-  .sheet {
-    width: 100%;
-    max-width: 1240px;
-    margin-inline: auto;
-    padding-inline: calc(var(--spacing) * 5);
-  }
-
-  @media (width >= theme(--breakpoint-sm)) {
-    .sheet {
-      padding-inline: calc(var(--spacing) * 8);
-    }
-  }
-
-  @media (width >= theme(--breakpoint-lg)) {
-    .sheet {
-      padding-inline: calc(var(--spacing) * 12);
-    }
-  }
-
-  /*
-    The first viewport. Below lg the mobile bar sits above it, so the hero
-    takes what is left rather than pushing its own scroll cue under the fold.
-    At lg <main> is exactly the viewport, and the hero is too.
-  */
-  .hero {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100svh - var(--bar-height));
-  }
-
-  @media (width >= theme(--breakpoint-lg)) {
-    .hero {
-      min-height: 100dvh;
-    }
-  }
 
   /*
     A hero with a shot, on a tablet, fits one screen (owner, 2026-12-05).
@@ -190,76 +147,17 @@
   }
 
   /*
-    A phone's hero is as tall as what it says, no taller. The screen-tall
-    hero was the scroll cue's stage, and phones have no cue (below), so a
-    short hero left an empty screen under it before the first chapter. Same
-    test as the cue's: under md wide, or a phone on its side.
-  */
-  @media (width < theme(--breakpoint-md)), (height < 30rem) {
-    .hero {
-      min-height: 0;
-    }
-  }
-
-  /*
     The hero headline, after architech-template's: capitals at a medium
     weight, set large, each word rising into place a beat after the one
     before. Archivo widened a little rather than a second family — the
     reference's Montserrat is a wide geometric, and the width axis gets most
     of that without another font download.
-
-    Words start at 15% and a short way down, never at nothing: the headline
-    is often the largest paint on the page, and an element held at zero
-    opacity is not counted as painted until it arrives, which would push
-    Largest Contentful Paint back by the whole stagger.
   */
-  /* The face itself is .display-hero (globals.css), shared with the
+  /* The face itself is .display-hero (styles/shared/type.css), shared with the
      landing's headline, which is set in capitals too (owner, 2026-12-05). */
   .hero-title {
     text-transform: uppercase;
     line-height: 1.04;
-  }
-
-  .hero-word {
-    display: inline-block;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-word {
-      animation: word-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-delay: calc(80ms + var(--w, 0) * 55ms);
-    }
-  }
-
-  @keyframes word-rise {
-    from {
-      opacity: 0.15;
-      transform: translateY(0.4em);
-    }
-  }
-
-  /*
-    A drawing's title block: what, when, who, where to check it. Cells wrap
-    and grow to fill their row, so a short last row never leaves an empty
-    grey cell. Each cell draws its own right and bottom hairline outward and
-    the block clips them at its edge, so the only outer line is the ink rule.
-    `clip`, not `hidden`: nothing inside can scroll, and nothing is lost —
-    only the two stray hairlines at the far edges.
-  */
-  .titleblock {
-    display: flex;
-    flex-wrap: wrap;
-    overflow: clip;
-    border: var(--surface-border) solid var(--color-rule);
-  }
-
-  .titleblock > * {
-    flex: 1 1 9.5rem;
-    min-width: 0;
-    padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3.5);
-    box-shadow:
-      var(--surface-border) 0 0 var(--color-line),
-      0 var(--surface-border) 0 var(--color-line);
   }
 
   /*
@@ -346,8 +244,8 @@
     gap: calc(var(--spacing) * 2.5);
     padding: calc(var(--spacing) * 3);
     margin: calc(var(--spacing) * -3);
-    color: var(--color-ink);
-    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    background-color: var(--color-surface);
     transition:
       opacity var(--duration-normal) var(--ease-out-quart),
       transform var(--duration-normal) var(--ease-out-quart);
@@ -473,15 +371,6 @@
     }
   }
 
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   /*
     A flow diagram: real steps of a real mechanism, boxed and joined by
     arrows. Across at md and up, down below it. The arrow is each step's own
@@ -529,7 +418,7 @@
     height: calc(var(--spacing) * 8);
     background:
       linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-    color: var(--color-rule);
+    color: var(--color-line-strong);
     transform-origin: top;
   }
 
@@ -583,13 +472,13 @@
   .shot-frame {
     display: block;
     border: var(--surface-border) solid var(--color-line);
-    background-color: var(--color-sunk);
+    background-color: var(--color-overlay);
     transition: border-color var(--duration-fast) var(--ease-out-quart);
   }
 
   a.shot-frame:hover,
   a.shot-frame:focus-visible {
-    border-color: var(--color-rule);
+    border-color: var(--color-line-strong);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -622,7 +511,7 @@
   /* The clip only. It used to fade up from 60% too, and a figure below the
      fold sits at its first keyframe until it scrolls in, so its caption was
      below contrast whenever it was not yet on screen: Lighthouse flagged the
-     caption on /work/riflessi at 2.5:1. The same fix .rise had (globals.css). */
+     caption on /work/riflessi at 2.5:1. The same fix .rise had (styles/shared/motion.css). */
   @keyframes unveil {
     from {
       clip-path: inset(0 0 6% 0);
@@ -639,26 +528,6 @@
   }
 
   /*
-    One entrance on load, for the hero's supporting parts — kicker, lede,
-    title block, cue. Not the headline and not the shot: those are what the
-    page is measured on first, and they arrive already in place. Starts at
-    30% rather than nothing, so a paused background tab still shows them.
-  */
-  @media (prefers-reduced-motion: no-preference) {
-    .enter {
-      animation: enter var(--duration-slow) var(--ease-out-quart) both;
-      animation-delay: calc(80ms + var(--i, 0) * 70ms);
-    }
-  }
-
-  @keyframes enter {
-    from {
-      opacity: 0.3;
-      transform: translateY(10px);
-    }
-  }
-
-  /*
     The chapter bar: which chapter you are in, and how far down the page.
     It lives in a zero-height sticky slot so it takes no room in the flow,
     and slides in only once the hero has gone.
@@ -667,7 +536,7 @@
     position: absolute;
     inset-inline: 0;
     top: 0;
-    background-color: var(--color-canvas);
+    background-color: var(--color-surface);
     border-bottom: var(--surface-border) solid var(--color-line);
     transform: translateY(-100%);
     transition: transform var(--duration-normal) var(--ease-out-quart);
@@ -683,7 +552,7 @@
     right: 0;
     bottom: calc(var(--surface-border) * -1);
     height: var(--surface-border);
-    background-color: var(--color-rule);
+    background-color: var(--color-line-strong);
     transform: scaleX(0);
     transform-origin: left;
   }

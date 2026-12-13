@@ -44,7 +44,7 @@ export function ResumeButton({
       href={href}
       download
       className={cn(
-        "flex items-center justify-between gap-2 bg-accent text-canvas no-underline outline-offset-2 transition-colors hover:bg-ink",
+        "flex items-center justify-between gap-2 bg-accent text-accent-fg no-underline outline-offset-2 transition-colors hover:bg-accent-hover",
         SIZE[size],
         EASE,
         className,

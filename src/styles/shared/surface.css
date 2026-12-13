@@ -1,0 +1,16 @@
+/*
+  Surfaces that several components share. A surface owns its background and the
+  text colour that reads on it, as one pair.
+*/
+@layer components {
+  /*
+    A solid block of ink with the type knocked out of it. The reference uses
+    this for anything that must be obeyed rather than read — the resume button,
+    a section label, the page counter. Inverts cleanly in dark because the
+    whole palette does.
+  */
+  .chip {
+    background-color: var(--color-fg);
+    color: var(--color-surface);
+  }
+}

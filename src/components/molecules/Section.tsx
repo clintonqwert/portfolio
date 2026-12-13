@@ -17,7 +17,7 @@ export function Section({
     <section
       className={cn(
         "px-6 sm:px-10 lg:px-14 py-[clamp(3rem,6vw,5rem)]",
-        hasDivider && "border-t border-rule",
+        hasDivider && "border-t border-line-strong",
         className,
       )}
     >
@@ -39,7 +39,7 @@ export function SectionHeading({
   return (
     <Tag
       className={cn(
-        "font-display text-ink",
+        "font-display text-fg",
         Tag === "h3"
           ? "text-lg font-semibold leading-snug tracking-[-0.008em]"
           : "text-[clamp(1.6rem,3vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.022em]",

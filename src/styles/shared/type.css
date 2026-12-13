@@ -1,0 +1,68 @@
+/*
+  Type roles that several components share: family, size, case, tracking and
+  leading. A role never sets a colour; the component's own class does, because
+  the same role appears in ink in one place and muted in the next.
+*/
+@layer components {
+  /*
+    The page heroes' face: the width axis at 112 and a medium weight, after
+    architech-template. The secondary-page hero (.hero-title in article.css)
+    sets it in capitals; the landing's headline shares it (the old deck's
+    did, by the owner's decision on 2026-09-26), so the overview and the
+    pages it leads to speak in one voice. A page's kicker (hero and chapter
+    bar) wears the same face.
+
+    The capitals are shared too. The landing's headline was kept in
+    sentence case at first, as a statement to read (2026-09-25); the owner
+    set it in capitals on 2026-12-05 so every page's first line speaks in
+    one voice, and the rail's labels with it. Recorded in PRODUCT.md.
+  */
+  .display-hero {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 112;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+
+  /* The same family at near-normal width and bold, for running headlines
+     inside the pages: chapter titles, principles, roles. */
+  .display-tight {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 104;
+    font-weight: 700;
+    letter-spacing: -0.032em;
+  }
+
+  /*
+    ── type roles ──────────────────────────────────────────────────────
+    Three jobs the mono face does, named once instead of being respelled at
+    every call site. Each was previously a run of four or five utilities
+    repeated with small accidental differences — 0.07em here, 0.08em there,
+    0.1em somewhere else — which is how a design system stops being one.
+
+    Colour is deliberately not set: the same role appears in ink in a chapter
+    head, faint in a figure label and rail-muted in the sidebar, and baking it
+    in would just force a modifier class per context.
+  */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-3xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-3xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A measured number and the thing it measures. */
+  .figure-value {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+}

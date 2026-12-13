@@ -58,7 +58,7 @@ export function LandingHero({
           <h1
             id="page-title"
             aria-label={headline}
-            className="display-hero max-w-[22ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-ink"
+            className="display-hero max-w-[22ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-fg"
           >
             {headline.split(" ").map((word, i, words) => (
               <span key={i}>
@@ -74,7 +74,7 @@ export function LandingHero({
             ))}
           </h1>
           <p
-            className="enter mt-6 max-w-[52ch] text-lg lg:short:mt-4 leading-relaxed text-ink lg:text-xl lg:leading-relaxed"
+            className="enter mt-6 max-w-[52ch] text-lg lg:short:mt-4 leading-relaxed text-fg lg:text-xl lg:leading-relaxed"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             {lede}
@@ -106,7 +106,7 @@ export function LandingHero({
             </ResumeButton>
             <a
               href={`#${workId}`}
-              className={`inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-ink no-underline transition-colors ${EASE} hover:border-ink`}
+              className={`inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-fg no-underline transition-colors ${EASE} hover:border-fg`}
             >
               View selected work
               <span aria-hidden="true">↓</span>
@@ -126,7 +126,7 @@ export function LandingHero({
                   {point.href ? (
                     <Link
                       href={point.href}
-                      className="group block text-sm leading-snug text-ink no-underline"
+                      className="group block text-sm leading-snug text-fg no-underline"
                     >
                       {point.figure ? (
                         <span className="figure-value block text-[2rem] text-accent">{point.figure}</span>
@@ -140,7 +140,7 @@ export function LandingHero({
                       ) : null}
                     </Link>
                   ) : (
-                    <span className="block text-sm leading-snug text-ink">{point.claim}</span>
+                    <span className="block text-sm leading-snug text-fg">{point.claim}</span>
                   )}
                   {/* A claim that rests on several things links each one. */}
                   {point.sources ? (
@@ -149,7 +149,7 @@ export function LandingHero({
                         <li key={source.href}>
                           <a
                             href={source.href}
-                            className={`inline-block py-1 text-ink underline decoration-1 underline-offset-[3px] transition-colors ${EASE} hover:text-accent`}
+                            className={`inline-block py-1 text-fg underline decoration-1 underline-offset-[3px] transition-colors ${EASE} hover:text-accent`}
                           >
                             {source.label}
                             <span aria-hidden="true"> ↗</span>

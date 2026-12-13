@@ -5,7 +5,7 @@
  * PRODUCT.md commits to AA "verified, not assumed". Verifying in a browser needs
  * a running server and a DOM walk; the palette is the actual source of risk, so
  * this checks the pairs directly from globals.css. It caught `faint` at 3.59:1
- * against the canvas — used for 10.5px metadata, which needs 4.5:1, not the
+ * against the page surface — used for 10.5px metadata, which needs 4.5:1, not the
  * large-text 3:1.
  *
  * usage: node scripts/check-contrast.mjs
@@ -78,27 +78,29 @@ const hex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
  * at ≥24px, or ≥18.66px bold — none currently are, so everything is 4.5.
  */
 const PAIRS = [
-  ["ink", "canvas", 4.5],
-  ["muted", "canvas", 4.5],
-  ["faint", "canvas", 4.5],
-  ["faint", "panel", 4.5],
-  ["accent", "canvas", 4.5],
-  ["accent", "panel", 4.5],
-  // The primary action: canvas-coloured text on an accent fill.
-  ["canvas", "accent", 4.5],
-  ["pass", "panel", 4.5],
-  ["signal", "panel", 4.5],
+  ["fg", "surface", 4.5],
+  ["muted", "surface", 4.5],
+  ["faint", "surface", 4.5],
+  ["faint", "raised", 4.5],
+  ["accent", "surface", 4.5],
+  ["accent", "raised", 4.5],
+  // The primary action: its text on the accent, hovered and pressed.
+  ["accent-fg", "accent", 4.5],
+  ["accent-fg", "accent-hover", 4.5],
+  ["accent-fg", "accent-active", 4.5],
+  ["pass", "raised", 4.5],
+  ["signal", "raised", 4.5],
   ["rail-ink", "rail", 4.5],
   ["rail-muted", "rail", 4.5],
   // The rail's contact links take the accent under the pointer.
   ["accent", "rail", 4.5],
-  ["canvas", "ink", 4.5],
-  // The sunk surface carries text too, all of it on the Roadmap tile: its
+  ["surface", "fg", 4.5],
+  // The overlay surface carries text too, all of it on the Roadmap tile: its
   // status labels (`faint` at 10px, measured 4.95:1), its summaries (`muted`)
   // and its stage names (`signal`, 2xs mono).
-  ["faint", "sunk", 4.5],
-  ["muted", "sunk", 4.5],
-  ["signal", "sunk", 4.5],
+  ["faint", "overlay", 4.5],
+  ["muted", "overlay", 4.5],
+  ["signal", "overlay", 4.5],
 ];
 
 let failures = 0;
@@ -133,7 +135,52 @@ for (const [themeName, tokens] of [
 // renders something this table never sees — which is exactly how a 3.6:1 nav
 // label reached a Lighthouse run and was caught there rather than here. Any
 // opacity modifier on a text colour is flagged for a human to justify.
+//
+// Component styles are moving from utilities to CSS files, where the same
+// fade is written `color: color-mix(in oklab, var(--color-muted) 70%,
+// transparent)`, so CSS is read too. Only `color` and the text fill: a border,
+// a background or a shadow may be see-through, since no text is read from it.
 const textOpacity = [];
+const stylesheets = [];
+
+/** Declarations of the properties `name` matches, each with its line. */
+function declarations(source, name) {
+  // Comments become spaces, so the line numbers still hold.
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+  // A declaration follows `{`, `;` or `}`, so `background-color` is never read as `color`.
+  return [...code.matchAll(new RegExp(`(?<=[{;}]\\s*)(${name})\\s*:\\s*([^;{}]+)`, "g"))].map((m) => ({
+    line: code.slice(0, m.index).split("\n").length,
+    property: m[1],
+    value: m[2].trim().replace(/\s+/g, " "),
+  }));
+}
+
+/** Whether a colour is see-through: mixed with transparent, or with an alpha. */
+const isFaded = (value) =>
+  // `transparent` alone hides the text on purpose; mixed in, it fades it.
+  /color-mix\(.*\btransparent\b/.test(value) ||
+  /--alpha\(/.test(value) ||
+  /\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)\(.*\/.*\)/.test(value) ||
+  /\b(?:rgba|hsla)\(/.test(value) ||
+  /#(?:[0-9a-f]{8}|[0-9a-f]{4})\b/i.test(value);
+
+/** The text colours any stylesheet sets see-through, directly or through a custom property. */
+function fadedText(sheets) {
+  const properties = sheets.flatMap(({ source }) => declarations(source, "--[\\w-]+"));
+  const faded = new Set(properties.filter((d) => isFaded(d.value)).map((d) => d.property));
+  const usesFaded = (value) => [...value.matchAll(/var\(\s*(--[\w-]+)/g)].some(([, name]) => faded.has(name));
+  // One property can pass another on, so repeat until nothing new is faded.
+  for (let size = -1; size !== faded.size; ) {
+    size = faded.size;
+    for (const d of properties) if (usesFaded(d.value)) faded.add(d.property);
+  }
+  return sheets.flatMap(({ path, source }) =>
+    declarations(source, "color|-webkit-text-fill-color")
+      .filter((d) => isFaded(d.value) || usesFaded(d.value))
+      .map((d) => `${path}:${d.line}  ${d.property}: ${d.value}`),
+  );
+}
+
 (function walk(dir) {
   for (const entry of readdirSync(dir)) {
     const full = `${dir}/${entry}`;
@@ -146,17 +193,18 @@ const textOpacity = [];
             textOpacity.push(`${full}:${i + 1}  text-${m[1]}/${m[2]}`);
           }
         });
-    }
+    } else if (entry.endsWith(".css")) stylesheets.push({ path: full, source: readFileSync(full, "utf8") });
   }
 })("src");
+textOpacity.push(...fadedText(stylesheets));
 
 if (textOpacity.length > 0) {
   failures += textOpacity.length;
-  console.error("FAIL | opacity modifier on a text colour — contrast unverified:");
+  console.error("FAIL | see-through text colour — contrast unverified:");
   for (const hit of textOpacity) console.error(`     | ${hit}`);
   console.error("     | Use a solid token, or add the computed pair to PAIRS.");
 } else {
-  console.log("PASS | no opacity modifiers on text colours");
+  console.log("PASS | no see-through text colours in components or CSS");
 }
 
 if (failures > 0) {

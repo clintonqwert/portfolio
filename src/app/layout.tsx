@@ -71,10 +71,10 @@ export default async function RootLayout({
         scroll a case study on a 1280px laptop had nowhere to go but sideways,
         307px past the edge of the page.
       */}
-      <body className="min-h-dvh bg-canvas antialiased lg:h-dvh lg:overflow-hidden">
+      <body className="min-h-dvh bg-surface antialiased lg:h-dvh lg:overflow-hidden">
         <a
           href="#main"
-          className="sr-only rounded-md bg-ink px-4 py-2 text-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip)]"
+          className="sr-only rounded-md bg-fg px-4 py-2 text-surface focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip)]"
         >
           Skip to content
         </a>

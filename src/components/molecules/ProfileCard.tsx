@@ -28,7 +28,7 @@ export function ProfileCard({ profile }: { profile: ProfileSummary }) {
         // offscreen-images). Lazy and hidden means never fetched; on a desktop
         // it is in view at load and arrives at once.
         fetchPriority="high"
-        className="portrait bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="portrait bg-overlay object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
 
       <div className="profile-card-text min-w-0">

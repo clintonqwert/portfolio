@@ -14,7 +14,7 @@ export function TrackRecord({
   isCompact?: boolean;
 }) {
   return (
-    <ol className="border-t border-rule">
+    <ol className="border-t border-line-strong">
       {roles.map((role, i) => (
         <li
           key={`${role.period}-${role.title}`}
@@ -25,7 +25,7 @@ export function TrackRecord({
             {role.period}
           </div>
           <div>
-            <h3 className="display-tight text-xl leading-snug text-ink">{role.title}</h3>
+            <h3 className="display-tight text-xl leading-snug text-fg">{role.title}</h3>
             <p className="mt-0.5 font-mono text-xs text-muted">{role.org}</p>
             {isCompact ? null : (
               <p className="mt-2 max-w-[64ch] text-base leading-relaxed text-muted">

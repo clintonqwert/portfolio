@@ -109,14 +109,14 @@ export default async function HomePage() {
       </Chapter>
 
       <Chapter {...practiceRef}>
-        <ul className="grid border-t border-rule sm:grid-cols-2 sm:gap-x-10">
+        <ul className="grid border-t border-line-strong sm:grid-cols-2 sm:gap-x-10">
           {principles.map((principle, i) => (
             <li
               key={principle.title}
               className="rise border-b border-line py-5"
               style={{ "--i": i % 2 } as React.CSSProperties}
             >
-              <h3 className="display-tight text-xl leading-snug text-ink">{principle.title}</h3>
+              <h3 className="display-tight text-xl leading-snug text-fg">{principle.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-muted">{principle.body}</p>
             </li>
           ))}
@@ -138,7 +138,7 @@ export default async function HomePage() {
             {/* A heading, not a label: it opens its own list, and a reader
                 moving by headings should land on the gaps (principle 4). */}
             <h3 className="mt-12 label font-normal text-faint">Gaps and improvements</h3>
-            <ul className="mt-3 border-t border-rule">
+            <ul className="mt-3 border-t border-line-strong">
               {unfixed.map((gap) => (
                 <li
                   key={gap.gap}
@@ -176,7 +176,7 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className={`group mt-8 inline-flex items-center gap-2 py-1 font-mono text-sm text-ink no-underline transition-colors ${EASE} hover:text-accent`}
+      className={`group mt-8 inline-flex items-center gap-2 py-1 font-mono text-sm text-fg no-underline transition-colors ${EASE} hover:text-accent`}
     >
       {children}
       <span

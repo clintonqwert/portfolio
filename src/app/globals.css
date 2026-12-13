@@ -18,6 +18,10 @@
   route is built from, the landing page included — live in their own file. The tokens
   they draw on stay here, where check:tokens and check:contrast read them.
 */
+@import "../styles/shared/type.css";
+@import "../styles/shared/motion.css";
+@import "../styles/shared/surface.css";
+@import "../styles/shared/layout.css";
 @import "./article.css";
 
 /*
@@ -32,34 +36,20 @@
   has the reasoning.
 
   ── CLASS NAMING ──────────────────────────────────────────────────────
-  Four families, and a class earns its place by being something you would say
-  out loud. Everything else is a utility at the call site.
+  Components are moving from utilities to named classes, one CSS file each
+  (stage 2, owner 2026-12-13). The standard is ProjectOS
+  02-Architecture/styling.md.
 
-    surface   .panel .chip .rail .work-shot-frame .shot-window .menu-sheet .status-dot
-              Things with a visible edge. They own background, rule and radius.
+    shared      src/styles/shared/: type roles, motion, surfaces and page
+                layout that two or more components use. A type role never
+                sets a colour.
+    component   BEM, named after the component, in its own file. The classes
+                below and in article.css are waiting for theirs, and keep
+                their old names until then.
 
-    layout    .flow .datagrid .marquee .profile-card
-              Things that arrange children. They own grid, columns and gap.
-
-    type role .display .display-tight .label .meta .figure-value .figure-label
-              How text is set — family, size, case, tracking, leading.
-
-    media     .portrait .brand-mark
-              Sizing for an image whose frame is part of the design.
-
-  Two rules that keep it honest:
-
-  1. A type role never sets colour. The same .label appears in ink in a
-     chapter head, faint in a figure and rail-muted in the sidebar; baking colour in
-     would force a modifier class per context. Colour is a utility.
-
-  2. A hyphen means "part of", not "variant of". .marquee-track is the track
-     inside the marquee; .figure-label is the label inside the figure. There
-     are no .card--large style modifiers — that is what utilities are for.
-
-  Arbitrary values (p-[7px]) are allowed only for genuine one-offs — optical
-  alignment, a width that must match another element — and carry a comment
-  saying which. Everything on a rhythm belongs on the scale.
+  Until a component converts, its arbitrary values (p-[7px]) are only for
+  genuine one-offs — optical alignment, a width that must match another
+  element — and carry a comment saying which.
 */
 @theme {
   /*
@@ -71,9 +61,9 @@
     lists. A link at rest is distinguished by weight, case and rule, not by
     turning blue.
   */
-  --color-canvas: oklch(1 0 0);
-  --color-panel: oklch(1 0 0);
-  --color-sunk: oklch(0.963 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-raised: oklch(1 0 0);
+  --color-overlay: oklch(0.963 0 0);
 
   /* Chrome. The rail is paper too, separated by a rule rather than a fill. */
   --color-rail: oklch(1 0 0);
@@ -82,18 +72,18 @@
   --color-rail-muted: oklch(0.48 0 0);
 
   /* ── text ──────────────────────────────────────────────────────────── */
-  --color-ink: oklch(0.17 0 0);
+  --color-fg: oklch(0.17 0 0);
   --color-muted: oklch(0.48 0 0);
   --color-faint: oklch(0.52 0 0);
 
   /*
     ── structure ───────────────────────────────────────────────────────
     Two weights of line, and the difference matters in this language: `line`
-    is the quiet hairline inside a panel, `rule` is the black structural edge
+    is the quiet hairline inside a panel, `line-strong` is the black structural edge
     that frames one.
   */
   --color-line: oklch(0.80 0 0);
-  --color-rule: oklch(0.17 0 0);
+  --color-line-strong: oklch(0.17 0 0);
 
   /*
     ── emphasis + states ───────────────────────────────────────────────
@@ -105,6 +95,10 @@
     holds. Weight carries meaning; the hue only says "act here".
   */
   --color-accent: oklch(0.56 0.165 42);
+  /* The accent under the pointer and pressed goes to ink; its text is paper. */
+  --color-accent-hover: oklch(0.17 0 0);
+  --color-accent-active: oklch(0.17 0 0);
+  --color-accent-fg: oklch(1 0 0);
   --color-pass: oklch(0.48 0 0);
   --color-signal: oklch(0.17 0 0);
 
@@ -222,25 +216,28 @@
   the dark canvas. scripts/check-contrast.mjs checks both themes independently.
 */
 [data-theme="dark"] {
-  --color-canvas: oklch(0.145 0 0);
-  --color-panel: oklch(0.145 0 0);
-  --color-sunk: oklch(0.195 0 0);
+  --color-surface: oklch(0.145 0 0);
+  --color-raised: oklch(0.145 0 0);
+  --color-overlay: oklch(0.195 0 0);
 
   --color-rail: oklch(0.145 0 0);
   --color-rail-line: oklch(0.38 0 0);
   --color-rail-ink: oklch(0.975 0 0);
   --color-rail-muted: oklch(0.72 0 0);
 
-  --color-ink: oklch(0.975 0 0);
+  --color-fg: oklch(0.975 0 0);
   --color-muted: oklch(0.72 0 0);
   --color-faint: oklch(0.665 0 0);
 
   --color-line: oklch(0.36 0 0);
-  --color-rule: oklch(0.975 0 0);
+  --color-line-strong: oklch(0.975 0 0);
 
   /* Lifted for the dark canvas: 8.50:1 there, where the light value would
      read dim. Canvas-coloured text sits on it at the same ratio. */
   --color-accent: oklch(0.75 0.15 52);
+  --color-accent-hover: oklch(0.975 0 0);
+  --color-accent-active: oklch(0.975 0 0);
+  --color-accent-fg: oklch(0.145 0 0);
   --color-pass: oklch(0.72 0 0);
   --color-signal: oklch(0.975 0 0);
 }
@@ -285,8 +282,8 @@
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-surface);
+    color: var(--color-fg);
     font-family: var(--font-body);
     /* 15px / 22.5px, from the supplied spec. Denser than the 16.5px/1.6 it
        replaces, which is the point: more evidence per screen. */
@@ -310,7 +307,7 @@
   /* Ink, not the accent: focus has to show on every surface, the accent's own
      fill included, and the accent is kept for "act here". */
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-fg);
     outline-offset: 3px;
     border-radius: var(--radius-sm);
   }
@@ -328,7 +325,7 @@
     the page.
   */
   .chip :focus-visible {
-    outline-color: var(--color-canvas);
+    outline-color: var(--color-surface);
   }
 
   /*
@@ -339,8 +336,8 @@
     other — paper ring, ink halo — keep it visible on any frame, in both themes.
   */
   .over-media:focus-visible {
-    outline-color: var(--color-canvas);
-    box-shadow: 0 0 0 7px var(--color-ink);
+    outline-color: var(--color-surface);
+    box-shadow: 0 0 0 7px var(--color-fg);
   }
 
   /*
@@ -381,7 +378,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-rule);
+    background-color: var(--color-line-strong);
   }
 
   /* The rail is dark chrome in both themes, so its scrollbar reads against
@@ -400,16 +397,6 @@
 }
 
 @layer components {
-  /*
-    Panels are regions ruled off the page, not objects resting on it. A single
-    hairline and nothing else: no radius, no drop. The drawing is the design.
-  */
-  .panel {
-    background-color: var(--color-panel);
-    border-radius: var(--radius-lg);
-    box-shadow: inset 0 0 0 var(--surface-border) var(--color-line);
-  }
-
   /*
     A full-height rule at the page's outer edge, fixed so it holds its
     position under scroll and runs behind the mobile header bar and the rail
@@ -440,35 +427,6 @@
     font-variation-settings: "wdth" 118;
     font-weight: 700;
     letter-spacing: -0.03em;
-  }
-
-  /*
-    The page heroes' face: the width axis at 112 and a medium weight, after
-    architech-template. The secondary-page hero (.hero-title in article.css)
-    sets it in capitals; the landing's headline shares it (the old deck's
-    did, by the owner's decision on 2026-09-26), so the overview and the
-    pages it leads to speak in one voice. A page's kicker (hero and chapter
-    bar) wears the same face.
-
-    The capitals are shared too. The landing's headline was kept in
-    sentence case at first, as a statement to read (2026-09-25); the owner
-    set it in capitals on 2026-12-05 so every page's first line speaks in
-    one voice, and the rail's labels with it. Recorded in PRODUCT.md.
-  */
-  .display-hero {
-    font-family: var(--font-display);
-    font-variation-settings: "wdth" 112;
-    font-weight: 500;
-    letter-spacing: -0.012em;
-  }
-
-  /* The same family at near-normal width and bold, for running headlines
-     inside the pages: chapter titles, principles, roles. */
-  .display-tight {
-    font-family: var(--font-display);
-    font-variation-settings: "wdth" 104;
-    font-weight: 700;
-    letter-spacing: -0.032em;
   }
 
   /*
@@ -559,39 +517,6 @@
     }
   }
 
-  /*
-    ── type roles ──────────────────────────────────────────────────────
-    Three jobs the mono face does, named once instead of being respelled at
-    every call site. Each was previously a run of four or five utilities
-    repeated with small accidental differences — 0.07em here, 0.08em there,
-    0.1em somewhere else — which is how a design system stops being one.
-
-    Colour is deliberately not set: the same role appears in ink in a chapter
-    head, faint in a figure label and rail-muted in the sidebar, and baking it
-    in would just force a modifier class per context.
-  */
-  .label {
-    font-family: var(--font-mono);
-    font-size: var(--text-3xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .meta {
-    font-family: var(--font-mono);
-    font-size: var(--text-3xs);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* A measured number and the thing it measures. */
-  .figure-value {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.025em;
-    font-variant-numeric: tabular-nums;
-  }
-
   .figure-label {
     font-family: var(--font-mono);
     font-size: var(--text-3xs);
@@ -600,74 +525,6 @@
     letter-spacing: 0.07em;
   }
 
-  /*
-    A solid block of ink with the type knocked out of it. The reference uses
-    this for anything that must be obeyed rather than read — the resume button,
-    a section label, the page counter. Inverts cleanly in dark because the
-    whole palette does.
-  */
-  .chip {
-    background-color: var(--color-ink);
-    color: var(--color-canvas);
-  }
-
-  /*
-    A mono label column beside content. Grid children need min-width:0 or a wide
-    child (the assertion tables carry a min-width so their columns stay legible)
-    stretches the column and widens the document.
-  */
-  .datagrid {
-    display: grid;
-    grid-template-columns: 148px minmax(0, 1fr);
-    gap: 0 32px;
-    align-items: start;
-  }
-
-  .datagrid > * {
-    min-width: 0;
-  }
-
-  /* 56.25rem: 900px at the default font, and later for a larger one, where
-     the 148px label column holds less of each label. */
-  @media (width <= 56.25rem) {
-    .datagrid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-  }
-
-  /*
-    Entrance enhances an already-visible default: content is never gated behind
-    a transition, so headless renderers and background tabs still show it.
-
-    Scroll-driven, so there is no observer and no per-frame script: the
-    browser ties progress to the element's own passage through the viewport.
-    `--i` staggers siblings by shifting each one's range rather than by a
-    delay, which a scroll timeline has no use for. Browsers without
-    view-timeline support simply show everything, already in place.
-  */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .rise {
-        animation: rise linear both;
-        animation-timeline: view();
-        animation-range: entry calc(var(--i, 0) * 6%) entry calc(42% + var(--i, 0) * 6%);
-      }
-    }
-  }
-
-  /* Movement only. It used to fade up from 40% too, which left text in the
-     lower part of the screen below contrast while it was being read —
-     Lighthouse flagged the stack list on a phone. A rise without the fade
-     still reads as arriving, at full contrast throughout. */
-  @keyframes rise {
-    from {
-      transform: translateY(14px);
-    }
-    to {
-      transform: none;
-    }
-  }
 }
 
 @layer components {
@@ -691,19 +548,20 @@
     /* Fade the ends so items read as passing behind the frame rather than
        being cut off by it. 48px was not enough travel: a word entering the
        frame was still at full opacity while half of it was still outside, so
-       it read as clipped text rather than as motion. */
+       it read as clipped text rather than as motion. A mask reads only how
+       opaque a colour is, so any solid token does. */
     -webkit-mask-image: linear-gradient(
       to right,
       transparent,
-      #000 112px,
-      #000 calc(100% - 112px),
+      var(--color-fg) 112px,
+      var(--color-fg) calc(100% - 112px),
       transparent
     );
     mask-image: linear-gradient(
       to right,
       transparent,
-      #000 112px,
-      #000 calc(100% - 112px),
+      var(--color-fg) 112px,
+      var(--color-fg) calc(100% - 112px),
       transparent
     );
   }
@@ -831,7 +689,7 @@
        which a view timeline would bind to instead of the page. */
     overflow: clip;
     container-type: size;
-    background-color: var(--color-sunk);
+    background-color: var(--color-overlay);
     outline: var(--surface-border) solid var(--color-line);
     outline-offset: calc(var(--surface-border) * -1);
   }
