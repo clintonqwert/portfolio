@@ -32,16 +32,16 @@ const getServerSnapshot = (): Theme => "light";
  * anything else changed the attribute.
  *
  * The server cannot know the reader's theme (a stored choice, else the system
- * setting), so its snapshot is light, the script's own fallback. The icon, the
- * word and the name all follow it together, and hydration swaps all three at
- * once for a reader on dark.
+ * setting), so its snapshot is light, the script's own fallback. The icon and
+ * the name follow it together, and hydration swaps both at once for a reader
+ * on dark.
  *
  * The state is said once, in the name ("Dark theme — switch to light"), not
  * also in aria-pressed. With both, a screen reader announced "Dark theme —
  * switch to light, toggle button, pressed": the name naming an action and
  * "pressed" a state, two answers to one question. A pressed toggle would need
- * a name that never changes, and this one has to change — it starts with the
- * word on screen (see the button).
+ * a name that never changes, and this one has to change: with no word on the
+ * button, the name is the only place the state is said.
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
