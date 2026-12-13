@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * where it came from. Shared by the screenshot and the recording, so the two
  * kinds of figure caption themselves identically.
  *
- * `linkSource`: a screenshot's frame is itself the link to its source, so its
+ * `shouldLinkSource`: a screenshot's frame is itself the link to its source, so its
  * caption only names it. A recording's frame holds the video and its control,
  * so there the caption carries the link.
  */
@@ -13,15 +13,15 @@ export function ShotCaption({
   figure,
   caption,
   source,
-  linkSource = false,
-  pending = false,
+  shouldLinkSource = false,
+  isPending = false,
 }: {
   figure: string;
   caption?: string;
   source?: { label: string; href: string };
-  linkSource?: boolean;
+  shouldLinkSource?: boolean;
   /** The asset is a placeholder: say so, rather than pass it off as the work. */
-  pending?: boolean;
+  isPending?: boolean;
 }) {
   return (
     <figcaption
@@ -36,7 +36,7 @@ export function ShotCaption({
       ) : null}
       {source ? (
         <span className={cn("min-w-0", caption ? "sm:ml-auto sm:shrink-0" : "")}>
-          {linkSource ? (
+          {shouldLinkSource ? (
             <a
               href={source.href}
               className="py-2 underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2"
@@ -48,7 +48,7 @@ export function ShotCaption({
           )}
         </span>
       ) : null}
-      {pending ? <span className="shrink-0">Screenshot pending</span> : null}
+      {isPending ? <span className="shrink-0">Screenshot pending</span> : null}
     </figcaption>
   );
 }

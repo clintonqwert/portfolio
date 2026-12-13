@@ -14,6 +14,13 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **Every boolean reads as a yes-or-no question.** Local booleans, parameters
+  and component props start with `is`, `has`, `can` or `should`: `open` is
+  now `isOpen`, and the `hero` prop is now `isHero`. Lint checks all three,
+  and rejects a bare prefix such as `can`. Props that mirror an HTML
+  attribute, such as `disabled`, keep the HTML name. The sixteen names
+  recorded in `eslint-suppressions.json` are fixed, so the file is empty. The
+  pages are the same.
 - **Lint and `check:structure` enforce the code standard.** ESLint now fails
   an import from a higher component level, a content value imported into a
   component, a default export outside route and config files, `any`, an object

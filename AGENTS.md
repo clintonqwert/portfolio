@@ -20,13 +20,14 @@ material work. The repository is the technical source of truth.
   `02-Architecture/frontend.md`.
 - **Lint enforces the code standard; `check:structure` enforces file names.**
   ESLint fails an upward import, a content value in a component, a default
-  export outside route and config files, `any`, an object `type`, and a file or
-  function over its size cap. `check:structure` fails a misnamed file or folder
+  export outside route and config files, `any`, an object `type`, a boolean
+  variable, parameter or component prop without an `is`, `has`, `can` or
+  `should` prefix, and a file or function over its size cap. `check:structure` fails a misnamed file or folder
   and any hex or colour-function value (`rgb()`, `oklch()`…) in
   `src/components`; it reads only files git would commit. List a new family
-  file in its `FAMILIES`. Old violations sit in `eslint-suppressions.json`, which only
-  shrinks: fix one, then run `npx eslint . --prune-suppressions`. Never add to
-  it, and never suppress a size rule (G10).
+  file in its `FAMILIES`. `eslint-suppressions.json` is empty and stays
+  empty: fix a violation, never record it there, and never suppress a size
+  rule (G10).
 - **Do not invent claims.** Every fact on this site is verifiable against a
   repository or a live URL. `src/lib/content/profile.ts` holds the wording rules
   that are easy to get wrong — read them before editing prose.

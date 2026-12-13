@@ -40,8 +40,8 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const choice = useRef<"play" | "pause" | null>(null);
   const inView = useRef(false);
-  const [available, setAvailable] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [isAvailable, setIsAvailable] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -49,11 +49,11 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
     const stacked = window.matchMedia(`${media.stacked} and (prefers-reduced-motion: no-preference)`);
 
     const update = () => {
-      const can = stacked.matches && !savingData();
-      setAvailable(can);
-      const run = can && inView.current && choice.current !== "pause";
-      setPlaying(run);
-      el.dataset.pan = can ? (run ? "running" : "paused") : "off";
+      const canPan = stacked.matches && !savingData();
+      setIsAvailable(canPan);
+      const shouldRun = canPan && inView.current && choice.current !== "pause";
+      setIsPlaying(shouldRun);
+      el.dataset.pan = canPan ? (shouldRun ? "running" : "paused") : "off";
     };
 
     const view = new IntersectionObserver(
@@ -78,10 +78,10 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
   function toggle() {
     const el = ref.current;
     if (!el) return;
-    choice.current = playing ? "pause" : "play";
-    const run = !playing && inView.current;
-    setPlaying(run);
-    el.dataset.pan = run ? "running" : "paused";
+    choice.current = isPlaying ? "pause" : "play";
+    const shouldRun = !isPlaying && inView.current;
+    setIsPlaying(shouldRun);
+    el.dataset.pan = shouldRun ? "running" : "paused";
   }
 
   return (
@@ -91,9 +91,9 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
       {children}
       {/* Above the card's stretched link (z-10): a button inside the link
           would be invalid, and would swallow the click either way. */}
-      {available ? (
+      {isAvailable ? (
         <PlayPauseButton
-          playing={playing}
+          isPlaying={isPlaying}
           onToggle={toggle}
           what="scroll"
           className="absolute bottom-3 right-3 z-10"

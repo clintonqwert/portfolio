@@ -7,11 +7,11 @@ import type { Role } from "@/types/content";
  */
 export function TrackRecord({
   roles,
-  compact = false,
+  isCompact = false,
 }: {
   roles: Role[];
   /** Period, title and organisation only: the landing's summary of /history. */
-  compact?: boolean;
+  isCompact?: boolean;
 }) {
   return (
     <ol className="border-t border-rule">
@@ -27,7 +27,7 @@ export function TrackRecord({
           <div>
             <h3 className="display-tight text-xl leading-snug text-ink">{role.title}</h3>
             <p className="mt-0.5 font-mono text-xs text-muted">{role.org}</p>
-            {compact ? null : (
+            {isCompact ? null : (
               <p className="mt-2 max-w-[64ch] text-base leading-relaxed text-muted">
                 {role.summary}
               </p>

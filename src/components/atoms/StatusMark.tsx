@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
  * assistive tech rather than announced twice.
  */
 export function StatusMark({
-  filled,
+  isFilled,
   label,
   className,
 }: {
-  filled: boolean;
+  isFilled: boolean;
   label: string;
   className?: string;
 }) {
@@ -19,7 +19,7 @@ export function StatusMark({
     <span className={cn("inline-flex items-center gap-1.5 label", className)}>
       <span
         aria-hidden="true"
-        className={cn("size-[7px] shrink-0 border border-current", filled ? "bg-current" : "")}
+        className={cn("size-[7px] shrink-0 border border-current", isFilled ? "bg-current" : "")}
       />
       {label}
     </span>

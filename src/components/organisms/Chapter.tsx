@@ -38,7 +38,7 @@ export function Chapter({
   wide?: React.ReactNode;
   tone?: "canvas" | "ink";
 }) {
-  const ink = tone === "ink";
+  const isInk = tone === "ink";
   return (
     <section
       id={id}
@@ -48,18 +48,18 @@ export function Chapter({
         // the bar is, and on a phone the document's scroll-padding already
         // clears the sticky top bar — both at once left a 47px dead gap.
         "lg:scroll-mt-14",
-        ink ? "chip" : "",
+        isInk ? "chip" : "",
       )}
     >
       <div className="sheet">
-        <div className={cn("chapter", ink ? "" : "border-t border-line")}>
+        <div className={cn("chapter", isInk ? "" : "border-t border-line")}>
           <div className="chapter-body">
             <header className="chapter-head">
               <div className="flex items-center gap-3">
                 <span
                   className={cn(
                     "meta px-1.5 py-0.5 leading-none",
-                    ink ? "bg-canvas text-ink" : "chip",
+                    isInk ? "bg-canvas text-ink" : "chip",
                   )}
                 >
                   {number}
@@ -70,7 +70,7 @@ export function Chapter({
                 id={`${id}-title`}
                 className={cn(
                   "display-tight mt-5 max-w-[16ch] text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.08]",
-                  ink ? "text-canvas" : "text-ink",
+                  isInk ? "text-canvas" : "text-ink",
                 )}
               >
                 {title}

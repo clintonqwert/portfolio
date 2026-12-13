@@ -7,17 +7,17 @@ import { cn } from "@/lib/utils";
 export function Section({
   children,
   className,
-  divider = true,
+  hasDivider = true,
 }: {
   children: React.ReactNode;
   className?: string;
-  divider?: boolean;
+  hasDivider?: boolean;
 }) {
   return (
     <section
       className={cn(
         "px-6 sm:px-10 lg:px-14 py-[clamp(3rem,6vw,5rem)]",
-        divider && "border-t border-rule",
+        hasDivider && "border-t border-rule",
         className,
       )}
     >
