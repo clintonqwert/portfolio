@@ -14,6 +14,10 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **Routine dependency updates.** React 19.3.1, Tailwind CSS 4.3.5,
+  tailwind-merge 3.7.3, simple-icons 16.41.0, puppeteer-core 26.1.0 and
+  `setup-node` v7. simple-icons redrew the Python and Docker marks, so the
+  skills strip's copies are regenerated.
 - **The README matches v2.** It gives the landing's real release date, the
   contact buttons' real size and what the claims guard scans, and it now covers
   the browser checks, CI, releases and contributing. `AGENTS.md` had the same
