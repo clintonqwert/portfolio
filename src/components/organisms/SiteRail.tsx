@@ -2,7 +2,9 @@ import Image from "next/image";
 
 import { MobileMenu } from "@/components/organisms/MobileMenu";
 import { ProfileCard } from "@/components/molecules/ProfileCard";
-import { Availability, ContactLinks, Location } from "@/components/molecules/ProfileDetails";
+import { Availability } from "@/components/molecules/Availability";
+import { ContactLinks } from "@/components/molecules/ContactLinks";
+import { Location } from "@/components/atoms/Location";
 import { RailNav } from "@/components/organisms/RailNav";
 import { ResumeButton } from "@/components/atoms/ResumeButton";
 import { ThemeToggle } from "@/components/atoms/ThemeToggle";

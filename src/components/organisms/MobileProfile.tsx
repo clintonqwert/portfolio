@@ -1,6 +1,7 @@
 import Image from "next/image";
 
-import { Availability, ContactLinks } from "@/components/molecules/ProfileDetails";
+import { Availability } from "@/components/molecules/Availability";
+import { ContactLinks } from "@/components/molecules/ContactLinks";
 import { ResumeButton } from "@/components/atoms/ResumeButton";
 import type { ProfileSummary } from "@/types/content";
 

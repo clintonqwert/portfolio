@@ -59,6 +59,7 @@ const MARKS = {
 
 export type IconName = keyof typeof PATHS | keyof typeof MARKS;
 
+/** One icon by name: a stroke icon, or a filled mark on its own viewBox. */
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   if (name in MARKS) {
     const mark = MARKS[name as keyof typeof MARKS];

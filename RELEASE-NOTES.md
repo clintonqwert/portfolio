@@ -18,6 +18,11 @@ shipped them, newest first.
   move from six folders into `atoms/`, `molecules/` and `organisms/`, and
   component files are named after what they export. Only paths, imports and
   comments change; the pages are the same.
+- **One component per file.** `StackGrid`, `BarCrumbs`, `Location`,
+  `Availability` and `ContactLinks` each get their own file. The unused `Label`
+  and `Prose`, and three unused `Section` options, are gone. Every exported
+  component has its description directly above it. The pages' markup is the
+  same.
 - **Routine dependency updates.** React 19.3.1, Tailwind CSS 4.3.5,
   tailwind-merge 3.7.3, simple-icons 16.41.0, puppeteer-core 26.1.0 and
   `setup-node` v7. simple-icons redrew the Python and Docker marks, so the
