@@ -14,6 +14,13 @@ shipped them, newest first.
 
 ## Unreleased
 
+## v2.2.0 — 2026-12-13
+
+A minor: new checks. Lint and `check:structure` now enforce the stage 1 code
+standard (#69), and every old violation they found is fixed (#70), so nothing
+is suppressed. The components moved into atomic levels first (#65, #66). The
+pages look and behave the same.
+
 - **Every boolean reads as a yes-or-no question.** Local booleans, parameters
   and component props start with `is`, `has`, `can` or `should`: `open` is
   now `isOpen`, and the `hero` prop is now `isHero`. Lint checks all three,
@@ -28,9 +35,7 @@ shipped them, newest first.
   `.ts` module. The new `check:structure` fails a misnamed file or folder and
   a hex or colour-function value inside a component, reading only the files
   git would commit; the build and CI run it. Two `globals.css` comments that
-  contradicted the palette are corrected. Sixteen booleans
-  without an `is`, `has`, `can` or `should` prefix are recorded in
-  `eslint-suppressions.json`, which only shrinks. The pages are the same.
+  contradicted the palette are corrected. The pages are the same.
 - **ESLint 10.** Version 9 is no longer supported. The same 86 rules are
   active, and nothing in the code had to change. Three plugins that
   `eslint-config-next` brings don't list ESLint 10 yet, so npm warns about them
