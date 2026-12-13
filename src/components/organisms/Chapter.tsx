@@ -16,7 +16,7 @@ export interface ChapterRef {
  *
  * `tone="ink"` inverts the chapter into a solid block — the `.chip` surface,
  * which this design reserves for what must be stopped on, used once per page
- * at most. Inside it every line of text is `canvas` on `ink`, a pair the
+ * at most. Inside it every line of text is `surface` on `fg`, a pair the
  * contrast gate already checks in both themes — hierarchy comes from size and
  * case there, not from a lighter grey that would need a pair of its own. Being
  * a chip is also what turns the focus ring to paper inside it.
@@ -59,7 +59,7 @@ export function Chapter({
                 <span
                   className={cn(
                     "meta px-1.5 py-0.5 leading-none",
-                    isInk ? "bg-canvas text-ink" : "chip",
+                    isInk ? "bg-surface text-fg" : "chip",
                   )}
                 >
                   {number}
@@ -70,7 +70,7 @@ export function Chapter({
                 id={`${id}-title`}
                 className={cn(
                   "display-tight mt-5 max-w-[16ch] text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.08]",
-                  isInk ? "text-canvas" : "text-ink",
+                  isInk ? "text-surface" : "text-fg",
                 )}
               >
                 {title}

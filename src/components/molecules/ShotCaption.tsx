@@ -39,7 +39,7 @@ export function ShotCaption({
           {shouldLinkSource ? (
             <a
               href={source.href}
-              className="py-2 underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2"
+              className="py-2 underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2"
             >
               {source.label}
             </a>

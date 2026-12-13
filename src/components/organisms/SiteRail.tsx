@@ -85,7 +85,7 @@ function SheetProfile({ profile }: { profile: ProfileSummary }) {
         sizes="72px"
         // Lazy: the sheet is closed until Menu is tapped, so a reader who
         // never opens it never fetches the portrait.
-        className="size-[72px] shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="size-[72px] shrink-0 bg-overlay object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
       <div className="min-w-0 flex-1">
         <p className="font-display text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-rail-ink">

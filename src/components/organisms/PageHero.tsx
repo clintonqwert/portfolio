@@ -63,7 +63,7 @@ export function PageHero({
                   {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
-                      className="py-1.5 text-ink no-underline underline-offset-[3px] hover:underline"
+                      className="py-1.5 text-fg no-underline underline-offset-[3px] hover:underline"
                     >
                       {crumb.label}
                     </Link>
@@ -90,7 +90,7 @@ export function PageHero({
         >
           <div className={media ? "xl:col-span-6" : "max-w-[64rem]"}>
             <p
-              className="enter flex items-center gap-2.5 label text-ink"
+              className="enter flex items-center gap-2.5 label text-fg"
               style={{ "--i": 1 } as React.CSSProperties}
             >
               {index ? (
@@ -111,7 +111,7 @@ export function PageHero({
               id="page-title"
               aria-label={title}
               className={cn(
-                "display-hero hero-title mt-5 text-ink",
+                "display-hero hero-title mt-5 text-fg",
                 media
                   ? "text-[clamp(2rem,3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
                   : "max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.25rem)]",
@@ -159,7 +159,7 @@ export function PageHero({
               {specs.map((spec) => (
                 <div key={spec.label}>
                   <dt className="label text-faint">{spec.label}</dt>
-                  <dd className="mt-1.5 text-sm leading-snug text-ink [overflow-wrap:break-word]">
+                  <dd className="mt-1.5 text-sm leading-snug text-fg [overflow-wrap:break-word]">
                     {spec.href ? (
                       <a
                         href={spec.href}

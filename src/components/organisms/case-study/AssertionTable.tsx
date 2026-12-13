@@ -18,9 +18,9 @@ function TableFrame({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="my-6 overflow-x-auto border border-line bg-panel">
+    <div className="my-6 overflow-x-auto border border-line bg-raised">
       <table className="w-full border-collapse" style={{ minWidth }}>
-        <caption className="border-b border-line bg-sunk px-4 py-3 text-left label text-2xs text-faint">
+        <caption className="border-b border-line bg-overlay px-4 py-3 text-left label text-2xs text-faint">
           {caption}
         </caption>
         {children}
@@ -57,7 +57,7 @@ export function AssertionTable({
           <p className="px-4 py-3 meta text-2xs text-faint">
             <a
               href={evidence.href}
-              className="py-2 text-muted underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2"
+              className="py-2 text-muted underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2"
             >
               {evidence.label}
             </a>
@@ -81,7 +81,7 @@ export function AssertionTable({
       <tbody>
         {rows.map((row) => (
           <tr key={row.name}>
-            <td className={`${TD} font-mono text-sm text-ink`}>{row.name}</td>
+            <td className={`${TD} font-mono text-sm text-fg`}>{row.name}</td>
             <td className={`${TD} font-mono text-sm text-muted`}>
               {row.threshold}
             </td>

@@ -77,14 +77,14 @@ export default async function HistoryPage() {
       <Chapter {...practice}>
         {/* Not soft skills — things the repositories are actually held
             to, which is the difference between a claim and a check. */}
-        <ul className="grid border-t border-rule sm:grid-cols-2 sm:gap-x-10">
+        <ul className="grid border-t border-line-strong sm:grid-cols-2 sm:gap-x-10">
           {principles.map((principle, i) => (
             <li
               key={principle.title}
               className="rise border-b border-line py-5"
               style={{ "--i": i % 2 } as React.CSSProperties}
             >
-              <h3 className="display-tight text-xl leading-snug text-ink">{principle.title}</h3>
+              <h3 className="display-tight text-xl leading-snug text-fg">{principle.title}</h3>
               <p className="mt-1.5 text-base leading-relaxed text-muted">{principle.body}</p>
             </li>
           ))}

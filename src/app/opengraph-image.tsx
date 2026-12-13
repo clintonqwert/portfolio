@@ -17,7 +17,7 @@ import { FACTS, HEADLINE, LEDE, LOCATION, NAME, ROLE_TITLE } from "@/lib/content
  *
  * Colours are literal hex, which is a defect anywhere else in this codebase.
  * Satori resolves neither CSS custom properties nor `oklch()`, so these are the
- * sRGB values of the light theme's --color-canvas, --color-ink, --color-muted
+ * sRGB values of the light theme's --color-surface, --color-fg, --color-muted
  * and --color-line. The card carries no accent: it has no action to mark. If
  * the palette moves, these move with it —
  * they did not when it went monochrome, and the card stayed navy and teal

@@ -5,7 +5,7 @@
  * PRODUCT.md commits to AA "verified, not assumed". Verifying in a browser needs
  * a running server and a DOM walk; the palette is the actual source of risk, so
  * this checks the pairs directly from globals.css. It caught `faint` at 3.59:1
- * against the canvas — used for 10.5px metadata, which needs 4.5:1, not the
+ * against the page surface — used for 10.5px metadata, which needs 4.5:1, not the
  * large-text 3:1.
  *
  * usage: node scripts/check-contrast.mjs
@@ -78,27 +78,29 @@ const hex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
  * at ≥24px, or ≥18.66px bold — none currently are, so everything is 4.5.
  */
 const PAIRS = [
-  ["ink", "canvas", 4.5],
-  ["muted", "canvas", 4.5],
-  ["faint", "canvas", 4.5],
-  ["faint", "panel", 4.5],
-  ["accent", "canvas", 4.5],
-  ["accent", "panel", 4.5],
-  // The primary action: canvas-coloured text on an accent fill.
-  ["canvas", "accent", 4.5],
-  ["pass", "panel", 4.5],
-  ["signal", "panel", 4.5],
+  ["fg", "surface", 4.5],
+  ["muted", "surface", 4.5],
+  ["faint", "surface", 4.5],
+  ["faint", "raised", 4.5],
+  ["accent", "surface", 4.5],
+  ["accent", "raised", 4.5],
+  // The primary action: its text on the accent, hovered and pressed.
+  ["accent-fg", "accent", 4.5],
+  ["accent-fg", "accent-hover", 4.5],
+  ["accent-fg", "accent-active", 4.5],
+  ["pass", "raised", 4.5],
+  ["signal", "raised", 4.5],
   ["rail-ink", "rail", 4.5],
   ["rail-muted", "rail", 4.5],
   // The rail's contact links take the accent under the pointer.
   ["accent", "rail", 4.5],
-  ["canvas", "ink", 4.5],
-  // The sunk surface carries text too, all of it on the Roadmap tile: its
+  ["surface", "fg", 4.5],
+  // The overlay surface carries text too, all of it on the Roadmap tile: its
   // status labels (`faint` at 10px, measured 4.95:1), its summaries (`muted`)
   // and its stage names (`signal`, 2xs mono).
-  ["faint", "sunk", 4.5],
-  ["muted", "sunk", 4.5],
-  ["signal", "sunk", 4.5],
+  ["faint", "overlay", 4.5],
+  ["muted", "overlay", 4.5],
+  ["signal", "overlay", 4.5],
 ];
 
 let failures = 0;

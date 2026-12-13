@@ -3,7 +3,7 @@ import { EASE } from "@/components/atoms/recipes";
 
 /**
  * The landing's last screen: what the reader needs to start a conversation.
- * Lives inside the page's one ink chapter, so every line is canvas on ink,
+ * Lives inside the page's one ink chapter, so every line is `surface` on `fg`,
  * a pair the contrast gate checks in both themes. The accent is the résumé
  * button alone, as it is everywhere (PRODUCT.md principle 5).
  */
@@ -23,8 +23,8 @@ export function ContactBlock({
 }) {
   return (
     <div>
-      <p className="max-w-[40ch] text-xl leading-snug text-canvas lg:text-2xl">{availability}.</p>
-      <ul className="mt-4 space-y-1 font-mono text-sm text-canvas">
+      <p className="max-w-[40ch] text-xl leading-snug text-surface lg:text-2xl">{availability}.</p>
+      <ul className="mt-4 space-y-1 font-mono text-sm text-surface">
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>
         ))}
@@ -32,7 +32,7 @@ export function ContactBlock({
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href={email.href}
-          className={`inline-flex items-center gap-2 bg-canvas px-5 py-3 font-mono text-sm text-ink no-underline transition-opacity ${EASE} hover:opacity-85`}
+          className={`inline-flex items-center gap-2 bg-surface px-5 py-3 font-mono text-sm text-fg no-underline transition-opacity ${EASE} hover:opacity-85`}
         >
           {email.label}
         </a>
@@ -41,7 +41,7 @@ export function ContactBlock({
         <ResumeButton
           href={resume.href}
           size="large"
-          className="hover:bg-canvas hover:text-ink"
+          className="hover:bg-surface hover:text-fg"
         >
           Download résumé
         </ResumeButton>
@@ -51,7 +51,7 @@ export function ContactBlock({
           <li key={link.href}>
             <a
               href={link.href}
-              className="inline-block py-1 text-canvas underline decoration-1 underline-offset-[3px] hover:decoration-2"
+              className="inline-block py-1 text-surface underline decoration-1 underline-offset-[3px] hover:decoration-2"
             >
               {link.label}
               <span aria-hidden="true"> ↗</span>

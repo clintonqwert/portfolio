@@ -59,7 +59,7 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
  * Labels are set in capitals, the voice of every page's hero title. The page
  * you are on is an ink pill: the row is the site's .chip, its label set
  * semibold, and its number reversed with it. Other rows answer the pointer
- * with the sunk fill and ink text, and nothing moves, so the rows hold still
+ * with the overlay fill and ink text, and nothing moves, so the rows hold still
  * from page to page.
  *
  * In the rail, 5px padding on a 20px line is a 30px row: over the 24px WCAG
@@ -74,7 +74,7 @@ function rowClass(isCurrent: boolean, isRoomy: boolean) {
     "group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors",
     EASE,
     isRoomy ? "py-[9px] text-sm" : "py-[5px] text-xs",
-    isCurrent ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink",
+    isCurrent ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-overlay hover:text-rail-ink",
   );
 }
 

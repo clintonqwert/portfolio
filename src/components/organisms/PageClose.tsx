@@ -27,7 +27,7 @@ export function PageClose({
   resume: { href: string };
 }) {
   return (
-    <footer className="border-t border-rule">
+    <footer className="border-t border-line-strong">
       {/* Below lg the last row is the end of the page, so it gets the same
           air beneath it as the rule leaves above it (pt-6): 64px there was
           blank page a phone could scroll into past the Résumé button. */}
@@ -36,7 +36,7 @@ export function PageClose({
           {next ? (
             <Link
               href={next.href}
-              className="group rise block border border-line p-6 no-underline transition-[border-color] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-rule focus-visible:border-rule sm:p-8 lg:p-10"
+              className="group rise block border border-line p-6 no-underline transition-[border-color] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-line-strong focus-visible:border-line-strong sm:p-8 lg:p-10"
             >
               <span className="flex items-center gap-2.5 label text-faint">
                 Next
@@ -45,7 +45,7 @@ export function PageClose({
               </span>
               <span className="mt-5 flex items-end justify-between gap-6">
                 <span className="min-w-0">
-                  <span className="display block text-[clamp(2rem,5.5vw,4.5rem)] leading-[0.98] text-ink transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out-quart)] group-hover:translate-x-1">
+                  <span className="display block text-[clamp(2rem,5.5vw,4.5rem)] leading-[0.98] text-fg transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out-quart)] group-hover:translate-x-1">
                     {next.label}
                   </span>
                   {next.summary ? (
@@ -56,7 +56,7 @@ export function PageClose({
                 </span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 font-display text-[clamp(1.75rem,3.5vw,3rem)] leading-none text-ink transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out-quart)] group-hover:translate-x-2"
+                  className="shrink-0 font-display text-[clamp(1.75rem,3.5vw,3rem)] leading-none text-fg transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out-quart)] group-hover:translate-x-2"
                 >
                   →
                 </span>
@@ -73,7 +73,7 @@ export function PageClose({
                 <p className="label text-faint">Previous</p>
                 <Link
                   href={prev.href}
-                  className="group mt-3 flex items-baseline gap-3 py-1 text-ink no-underline"
+                  className="group mt-3 flex items-baseline gap-3 py-1 text-fg no-underline"
                 >
                   <span
                     aria-hidden="true"
@@ -99,7 +99,7 @@ export function PageClose({
                     <li key={r.href}>
                       <Link
                         href={r.href}
-                        className="inline-block py-1 text-base leading-snug text-ink underline decoration-1 underline-offset-[3px] hover:decoration-2"
+                        className="inline-block py-1 text-base leading-snug text-fg underline decoration-1 underline-offset-[3px] hover:decoration-2"
                       >
                         {r.label}
                       </Link>
@@ -112,7 +112,7 @@ export function PageClose({
         </nav>
 
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
-          <Link href="/" className="group flex items-center gap-2 py-1 label text-ink no-underline">
+          <Link href="/" className="group flex items-center gap-2 py-1 label text-fg no-underline">
             <span
               aria-hidden="true"
               className="transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] group-hover:-translate-x-1"
@@ -123,7 +123,7 @@ export function PageClose({
           </Link>
           <a
             href={email.href}
-            className="py-1 font-mono text-xs text-muted underline decoration-1 underline-offset-[3px] hover:text-ink"
+            className="py-1 font-mono text-xs text-muted underline decoration-1 underline-offset-[3px] hover:text-fg"
           >
             {email.label}
           </a>

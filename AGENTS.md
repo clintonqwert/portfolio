@@ -24,7 +24,7 @@ material work. The repository is the technical source of truth.
   variable, parameter or component prop without an `is`, `has`, `can` or
   `should` prefix, and a file or function over its size cap. `check:structure` fails a misnamed file or folder
   and any hex or colour-function value (`rgb()`, `oklch()`…) in
-  `src/components`; it reads only files git would commit. List a new family
+  `src/components` or a stylesheet, outside the token blocks in `globals.css`; it reads only files git would commit. List a new family
   file in its `FAMILIES`. `eslint-suppressions.json` is empty and stays
   empty: fix a violation, never record it there, and never suppress a size
   rule (G10).
@@ -49,6 +49,11 @@ material work. The repository is the technical source of truth.
   `overflow-y-auto` for that reason; do not remove it to tidy a scrollbar away.
 - Both themes are first-class. Never add a raw colour; both palettes are checked
   by `npm run check:contrast` and dark is not inferred from light.
+- **Styling is moving to named classes** (stage 2, owner, 2026-12-13): one CSS
+  file per component, BEM, per ProjectOS `02-Architecture/styling.md`. A class
+  that two or more components use lives in `src/styles/shared/` and stays
+  shared. A pressed control looks like its hover. A conversion changes nothing
+  else a reader can see: prove it with `scripts/compare-styles.mjs`.
 - Semantic tokens only. Raw hex in a component is a defect. The palette is
   mirrored between `src/app/globals.css` and `src/lib/design-tokens.ts` — change
   both together. `npm run check:tokens` compares them and fails the build on a

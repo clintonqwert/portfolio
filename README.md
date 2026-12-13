@@ -26,9 +26,9 @@ npm run dev
 | `npm run typecheck` | `next typegen` then `tsc --noEmit` |
 | `npm run lint` | ESLint, `next/core-web-vitals` + TypeScript, plus the code standard: levels, content imports, named exports, size, `any`, naming |
 | `npm run check:claims` | Scans every `.ts` and `.tsx` file under `src/` for retired claims |
-| `npm run check:structure` | File and folder names follow the standard, and no component holds a hex or colour-function value; runs inside `build` |
+| `npm run check:structure` | File and folder names follow the standard, and no component or stylesheet holds a hex or colour-function value outside the token blocks; runs inside `build` |
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
-| `npm run check:contrast` | WCAG 2.2 AA on both palettes, plus opacity modifiers |
+| `npm run check:contrast` | WCAG 2.2 AA on both palettes, and no see-through text colour in components or CSS |
 | `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, ten viewports (three at a 20px default font); needs a server |
 | `npm run check:behaviour` | What the pages promise, one module per surface in `scripts/behaviour/`: the landing and its work cards, the rail (it fits a 768px-tall window), the reading order, the phone menu, recordings that fetch nothing until seen, roadmap links, brand icons, the `/gaps` redirect, focus and reduced motion; needs a server |
 | `npm run check:logos` | Skill logos match the generator and the skill list |
@@ -63,6 +63,7 @@ src/components/
   molecules/          A few atoms doing one job — work cards, screenshots, the wordmark
   organisms/          A complete region of a page — the rail, heroes, chapters, lists
     case-study/       Case-study-only regions — stack list, measured figures, budget table
+src/styles/shared/    CSS classes that two or more components use
 src/lib/content/      Typed async accessors. The only place facts live.
 src/lib/seo.ts        Central metadata and JSON-LD builders
 src/lib/design-tokens.ts  Mirrors the tokens in src/app/globals.css
@@ -205,19 +206,32 @@ visible.
 
 ### CSS conventions
 
-Four class families, documented in full at the top of `src/app/globals.css`
-(tokens, base, the components), with the pages' layer in
-`src/app/article.css`, imported from it:
-**surface** (`.panel` `.chip` `.rail` `.work-shot-frame` `.shot-window`
-`.menu-sheet` `.status-dot`), **layout** (`.flow` `.datagrid` `.marquee`
-`.profile-card` `.sheet` `.hero` `.titleblock` `.chapter` `.flowchart`),
-**type role** (`.display` `.display-tight` `.label` `.meta` `.figure-value`
-`.figure-label`) and **media** (`.portrait` `.brand-mark`). `.portrait` is
-styled only inside `.profile-card`.
+The site is moving from utilities at the call site to named classes, one CSS
+file per component (ProjectOS `02-Architecture/styling.md`). Until a component
+converts, it keeps its utilities.
+
+```
+src/app/globals.css        Tailwind, the tokens, the base layer, and component classes not yet moved
+src/app/article.css        The pages' layer: chapters, scroll cue, chapter bar, figures. Also moving out
+src/styles/shared/         Classes that two or more components use
+  type.css                 .label .meta .display-hero .display-tight .figure-value
+  motion.css               .rise .enter .hero-word, and the drawn-line keyframes
+  surface.css              .chip
+  layout.css               .sheet .hero .titleblock
+```
 
 A type role never sets colour — the same `.label` is ink in a chapter head and
-faint in a figure — so colour stays a utility at the call site. A hyphen means
-"part of" (`.marquee-track`), never "variant of".
+faint in a figure — so colour stays with the component. In the classes not yet
+moved, a hyphen means "part of" (`.marquee-track`), never "variant of".
+
+After a styling refactor, `scripts/compare-styles.mjs` compares the new build
+with an old one: computed styles at rest, hovered and focused, and screenshots
+down every page, in both themes. Build the old version in a git worktree, start
+both, and pass the two origins, old first:
+
+```sh
+node scripts/compare-styles.mjs http://127.0.0.1:3301 http://127.0.0.1:3000
+```
 
 Everything on a rhythm uses the scale. Arbitrary values are for genuine
 one-offs only and carry a comment saying why.

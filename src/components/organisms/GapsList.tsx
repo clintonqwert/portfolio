@@ -5,7 +5,7 @@ import { formatDay } from "@/lib/dates";
 import type { GapView, Source } from "@/types/content";
 
 const LINK =
-  "py-2 underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2";
+  "py-2 underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2";
 
 /** Links separated by middots: in-page fixes, or a closed gap's pull requests. */
 function Links({ links, isFixList }: { links: readonly Source[]; isFixList?: boolean }) {
@@ -30,7 +30,7 @@ function Links({ links, isFixList }: { links: readonly Source[]; isFixList?: boo
  */
 export function GapsList({ gaps }: { gaps: GapView[] }) {
   return (
-    <ul className="border-t border-rule">
+    <ul className="border-t border-line-strong">
       {gaps.map((gap) => (
         <li
           key={gap.gap}

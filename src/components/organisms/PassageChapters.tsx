@@ -127,14 +127,14 @@ export function passageRefs(passages: Passage[], start = 1): ChapterRef[] {
  */
 function TermList({ rows }: { rows: NonNullable<Passage["list"]> }) {
   return (
-    <dl className="!mt-8 border-t border-rule">
+    <dl className="!mt-8 border-t border-line-strong">
       {rows.map((row, i) => (
         <div
           key={row.term}
           className="rise grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"
           style={{ "--i": i } as React.CSSProperties}
         >
-          <dt className="font-mono text-sm text-ink">{row.term}</dt>
+          <dt className="font-mono text-sm text-fg">{row.term}</dt>
           <dd className="text-base leading-snug text-muted">{row.detail}</dd>
         </div>
       ))}
@@ -151,7 +151,7 @@ function FlowDiagram({ steps }: { steps: string[] }) {
     // An ordered list is already the accessible form of a sequence; the
     // boxes and arrows are how it looks, not a second thing to announce.
     <div className="border-t border-line pt-8">
-      <ol className="flowchart text-ink">
+      <ol className="flowchart text-fg">
         {steps.map((step, i) => (
           <li
             key={step}

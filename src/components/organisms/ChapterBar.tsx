@@ -63,7 +63,7 @@ export function ChapterBar({
     <div aria-hidden="true" className="sticky top-0 z-[var(--z-sticky)] hidden h-0 lg:block">
       <div className="chapterbar" data-visible={chapter ? "true" : "false"}>
         <div className="sheet flex h-11 items-center gap-4">
-          <span className="flex min-w-0 items-center gap-2.5 label text-ink">
+          <span className="flex min-w-0 items-center gap-2.5 label text-fg">
             {index ? (
               <span className="chip meta px-1.5 py-0.5 leading-none">{index}</span>
             ) : null}
@@ -75,7 +75,7 @@ export function ChapterBar({
               <span key={chapter.number} className="tick meta shrink-0 text-faint">
                 {chapter.number} / {String(chapters.length).padStart(2, "0")}
               </span>
-              <span key={chapter.id} className="tick truncate text-sm text-ink">
+              <span key={chapter.id} className="tick truncate text-sm text-fg">
                 {chapter.title}
               </span>
             </span>
@@ -88,7 +88,7 @@ export function ChapterBar({
           <a
             href="#top"
             tabIndex={-1}
-            className="shrink-0 meta text-faint no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-ink"
+            className="shrink-0 meta text-faint no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-fg"
           >
             Top ↑
           </a>

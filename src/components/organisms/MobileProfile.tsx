@@ -40,10 +40,10 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
         // Lazy on purpose: on a desktop this card is display:none, and a
         // lazy image that is never shown is never fetched. On a phone it
         // is at the top of the page, so it loads at once anyway.
-        className="size-28 shrink-0 bg-sunk object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="size-28 shrink-0 bg-overlay object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
       />
       <div className="flex w-full flex-col items-center md:w-auto md:flex-1 md:items-start">
-        <p className="mt-4 font-display text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-ink md:mt-0">
+        <p className="mt-4 font-display text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-fg md:mt-0">
           {profile.role}
         </p>
 

@@ -19,7 +19,7 @@ import { EASE } from "@/components/atoms/recipes";
  */
 export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: WorkPreview }) {
   return (
-    <article className={`work-card group relative flex h-full flex-col border border-line transition-colors ${EASE} hover:border-ink focus-within:border-ink`}>
+    <article className={`work-card group relative flex h-full flex-col border border-line transition-colors ${EASE} hover:border-fg focus-within:border-fg`}>
       {work.video ? (
         <div className="relative z-10">
           <ShotVideo video={work.video} />
@@ -34,7 +34,7 @@ export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: Work
 
       <div className="flex flex-1 flex-col p-5 lg:p-6">
         <p className="label text-faint">{work.capability}</p>
-        <h3 className="display-tight mt-3 text-2xl leading-tight text-ink">{work.name}</h3>
+        <h3 className="display-tight mt-3 text-2xl leading-tight text-fg">{work.name}</h3>
         <p className="mt-3 text-base leading-relaxed text-muted">{work.text}</p>
         <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 meta text-faint">
           {work.stack.map((tech) => (
@@ -43,7 +43,7 @@ export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: Work
         </ul>
         <Link
           href={work.href}
-          className={`mt-auto flex items-center gap-2 pt-6 font-mono text-sm text-ink no-underline transition-colors ${EASE} after:absolute after:inset-0 after:content-[''] group-hover:text-accent`}
+          className={`mt-auto flex items-center gap-2 pt-6 font-mono text-sm text-fg no-underline transition-colors ${EASE} after:absolute after:inset-0 after:content-[''] group-hover:text-accent`}
         >
           {work.cta}
           <span
@@ -70,11 +70,11 @@ function RolesPanel({ roles }: { roles: AgentRole[] }) {
   // narrowest two-up card (~334px wide, 188px tall), which check:behaviour
   // holds: at py-1.5 the panel was 208px there, 20px taller than its row.
   return (
-    <div className="flex aspect-video flex-col justify-center bg-sunk px-5 py-2 shadow-[inset_0_0_0_1px_var(--color-line)] lg:px-6">
+    <div className="flex aspect-video flex-col justify-center bg-overlay px-5 py-2 shadow-[inset_0_0_0_1px_var(--color-line)] lg:px-6">
       <dl className="divide-y divide-line border-y border-line">
         {roles.map((role) => (
           <div key={role.term} className="flex items-baseline justify-between gap-4 py-1">
-            <dt className="flex items-center gap-2 text-xs text-ink">
+            <dt className="flex items-center gap-2 text-xs text-fg">
               {role.term}
               {role.writes ? (
                 <span className="chip meta px-1.5 py-0.5 leading-none">writes</span>

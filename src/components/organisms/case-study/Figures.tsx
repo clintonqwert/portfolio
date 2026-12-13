@@ -6,7 +6,7 @@ import type { Stat } from "@/types/content";
  * Laid out as a ruled sheet — value, what it measures, the qualifier — rather
  * than the big-number-small-label decoration row PRODUCT.md rules out: every
  * cell carries its own detail, and the row under the grid says where to check
- * all of them. Rendered inside an ink chapter, so every line is `canvas`.
+ * all of them. Rendered inside an ink chapter, so every line is `surface`.
  *
  * Value size follows the cell, not the viewport (`cqi`): "205k → 96k" is ten
  * mono characters and has to fit a 160px cell at 1024 as well as a 300px one
@@ -25,11 +25,11 @@ export function Figures({
 }) {
   return (
     <div>
-      <dl className="grid grid-cols-2 border-t border-canvas">
+      <dl className="grid grid-cols-2 border-t border-surface">
         {stats.map((stat, i) => (
           <div
             key={stat.label}
-            className="rise flex min-w-0 flex-col-reverse justify-end gap-3 border-b border-canvas/25 py-6 pr-4 [container-type:inline-size] odd:not-last:border-r odd:not-last:border-r-canvas/25 even:pl-5"
+            className="rise flex min-w-0 flex-col-reverse justify-end gap-3 border-b border-surface/25 py-6 pr-4 [container-type:inline-size] odd:not-last:border-r odd:not-last:border-r-surface/25 even:pl-5"
             style={{ "--i": i % 2 } as React.CSSProperties}
           >
             {/* Term before value in the markup, which is the order a screen

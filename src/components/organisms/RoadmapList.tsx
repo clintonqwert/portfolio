@@ -4,7 +4,7 @@ import { formatDay } from "@/lib/dates";
 import type { RoadmapGroup } from "@/types/content";
 
 const LINK =
-  "py-2 underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2";
+  "py-2 underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2";
 
 /**
  * One section per horizon. Lists rather than a table: the old gaps table
@@ -18,11 +18,11 @@ export function RoadmapList({ groups }: { groups: RoadmapGroup[] }) {
     <div className="grid gap-12">
       {groups.map((group) => (
         <section key={group.horizon} aria-labelledby={`horizon-${group.horizon}`}>
-          <h3 id={`horizon-${group.horizon}`} className="display-tight text-2xl text-ink">
+          <h3 id={`horizon-${group.horizon}`} className="display-tight text-2xl text-fg">
             {group.title}
           </h3>
           <p className="mt-1 text-sm text-muted">{group.meaning}</p>
-          <ul className="mt-4 border-t border-rule">
+          <ul className="mt-4 border-t border-line-strong">
             {group.items.map((item) => (
               <li
                 key={item.id}
@@ -34,7 +34,7 @@ export function RoadmapList({ groups }: { groups: RoadmapGroup[] }) {
                     {item.project}
                     {item.shippedOn ? ` · ${formatDay(item.shippedOn)}` : ""}
                   </p>
-                  <h4 className="mt-1 text-lg leading-snug text-ink">{item.title}</h4>
+                  <h4 className="mt-1 text-lg leading-snug text-fg">{item.title}</h4>
                 </div>
                 <div className="min-w-0">
                   <p className="mt-2 text-base leading-relaxed text-muted md:mt-0">{item.detail}</p>

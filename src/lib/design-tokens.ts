@@ -7,7 +7,7 @@
  * flips with the theme. scripts/check-tokens.mjs now compares the two and fails
  * the build on a mismatch. Change both together.
  *
- * Components use the semantic Tailwind utilities (bg-panel, text-muted,
+ * Components use the semantic Tailwind utilities (bg-raised, text-muted,
  * border-line). Raw hex in a component is a defect.
  *
  * Strategy: monochrome. Every value is chroma 0 on purpose — black ink, white
@@ -17,11 +17,11 @@
  */
 export const colors = {
   /** Workspace background. Sits one step below the panels. */
-  canvas: "oklch(1 0 0)",
+  surface: "oklch(1 0 0)",
   /** Raised panels. */
-  panel: "oklch(1 0 0)",
+  raised: "oklch(1 0 0)",
   /** Recessed strips — table captions. */
-  sunk: "oklch(0.963 0 0)",
+  overlay: "oklch(0.963 0 0)",
 
   /** Fixed navigation rail. Flips with the theme. */
   rail: "oklch(1 0 0)",
@@ -30,7 +30,7 @@ export const colors = {
   railMuted: "oklch(0.48 0 0)",
 
   /** Primary text. #0b1e3f. */
-  ink: "oklch(0.17 0 0)",
+  fg: "oklch(0.17 0 0)",
   /** Secondary text. */
   muted: "oklch(0.48 0 0)",
   /** Metadata only. */
@@ -39,10 +39,15 @@ export const colors = {
   /** Hairlines. */
   line: "oklch(0.80 0 0)",
   /** Structural rules. */
-  rule: "oklch(0.17 0 0)",
+  lineStrong: "oklch(0.17 0 0)",
 
   /** Signal orange, #c04909: the primary action, the key figure, link hover. */
   accent: "oklch(0.56 0.165 42)",
+  /** The accent under the pointer, and pressed: both go to ink. */
+  accentHover: "oklch(0.17 0 0)",
+  accentActive: "oklch(0.17 0 0)",
+  /** Text on the accent, and on its hover and pressed fills. */
+  accentFg: "oklch(1 0 0)",
   pass: "oklch(0.48 0 0)",
   signal: "oklch(0.17 0 0)",
 } as const;
@@ -144,19 +149,22 @@ export const media = {
  * reads dim on the dark canvas.
  */
 export const darkColors: Record<ColorToken, string> = {
-  canvas: "oklch(0.145 0 0)",
-  panel: "oklch(0.145 0 0)",
-  sunk: "oklch(0.195 0 0)",
+  surface: "oklch(0.145 0 0)",
+  raised: "oklch(0.145 0 0)",
+  overlay: "oklch(0.195 0 0)",
   rail: "oklch(0.145 0 0)",
   railLine: "oklch(0.38 0 0)",
   railInk: "oklch(0.975 0 0)",
   railMuted: "oklch(0.72 0 0)",
-  ink: "oklch(0.975 0 0)",
+  fg: "oklch(0.975 0 0)",
   muted: "oklch(0.72 0 0)",
   faint: "oklch(0.665 0 0)",
   line: "oklch(0.36 0 0)",
-  rule: "oklch(0.975 0 0)",
+  lineStrong: "oklch(0.975 0 0)",
   accent: "oklch(0.75 0.15 52)",
+  accentHover: "oklch(0.975 0 0)",
+  accentActive: "oklch(0.975 0 0)",
+  accentFg: "oklch(0.145 0 0)",
   pass: "oklch(0.72 0 0)",
   signal: "oklch(0.975 0 0)",
 };

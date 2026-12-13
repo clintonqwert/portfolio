@@ -88,7 +88,7 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
               style={{ "--delay": "0.92s" } as React.CSSProperties}
             />
           </span>
-          <span className="label pt-px leading-none text-ink">Scroll</span>
+          <span className="label pt-px leading-none text-fg">Scroll</span>
         </a>
       </div>
     </>

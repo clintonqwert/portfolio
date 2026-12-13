@@ -14,6 +14,16 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **Colour tokens use the names every project shares.** `canvas` is now
+  `surface`, `panel` is `raised`, `sunk` is `overlay`, `ink` is `fg` and `rule`
+  is `line-strong`, with the same values. The accent gained its own hover,
+  pressed and text tokens. Classes that several components share moved to
+  `src/styles/shared/`, and two that nothing used are gone. The pages look the
+  same.
+- **`check:contrast` and `check:structure` read stylesheets**, so a see-through
+  text colour or a raw colour fails there too. `scripts/compare-styles.mjs`
+  compares two builds and reports anything a reader would see change.
+
 ## v2.2.0 — 2026-12-13
 
 A minor: new checks. Lint and `check:structure` now enforce the stage 1 code
