@@ -73,7 +73,8 @@ src/types/content.ts  The contract between content and presentation
 ```
 
 A component never imports from a higher level. Its file is named after what it
-exports (`WorkCard.tsx`); files that export no component are kebab-case.
+exports (`WorkCard.tsx`), or after the family when it holds one (`Icons.tsx`);
+files that export no component are kebab-case.
 
 Every route is statically prerendered. There is no runtime database and no
 client-side data fetching.

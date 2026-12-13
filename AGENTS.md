@@ -13,9 +13,10 @@ material work. The repository is the technical source of truth.
   content modules.
 - Components are grouped by atomic level: `atoms/`, `molecules/`, `organisms/`.
   Never import from a higher level, and when two levels fit, choose the lower.
-  Component files are PascalCase, named after the export; other modules are
-  kebab-case. The tests for each level are in ProjectOS
-  `02-Architecture/frontend.md`.
+  Component files are PascalCase, named after the export. A file that holds a
+  family, meaning an icon set or components only used together, is named after
+  the family (`Icons.tsx`). Other modules are kebab-case. The tests for each
+  level are in ProjectOS `02-Architecture/frontend.md`.
 - **Do not invent claims.** Every fact on this site is verifiable against a
   repository or a live URL. `src/lib/content/profile.ts` holds the wording rules
   that are easy to get wrong — read them before editing prose.
