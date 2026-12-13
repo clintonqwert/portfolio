@@ -154,6 +154,11 @@ export async function getProjectOsRoles(): Promise<AgentRole[]> {
  * are entered here; roles are counted from PROJECT_OS_ROLES, as the landing's
  * AI card lists them.
  *
+ * Counted on 2026-12-12 at ProjectOS e35a4cb, a private repository, as every
+ * tracked .md file outside 04-Product/portfolio-content/ and
+ * 04-Product/readme-suggestions/. Those two hold working documents that get
+ * deleted once applied, so counting them would make the figure move.
+ *
  * The prose still says "five roles, one writes code" in words, so a change to
  * the role list contradicts each of these until they change with it:
  *  - PROJECT_OS_LEDE, which is also /standard's meta description and the
@@ -166,8 +171,8 @@ export async function getProjectOsRoles(): Promise<AgentRole[]> {
  */
 const PROJECT_OS_COUNTS = {
   roles: String(PROJECT_OS_ROLES.length),
-  documents: "44",
-  lines: "1,920",
+  documents: "59",
+  lines: "4,088",
 } as const;
 
 export const PROJECT_OS_RAIL = {
@@ -178,6 +183,7 @@ export const PROJECT_OS_RAIL = {
   // One full cycle a reader can open: the reviewer's P1s, the owner's call on
   // recovery, the tester's retry-path bug, and the commits that fixed them.
   example: { label: "driftpilot-site #54", href: `${REPO_HREF.driftpilot}/pull/54` },
+  releases: { label: "This site’s, on GitHub", href: `${REPO_HREF.portfolio}/releases` },
 } as const;
 
 /**
@@ -193,6 +199,7 @@ export async function getProjectOsPassages(): Promise<Passage[]> {
       heading: "Why I wrote it down",
       paragraphs: [
         "Two projects that share conventions by memory will drift apart. So I wrote the conventions down as one engineering standard for all my projects: stack defaults, the performance budget, testing priorities, and a ranked list of what counts as the source of truth. The last rule on that list: when a document and the code disagree, the code is right and the document is a bug.",
+        "The standard sets how I cut a release, too. I tag each release of DriftPilot, Riflessi and this site and publish it on GitHub with its notes, so you can read what changed in every version.",
       ],
     },
     {
@@ -200,6 +207,7 @@ export async function getProjectOsPassages(): Promise<Passage[]> {
       paragraphs: [
         "I designed the five-role AI workflow I deliver with, as part of the same standard. Each role works to a contract that spells out what it may do. One writes code; the other four report findings as P0, P1 or P2, and I decide what ships. It’s how I build software, this site included. It isn’t an AI feature that customers use.",
         "Those limits live in each role’s instructions, not in tool permissions. No role declares `allowed-tools`, so nothing in the tooling enforces them.",
+        "This site keeps one rules file, AGENTS.md, for Codex and Claude Code. CLAUDE.md imports it, so both agents work from the same rules.",
         "The tester works from one rule: the pull request description is a claim, the diff is the truth, and any gap between the two is a finding.",
         "You can read one cycle in full on DriftPilot’s pull request #54: the reviewer flagged that a 200 from Formspree might not prove a lead arrived, the tester found a bug on the retry path, and I chose how a failed lead gets recovered.",
       ],

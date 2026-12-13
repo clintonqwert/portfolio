@@ -166,7 +166,7 @@ export function PageHero({
                         className="underline decoration-1 underline-offset-[3px] hover:decoration-2"
                       >
                         <Breakable text={spec.value} />
-                        <span aria-hidden="true"> ↗</span>
+                        <span aria-hidden="true">&nbsp;↗</span>
                       </a>
                     ) : (
                       spec.value

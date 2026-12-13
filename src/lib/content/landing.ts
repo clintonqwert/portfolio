@@ -116,7 +116,7 @@ export async function getFeaturedWork(): Promise<FeaturedWork[]> {
       name: "AI delivery workflow",
       capability: "AI-assisted engineering with guardrails",
       text: PROJECT_OS_LEDE,
-      stack: ["Claude Code", "Codex", "Gemini CLI"],
+      stack: ["Claude Code", "Codex"],
       href: "/standard",
       cta: "See the AI workflow",
       roles,

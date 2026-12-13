@@ -38,10 +38,11 @@ export default async function StandardPage() {
         title="Project OS: the rules my projects share"
         lede={PROJECT_OS_LEDE}
         specs={[
-          { label: "Size", value: `${PROJECT_OS_RAIL.documents}, ${PROJECT_OS_RAIL.lines}` },
+          { label: "Size", value: `${PROJECT_OS_RAIL.documents}, ${PROJECT_OS_RAIL.lines}, in a private repository` },
           { label: "Roles", value: PROJECT_OS_RAIL.roles },
           { label: "Status", value: "Written by me, not adopted by an employer" },
           { label: "Review cycle", value: PROJECT_OS_RAIL.example.label, href: PROJECT_OS_RAIL.example.href },
+          { label: "Releases", value: PROJECT_OS_RAIL.releases.label, href: PROJECT_OS_RAIL.releases.href },
           {
             label: "Reading",
             value: `${readingMinutes(passages.flatMap((p) => p.paragraphs))} min`,
