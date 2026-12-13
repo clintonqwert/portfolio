@@ -14,7 +14,16 @@ shipped them, newest first.
 
 ## Unreleased
 
-Nothing yet.
+- **The Riflessi and DriftPilot case studies are current to December 2026.**
+  - Riflessi's page said viewport size decides who gets the 3D scene. That
+    stopped being true in December: phones and tablets get the car, and the
+    page now says what keeps a device on the static version.
+  - A new passage, "Since launch, December 2026", covers the light the visitor
+    steers, the camera's rests, the car on phones, the Next.js patch, and what
+    hasn't been measured. The period runs to December.
+  - The scroll recording's caption says it predates the December update.
+  - DriftPilot's 37 routes are scoped to the first build, and its CI evidence
+    links the 6 October run.
 
 ## v2.0.1 — 2026-12-12
 
