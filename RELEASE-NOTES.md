@@ -19,6 +19,10 @@ shipped them, newest first.
   Lighthouse 13, and the rest are lockfile updates. Nothing that ships with the
   site changes. CI now runs the Lighthouse version in the lockfile instead of
   installing its own.
+  - **The mobile budgets are tighter,** because Lighthouse 13 scores the same
+    site higher: LCP on `/` reads 1.06 s in CI where 12.1 read 3.4 s. The
+    limits go from 4500 ms to 1300 on `/`, from 3500 to 1700 on the rest, and
+    performance from 0.85 and 0.90 to 0.95.
 
 ## v2.1.0 — 2026-12-12
 
