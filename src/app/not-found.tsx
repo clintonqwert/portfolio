@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "@/components/molecules/Section";
 
 export default function NotFound() {
   return (
-    <Section divider={false}>
+    <Section hasDivider={false}>
       <SectionHeading as="h1">Page not found</SectionHeading>
       <p className="mt-3 max-w-[52ch] text-muted">
         There’s no page here. You’ll find the work on the{" "}

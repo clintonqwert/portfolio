@@ -124,7 +124,7 @@ export default async function HomePage() {
       </Chapter>
 
       <Chapter {...experienceRef}>
-        <TrackRecord roles={roles} compact />
+        <TrackRecord roles={roles} isCompact />
         <TextLink href="/history">See the full history</TextLink>
       </Chapter>
 

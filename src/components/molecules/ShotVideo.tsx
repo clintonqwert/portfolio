@@ -125,7 +125,7 @@ export function ShotVideo({
           <source src={video.src} type="video/mp4" />
         </video>
         <PlayPauseButton
-          playing={isPlaying}
+          isPlaying={isPlaying}
           onToggle={toggle}
           what="recording"
           className="absolute bottom-3 right-3"
@@ -145,7 +145,7 @@ export function ShotVideo({
         </noscript>
       </div>
       {figure && caption ? (
-        <ShotCaption figure={figure} caption={caption} source={video.source} linkSource />
+        <ShotCaption figure={figure} caption={caption} source={video.source} shouldLinkSource />
       ) : null}
     </figure>
   );

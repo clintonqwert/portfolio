@@ -11,12 +11,12 @@ import { cn } from "@/lib/utils";
  * stops: "Pause the recording", "Play the scroll".
  */
 export function PlayPauseButton({
-  playing,
+  isPlaying,
   onToggle,
   what,
   className,
 }: {
-  playing: boolean;
+  isPlaying: boolean;
   onToggle: () => void;
   /** What moves, for the name: "recording", "scroll". */
   what: string;
@@ -26,14 +26,14 @@ export function PlayPauseButton({
     <button
       type="button"
       onClick={onToggle}
-      aria-label={`${playing ? "Pause" : "Play"} the ${what}`}
+      aria-label={`${isPlaying ? "Pause" : "Play"} the ${what}`}
       className={cn(
         "chip over-media inline-flex min-h-7 cursor-pointer items-center gap-2 px-2.5 py-1.5 font-mono text-3xs uppercase tracking-[0.08em]",
         className,
       )}
     >
-      <Icon name={playing ? "pause" : "play"} className="size-2.5" />
-      {playing ? "Pause" : "Play"}
+      <Icon name={isPlaying ? "pause" : "play"} className="size-2.5" />
+      {isPlaying ? "Pause" : "Play"}
     </button>
   );
 }

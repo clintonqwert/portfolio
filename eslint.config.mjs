@@ -6,7 +6,8 @@
  * below comes from ESLint or typescript-eslint, which eslint-config-next
  * already registers, so no project needs a new dependency.
  *
- * Old violations live in eslint-suppressions.json, which only ever shrinks.
+ * eslint-suppressions.json held this project's old violations while the
+ * standard was rolled out; it is empty now and gains no entries.
  * Size is never suppressed: a file over the cap gets its own block, at its
  * current length, with the reason beside it.
  */
@@ -51,6 +52,51 @@ const DEFAULT_EXPORT_FILES = [
   "lighthouserc*.{js,cjs}",
 ];
 
+/** A boolean reads as a question. A bare prefix, such as `can`, is not one. */
+const BOOLEAN = {
+  types: ["boolean"],
+  format: ["PascalCase"],
+  prefix: ["is", "has", "can", "should"],
+  custom: { regex: "^(is|has|can|should)?$", match: false },
+};
+
+/** Names in every TypeScript file. */
+const NAMING = [
+  { selector: "default", format: ["camelCase"], leadingUnderscore: "allow" },
+  // Components are PascalCase functions or consts; fixed constants are UPPER_CASE.
+  { selector: "function", format: ["camelCase", "PascalCase"] },
+  { selector: "variable", format: ["camelCase", "PascalCase", "UPPER_CASE"], leadingUnderscore: "allow" },
+  { selector: "parameter", format: ["camelCase", "PascalCase"], leadingUnderscore: "allow" },
+  { selector: ["variable", "parameter"], ...BOOLEAN },
+  // A destructured name comes from a prop or a hook, which is checked where it is declared.
+  { selector: ["variable", "parameter"], types: ["boolean"], modifiers: ["destructured"], format: null },
+  // Route segment config: Next.js reads these exact names.
+  {
+    selector: "variable",
+    filter: { regex: "^(dynamic|dynamicParams|revalidate|fetchCache|runtime|preferredRegion|maxDuration)$", match: true },
+    format: null,
+  },
+  { selector: "typeLike", format: ["PascalCase"] },
+  // Object keys mirror data, HTML attributes and CSS; imports keep their source's name.
+  { selector: ["property", "method", "import"], format: null },
+];
+
+/**
+ * Component props are part of the naming standard; data keys in src/types and
+ * browser API shapes are not, so the boolean prop rule applies to components.
+ * A prop that mirrors an HTML attribute keeps the HTML name.
+ */
+const PROP_NAMING = [
+  ...NAMING,
+  { selector: "typeProperty", ...BOOLEAN },
+  {
+    selector: "typeProperty",
+    types: ["boolean"],
+    filter: { regex: "^(disabled|hidden|checked|selected|open|required|readOnly|multiple|muted|loop|controls)$", match: true },
+    format: null,
+  },
+];
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -66,35 +112,7 @@ const eslintConfig = defineConfig([
         "error",
         { restrictDefaultExports: { direct: true, named: true, defaultFrom: true, namedFrom: true, namespaceFrom: true } },
       ],
-      "@typescript-eslint/naming-convention": [
-        "error",
-        { selector: "default", format: ["camelCase"], leadingUnderscore: "allow" },
-        // Components are PascalCase functions or consts; fixed constants are UPPER_CASE.
-        { selector: "function", format: ["camelCase", "PascalCase"] },
-        { selector: "variable", format: ["camelCase", "PascalCase", "UPPER_CASE"], leadingUnderscore: "allow" },
-        {
-          selector: "variable",
-          types: ["boolean"],
-          modifiers: ["destructured"],
-          format: null,
-        },
-        {
-          selector: "variable",
-          types: ["boolean"],
-          format: ["PascalCase"],
-          prefix: ["is", "has", "can", "should"],
-        },
-        // Route segment config: Next.js reads these exact names.
-        {
-          selector: "variable",
-          filter: { regex: "^(dynamic|dynamicParams|revalidate|fetchCache|runtime|preferredRegion|maxDuration)$", match: true },
-          format: null,
-        },
-        { selector: "parameter", format: ["camelCase", "PascalCase"], leadingUnderscore: "allow" },
-        { selector: "typeLike", format: ["PascalCase"] },
-        // Object keys mirror data, HTML attributes and CSS; imports keep their source's name.
-        { selector: ["property", "method", "import"], format: null },
-      ],
+      "@typescript-eslint/naming-convention": ["error", ...NAMING],
     },
   },
 
@@ -110,6 +128,9 @@ const eslintConfig = defineConfig([
       "max-lines-per-function": ["error", { max: 40, skipBlankLines: true, skipComments: true, IIFEs: true }],
     },
   },
+
+  // Boolean props in components are questions too.
+  { files: ["src/components/**/*.{ts,tsx}"], rules: { "@typescript-eslint/naming-convention": ["error", ...PROP_NAMING] } },
 
   // Levels: never import from a higher level, and never import content values.
   { files: ["src/components/atoms/**"], rules: restrictImports(CONTENT, MOLECULES, ORGANISMS) },

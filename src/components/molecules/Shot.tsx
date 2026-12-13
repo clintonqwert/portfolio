@@ -46,7 +46,7 @@ export function Shot({
   figure,
   caption,
   sizes,
-  hero = false,
+  isHero = false,
 }: {
   image: ImageSlot;
   /** Figure number on this page, e.g. "01". */
@@ -56,7 +56,7 @@ export function Shot({
   /** Rendered width hints for the srcset — see next/image `sizes`. */
   sizes: string;
   /** Above the fold: fetched first, since it is likely the largest paint. */
-  hero?: boolean;
+  isHero?: boolean;
 }) {
   const img = (
     <Image
@@ -65,8 +65,8 @@ export function Shot({
       width={image.width}
       height={image.height}
       sizes={sizes}
-      loading={hero ? "eager" : "lazy"}
-      fetchPriority={hero ? "high" : undefined}
+      loading={isHero ? "eager" : "lazy"}
+      fetchPriority={isHero ? "high" : undefined}
       className="block h-auto w-full"
     />
   );
@@ -75,7 +75,7 @@ export function Shot({
   // A capture past TALL (height over 0.8 of its width) is a page, not a
   // view: below lg it shows through a window and pans down it, like a work
   // card.
-  const isTall = !hero && image.height / image.width > TALL;
+  const isTall = !isHero && image.height / image.width > TALL;
   const frameClass = cn("shot-frame", isTall && "shot-window");
   const frameStyle = isTall
     ? ({ "--pan": panDuration(image.width, image.height) } as React.CSSProperties)
@@ -96,14 +96,14 @@ export function Shot({
   );
 
   return (
-    <div className={hero ? "shot-drift" : undefined}>
-      <figure className={hero ? "shot" : "shot-reveal"}>
+    <div className={isHero ? "shot-drift" : undefined}>
+      <figure className={isHero ? "shot" : "shot-reveal"}>
         {isTall ? <ShotPan>{frame}</ShotPan> : frame}
         <ShotCaption
           figure={figure}
           caption={caption}
           source={source}
-          pending={image.isPlaceholder}
+          isPending={image.isPlaceholder}
         />
       </figure>
     </div>

@@ -142,7 +142,7 @@ export default async function CaseStudyPage({
                 image={shot}
                 figure="01"
                 sizes={HERO_SIZES}
-                hero
+                isHero
               />
             ) : undefined
           }

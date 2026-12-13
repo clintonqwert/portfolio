@@ -49,11 +49,11 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
     const stacked = window.matchMedia(`${media.stacked} and (prefers-reduced-motion: no-preference)`);
 
     const update = () => {
-      const can = stacked.matches && !savingData();
-      setIsAvailable(can);
-      const shouldRun = can && inView.current && choice.current !== "pause";
+      const canPan = stacked.matches && !savingData();
+      setIsAvailable(canPan);
+      const shouldRun = canPan && inView.current && choice.current !== "pause";
       setIsPlaying(shouldRun);
-      el.dataset.pan = can ? (shouldRun ? "running" : "paused") : "off";
+      el.dataset.pan = canPan ? (shouldRun ? "running" : "paused") : "off";
     };
 
     const view = new IntersectionObserver(
@@ -93,7 +93,7 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
           would be invalid, and would swallow the click either way. */}
       {isAvailable ? (
         <PlayPauseButton
-          playing={isPlaying}
+          isPlaying={isPlaying}
           onToggle={toggle}
           what="scroll"
           className="absolute bottom-3 right-3 z-10"

@@ -53,7 +53,7 @@ export default async function AutoTraderPage() {
             image={AUTOSYNC_IMAGE}
             figure="01"
             sizes={HERO_SIZES}
-            hero
+            isHero
           />
         }
         next={chapters[0]!.id}

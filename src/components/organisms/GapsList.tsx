@@ -8,11 +8,11 @@ const LINK =
   "py-2 underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2";
 
 /** Links separated by middots: in-page fixes, or a closed gap's pull requests. */
-function Links({ links, fix }: { links: readonly Source[]; fix?: boolean }) {
+function Links({ links, isFixList }: { links: readonly Source[]; isFixList?: boolean }) {
   return links.map((link, i) => (
     <Fragment key={link.href}>
       {i > 0 ? " · " : null}
-      <a href={link.href} className={LINK} {...(fix && { "data-fix": "" })}>
+      <a href={link.href} className={LINK} {...(isFixList && { "data-fix": "" })}>
         {link.label}
       </a>
     </Fragment>
@@ -38,7 +38,7 @@ export function GapsList({ gaps }: { gaps: GapView[] }) {
         >
           <div className="min-w-0">
             {gap.state === "closed" ? (
-              <StatusMark filled label={`Closed ${formatDay(gap.closedOn)}`} className="mb-1 text-faint" />
+              <StatusMark isFilled label={`Closed ${formatDay(gap.closedOn)}`} className="mb-1 text-faint" />
             ) : null}
             <p className={`font-mono text-sm ${gap.state === "closed" ? "text-faint" : "text-signal"}`}>
               {gap.state === "closed" ? <s className="decoration-1">{gap.gap}</s> : gap.gap}
@@ -56,7 +56,7 @@ export function GapsList({ gaps }: { gaps: GapView[] }) {
               ) : gap.state === "open" ? (
                 <>
                   Fix:{" "}
-                  <Links fix links={gap.fixes.map((f) => ({ label: f.title, href: `#${f.id}` }))} />
+                  <Links isFixList links={gap.fixes.map((f) => ({ label: f.title, href: `#${f.id}` }))} />
                 </>
               ) : (
                 <>Meanwhile: {gap.mitigation}</>

@@ -26,7 +26,7 @@ export function RailNav({
   links: NavEntry[];
   variant: "rail" | "sheet";
 }) {
-  return <RailList links={links} roomy={variant === "sheet"} />;
+  return <RailList links={links} isRoomy={variant === "sheet"} />;
 }
 
 /** A heading and the indented links under it. */
@@ -69,16 +69,16 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
  * wordmark, fits a 375x800 phone.
  * outline-offset-2 keeps the focus ring off the pill's own ink.
  */
-function rowClass(current: boolean, roomy: boolean) {
+function rowClass(isCurrent: boolean, isRoomy: boolean) {
   return cn(
     "group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors",
     EASE,
-    roomy ? "py-[9px] text-sm" : "py-[5px] text-xs",
-    current ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink",
+    isRoomy ? "py-[9px] text-sm" : "py-[5px] text-xs",
+    isCurrent ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-sunk hover:text-rail-ink",
   );
 }
 
-function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
+function RailList({ links, isRoomy }: { links: NavEntry[]; isRoomy: boolean }) {
   const pathname = usePathname();
   const isCurrent = (href: string) => href === pathname;
 
@@ -86,7 +86,7 @@ function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
     <ul className="space-y-px">
       {grouped(links).map((item) => {
         if (item.kind === "link") {
-          return <RailLink key={item.href} link={item} current={isCurrent(item.href)} roomy={roomy} />;
+          return <RailLink key={item.href} link={item} isCurrent={isCurrent(item.href)} isRoomy={isRoomy} />;
         }
 
         const { heading } = item;
@@ -103,10 +103,10 @@ function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
               <Link
                 href={heading.href}
                 aria-current={isHeadingCurrent ? "page" : undefined}
-                className={rowClass(isHeadingCurrent, roomy)}
+                className={rowClass(isHeadingCurrent, isRoomy)}
               >
                 {heading.label}
-                {heading.index ? <Index value={heading.index} current={isHeadingCurrent} /> : null}
+                {heading.index ? <Index value={heading.index} isCurrent={isHeadingCurrent} /> : null}
               </Link>
             ) : (
               <span className="block px-2.5 pb-1 pt-1.5 font-display text-3xs font-medium uppercase tracking-[0.1em] text-rail-muted">
@@ -118,7 +118,7 @@ function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
                 on a nested page starts at the indent too. */}
             <ul className="ml-3 mt-px space-y-px">
               {item.links.map((link) => (
-                <RailLink key={link.href} link={link} current={isCurrent(link.href)} roomy={roomy} />
+                <RailLink key={link.href} link={link} isCurrent={isCurrent(link.href)} isRoomy={isRoomy} />
               ))}
             </ul>
           </li>
@@ -130,22 +130,22 @@ function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
 
 function RailLink({
   link,
-  current,
-  roomy,
+  isCurrent,
+  isRoomy,
 }: {
   link: NavLink;
-  current: boolean;
-  roomy: boolean;
+  isCurrent: boolean;
+  isRoomy: boolean;
 }) {
   return (
     <li>
       <Link
         href={link.href}
-        aria-current={current ? "page" : undefined}
-        className={rowClass(current, roomy)}
+        aria-current={isCurrent ? "page" : undefined}
+        className={rowClass(isCurrent, isRoomy)}
       >
         <span className="min-w-0 truncate">{link.label}</span>
-        <Index value={link.index} current={current} />
+        <Index value={link.index} isCurrent={isCurrent} />
       </Link>
     </li>
   );
@@ -158,7 +158,7 @@ function RailLink({
  * recedes until its row is hovered. data-index is what the behaviour check
  * reads to hold it equal to the hero's.
  */
-function Index({ value, current }: { value: string; current: boolean }) {
+function Index({ value, isCurrent }: { value: string; isCurrent: boolean }) {
   return (
     <span
       aria-hidden="true"
@@ -166,7 +166,7 @@ function Index({ value, current }: { value: string; current: boolean }) {
       className={cn(
         "ml-auto meta leading-none transition-colors",
         EASE,
-        !current && "text-rail-muted group-hover:text-rail-ink",
+        !isCurrent && "text-rail-muted group-hover:text-rail-ink",
       )}
     >
       {value}
