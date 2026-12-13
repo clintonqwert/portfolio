@@ -18,7 +18,8 @@ import type {
  *
  * Every item carries its sources: a pull request, a file in a public
  * repository, or a live page. Each was checked against main and the live
- * sites on 2026-09-28. Horizons follow one rule each:
+ * sites on 2026-12-12 (riflessiautocare 60635d8, driftpilot-site 9870eb5).
+ * Horizons follow one rule each:
  *  - shipped: merged to main or live on the site. At most three, newest
  *    first (getRoadmap enforces both); prune anything past ~60 days.
  *  - now: an open pull request. When it merges, move it to shipped. If that
@@ -40,8 +41,7 @@ const DRIFTPILOT_BACKLOG = (item: string): Source => ({
   label: `DriftPilot backlog, ${item}`,
   href: `${DRIFTPILOT}/blob/main/docs/maintenance/ROADMAP.md#9-prioritized-maintenance-backlog`,
 });
-// www: the bare driftpilot.ca answers with a 308 to it.
-const DRIVE: Source = { label: "driftpilot.ca/automotive", href: "https://www.driftpilot.ca/automotive" };
+const DRIVE: Source = { label: "driftpilot.ca/automotive", href: "https://driftpilot.ca/automotive" };
 
 export const ROADMAP_LEDE =
   "My studio’s plan across its two live sites. Each item links to the pull request, repository file or live page behind it.";
@@ -71,7 +71,7 @@ const DIRECTION: DirectionStage[] = [
     // driftpilot.ca's own words for the plan, and nothing more.
     summary: "Driftpilot Drive: inventory sync and display, lead capture and CRM routing in one platform.",
     done: false,
-    statusLabel: "Planned, not started",
+    statusLabel: "In development · early access open",
     source: DRIVE,
   },
 ];
@@ -89,42 +89,47 @@ const HORIZONS: readonly { horizon: Horizon; title: string; meaning: string }[] 
 
 const ITEMS: RoadmapItem[] = [
   {
-    id: "riflessi-lead-delivery",
-    title: "Formspree delivers Riflessi’s bookings and questions",
+    id: "riflessi-intro",
+    title: "An intro on Riflessi’s homepage while the car loads",
     project: "Riflessi",
     horizon: "shipped",
-    shippedOn: "2026-09-29",
+    shippedOn: "2026-12-11",
     detail:
-      "A contact form sits below the booking form. A booking sent with JavaScript off arrives flagged as unverified, where the site used to discard it as spam. Tests in CI cover delivery, the flag and the timing gate.",
+      "A full-screen intro lifts when the car is ready: after 2.5 seconds at the earliest, 4 at the latest. A soft light follows the cursor or a finger, and the copy tells visitors the light is theirs to move. Skip or Escape lifts it. A reload, the back button and reduced motion never see it.",
     sources: [
-      { label: "riflessiautocare #15", href: `${RIFLESSI}/pull/15` },
-      { label: "#19", href: `${RIFLESSI}/pull/19` },
-      { label: "#14", href: `${RIFLESSI}/pull/14` },
+      { label: "riflessiautocare #28", href: `${RIFLESSI}/pull/28` },
+      { label: "v1.2.0", href: `${RIFLESSI}/releases/tag/v1.2.0` },
     ],
   },
   {
-    id: "riflessi-domain",
-    title: "Riflessi on its own domain",
+    id: "riflessi-axe-fixes",
+    title: "Cleared the accessibility violations axe found on Riflessi",
     project: "Riflessi",
     horizon: "shipped",
-    // The go-live date, as Riflessi's launch gate records it; #18 (merged
-    // 29 Sep) is where that record landed.
-    shippedOn: "2026-09-28",
-    detail: "riflessiautocare.ca serves the site, and its canonical links point there.",
+    shippedOn: "2026-12-11",
+    detail:
+      "Each page has one <main> landmark, and the phone booking bar is a labelled nav. The footer credit went from 3.73:1 contrast to about 6.9:1, and the showcase carousel reads as a list again. axe reported 0 violations on the five pages checked.",
     sources: [
-      { label: "riflessiautocare.ca", href: "https://riflessiautocare.ca" },
-      { label: "#18", href: `${RIFLESSI}/pull/18` },
+      { label: "riflessiautocare #30", href: `${RIFLESSI}/pull/30` },
+      { label: "v1.2.0", href: `${RIFLESSI}/releases/tag/v1.2.0` },
     ],
   },
   {
-    id: "driftpilot-lead-delivery",
-    title: "When a lead fails, the visitor is told and the site alerts Slack",
-    project: "DriftPilot",
+    id: "riflessi-interactive-car",
+    title: "The light on Riflessi’s homepage car follows the cursor or a finger",
+    project: "Riflessi",
     horizon: "shipped",
-    shippedOn: "2026-09-28",
+    // #27 merged 01:15 UTC on 11 Dec, the afternoon of the 10th in Vancouver;
+    // Riflessi's release notes date it 2026-12-10.
+    shippedOn: "2026-12-10",
     detail:
-      "The form tries the CRM up to three times in ten seconds. If delivery still fails, the visitor gets a pre-filled email link, and the site makes one attempt to post the whole lead to Slack. Tests for that path run in CI.",
-    sources: [{ label: "driftpilot-site #54", href: `${DRIFTPILOT}/pull/54` }],
+      "Move the cursor, or drag a finger on a phone, and the reflections slide across the paint. The camera rests on each act while its copy is on screen. Phones and tablets get the car too, about 1.7 MB loaded after the page, or behind the intro on a first visit. Reduced motion, data saver and low-powered devices keep the static page.",
+    sources: [
+      { label: "riflessiautocare #27", href: `${RIFLESSI}/pull/27` },
+      { label: "#25", href: `${RIFLESSI}/pull/25` },
+      { label: "v1.1.0", href: `${RIFLESSI}/releases/tag/v1.1.0` },
+      { label: "Release notes", href: `${RIFLESSI}/blob/main/ai-context/11-release-notes.md` },
+    ],
   },
   {
     id: "riflessi-lead-tests",
@@ -192,11 +197,14 @@ const ITEMS: RoadmapItem[] = [
     ],
   },
   {
+    // Groundwork is private, so the detail says so rather than linking it.
+    // Owner confirmed the status on 2026-12-11.
     id: "driftpilot-drive",
     title: "Driftpilot Drive",
     project: "Drive",
     horizon: "later",
-    detail: "I haven’t started it. The framework comes first.",
+    detail:
+      "In development, not fully built. The groundwork, a site framework that reads its pages from headless WordPress, is in a private repository. Early access is open on driftpilot.ca; I’ll release Drive once that framework is ready.",
     sources: [DRIVE],
   },
 ];

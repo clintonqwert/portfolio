@@ -14,6 +14,14 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **The roadmap is current to December 2026.** Shipped now holds Riflessi's
+  homepage intro, its accessibility fixes and its interactive car, in place of
+  three September items past the 60-day rule. Drive reads "In development ·
+  early access open", as driftpilot.ca does, and its link goes to the bare
+  domain, which is now the canonical one.
+  - `check:behaviour` measures a page's end from its exact height. It used the
+    browser's whole-number height, so a page ending on half a pixel failed
+    with the right spacing. The limit is unchanged.
 - **The Riflessi and DriftPilot case studies are current to December 2026.**
   - Riflessi's page said viewport size decides who gets the 3D scene. That
     stopped being true in December: phones and tablets get the car, and the

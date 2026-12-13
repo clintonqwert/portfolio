@@ -59,11 +59,20 @@ export async function run() {
         const main = document.querySelector("main");
         const el = main && main.scrollHeight > main.clientHeight ? main : document.scrollingElement;
         el.scrollTo(0, el.scrollHeight);
+        // scrollHeight is a whole number, so a page 5947.5px tall reads 5948
+        // and its 24px end measured 24.5, then 25. Use the exact height when
+        // scrollHeight is only that height rounded. Anything spilling past the
+        // document still counts, because then the two differ by more.
+        const exact = document.documentElement.getBoundingClientRect().height;
+        const height =
+          el === document.scrollingElement && Math.abs(el.scrollHeight - exact) <= 0.5
+            ? exact
+            : el.scrollHeight;
         // The row's bottom in the scroller's own content coordinates.
         const origin = el === document.scrollingElement ? 0 : el.getBoundingClientRect().top;
         return {
           scroller: el.tagName.toLowerCase(),
-          below: Math.round(el.scrollHeight - (row.getBoundingClientRect().bottom - origin + el.scrollTop)),
+          below: Math.round(height - (row.getBoundingClientRect().bottom - origin + el.scrollTop)),
           above: Math.round(parseFloat(getComputedStyle(row).paddingTop)),
         };
       });
