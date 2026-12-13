@@ -18,7 +18,7 @@ material work. The repository is the technical source of truth.
   earlier drafts of this material drifted into claims the repositories did not
   support.
 - Reuse the token, content, SEO and component systems before adding alternatives.
-- **`/` is a landing page that scrolls** (v2, 2026-10-31): a hero with the two
+- **`/` is a landing page that scrolls** (v2.0.0, 2026-12-06): a hero with the two
   actions and four proof points, then numbered chapters. It replaced the
   one-screen deck, which Project OS keeps as a template
   (`06-Templates/dashboard-deck`). Keep the landing to what proves the

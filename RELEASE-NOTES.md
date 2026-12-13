@@ -14,6 +14,10 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **The README matches v2.** It gives the landing's real release date, the
+  contact buttons' real size and what the claims guard scans, and it now covers
+  the browser checks, CI, releases and contributing. `AGENTS.md` had the same
+  wrong date. `/standard` no longer prints backticks around allowed-tools.
 - **Repository maintenance.** Dependabot now opens routine updates weekly, at
   most five at a time, with `next` and `eslint-config-next` in one pull
   request. `engines` pins Node to 22.x, so Vercel runs the version CI tests.
