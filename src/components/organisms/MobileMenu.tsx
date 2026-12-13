@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { BarCrumbs, RailNav } from "@/components/organisms/RailNav";
+import { BarCrumbs } from "@/components/molecules/BarCrumbs";
+import { RailNav } from "@/components/organisms/RailNav";
 import { Wordmark } from "@/components/molecules/Wordmark";
 import { Icon } from "@/components/atoms/Icons";
 import { CONTROL_LABEL, RING_CONTROL } from "@/components/atoms/recipes";

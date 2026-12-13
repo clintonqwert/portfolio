@@ -47,32 +47,7 @@ export function Section({
   );
 }
 
-/**
- * The mono label column beside a section's content. `index` is the section's
- * position in the page order — the same number the rail shows, not decoration.
- */
-export function Label({
-  title,
-  index,
-  children,
-}: {
-  title: string;
-  index?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className="pt-1 font-mono text-2xs uppercase leading-[1.75] tracking-[0.1em] text-faint">
-      <b className="flex items-baseline gap-2 font-medium text-ink">
-        {index ? (
-          <span className="tabular-nums text-faint">{index}</span>
-        ) : null}
-        {title}
-      </b>
-      {children}
-    </div>
-  );
-}
-
+/** A section's heading, at the level its page needs. Its size follows the level. */
 export function SectionHeading({
   children,
   as: Tag = "h2",
@@ -94,26 +69,5 @@ export function SectionHeading({
     >
       {children}
     </Tag>
-  );
-}
-
-/**
- * Measured prose column.
- *
- * 62ch, not 68: the `ch` unit measures the "0" glyph, which is narrower than the
- * average character in a proportional face, so a 68ch column rendered ~85
- * characters — past the 65–75 band. Measured against the real copy.
- */
-export function Prose({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("max-w-[min(62ch,100%)] text-muted", className)}>
-      {children}
-    </div>
   );
 }

@@ -8,6 +8,20 @@ import { cn } from "@/lib/utils";
 
 type Theme = "light" | "dark";
 
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+const getSnapshot = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+const getServerSnapshot = (): Theme => "light";
+
 /**
  * Day / night toggle.
  *
@@ -29,20 +43,6 @@ type Theme = "light" | "dark";
  * a name that never changes, and this one has to change — it starts with the
  * word on screen (see the button).
  */
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-  return () => observer.disconnect();
-}
-
-const getSnapshot = (): Theme =>
-  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-
-const getServerSnapshot = (): Theme => "light";
-
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const isDark = theme === "dark";

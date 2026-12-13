@@ -5,7 +5,8 @@ import { ChapterBar } from "@/components/organisms/ChapterBar";
 import { PageClose } from "@/components/organisms/PageClose";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { PageHero } from "@/components/organisms/PageHero";
-import { StackGrid, TrackRecord } from "@/components/organisms/TrackRecord";
+import { StackGrid } from "@/components/organisms/StackGrid";
+import { TrackRecord } from "@/components/organisms/TrackRecord";
 import { getPagePosition } from "@/lib/content/navigation";
 import {
   HISTORY_LEDE,

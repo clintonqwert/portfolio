@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Location } from "@/components/molecules/ProfileDetails";
+import { Location } from "@/components/atoms/Location";
 import { ThemeToggle } from "@/components/atoms/ThemeToggle";
 import type { ProfileSummary } from "@/types/content";
 
