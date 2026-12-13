@@ -133,7 +133,33 @@ for (const [themeName, tokens] of [
 // renders something this table never sees — which is exactly how a 3.6:1 nav
 // label reached a Lighthouse run and was caught there rather than here. Any
 // opacity modifier on a text colour is flagged for a human to justify.
+//
+// Component styles are moving from utilities to CSS files, where the same
+// fade is written `color: color-mix(in oklab, var(--color-muted) 70%,
+// transparent)`, so CSS is read too. Only `color` and the text fill: a border,
+// a background or a shadow may be see-through, since no text is read from it.
 const textOpacity = [];
+
+/** The text colours a stylesheet sets see-through: mixed with transparent, or with an alpha. */
+function fadedTextIn(source) {
+  // Comments become spaces, so the line numbers still hold.
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+  const hits = [];
+  // A declaration follows `{`, `;` or `}`, so `background-color` and `--color-x` never match.
+  for (const m of code.matchAll(/(?<=[{;}]\s*)(color|-webkit-text-fill-color)\s*:\s*([^;}]+)/g)) {
+    const value = m[2].trim();
+    // `transparent` alone hides the text on purpose; mixed in, it fades it.
+    const isFaded =
+      /color-mix\([\s\S]*\btransparent\b/.test(value) ||
+      /--alpha\(/.test(value) ||
+      /\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)\([\s\S]*\/[\s\S]*\)/.test(value) ||
+      /\b(?:rgba|hsla)\(/.test(value) ||
+      /#(?:[0-9a-f]{8}|[0-9a-f]{4})\b/i.test(value);
+    if (isFaded) hits.push({ line: code.slice(0, m.index).split("\n").length, text: `${m[1]}: ${value.replace(/\s+/g, " ")}` });
+  }
+  return hits;
+}
+
 (function walk(dir) {
   for (const entry of readdirSync(dir)) {
     const full = `${dir}/${entry}`;
@@ -146,17 +172,19 @@ const textOpacity = [];
             textOpacity.push(`${full}:${i + 1}  text-${m[1]}/${m[2]}`);
           }
         });
+    } else if (entry.endsWith(".css")) {
+      for (const hit of fadedTextIn(readFileSync(full, "utf8"))) textOpacity.push(`${full}:${hit.line}  ${hit.text}`);
     }
   }
 })("src");
 
 if (textOpacity.length > 0) {
   failures += textOpacity.length;
-  console.error("FAIL | opacity modifier on a text colour — contrast unverified:");
+  console.error("FAIL | see-through text colour — contrast unverified:");
   for (const hit of textOpacity) console.error(`     | ${hit}`);
   console.error("     | Use a solid token, or add the computed pair to PAIRS.");
 } else {
-  console.log("PASS | no opacity modifiers on text colours");
+  console.log("PASS | no see-through text colours in components or CSS");
 }
 
 if (failures > 0) {

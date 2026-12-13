@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Fail the build when a file name breaks the naming standard, or a component
- * carries a raw colour.
+ * or its stylesheet carries a raw colour.
  *
  * ESLint checks what is inside a file; it can't see the file's own name. The
  * standard (ProjectOS 01-Engineering/coding-standards.md, "Naming") is:
@@ -18,9 +18,11 @@
  * The files are the ones git would commit: tracked, or new and not ignored.
  * A Finder `.DS_Store` is ignored, so it can't fail a local build.
  *
- * Colours come from semantic tokens (globals.css). A hex value or a colour
- * function with literal numbers inside src/components is a defect; share
- * images, which CSS variables can't reach, live in src/app. In .ts and .tsx
+ * Colours come from semantic tokens. A hex value or a colour function with
+ * literal numbers is a defect inside src/components, and in any stylesheet
+ * but globals.css, whose token blocks are where the values live (the rest of
+ * that file is searched). Share images, which CSS variables can't reach, are
+ * .tsx files in src/app. In .ts and .tsx
  * files only string literals are searched, so JSX text such as `PR #412` or
  * `&#8212;` isn't mistaken for a colour.
  *
@@ -32,6 +34,9 @@ import { basename, dirname, extname } from "node:path";
 
 /** Files that hold a family of components used together, named after the family. */
 const FAMILIES = new Set(["src/components/atoms/Icons.tsx", "src/components/molecules/Section.tsx"]);
+
+/** The one stylesheet that defines colours; its token blocks are exempt. */
+const PALETTE = "src/app/globals.css";
 
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 const CAMEL_HOOK = /^use[A-Z][A-Za-z0-9]*$/;
@@ -57,6 +62,19 @@ function listSource() {
     for (let d = dirname(f); d !== "." && d !== "src" && !dirs.has(d + "/"); d = dirname(d)) dirs.add(d + "/");
   }
   return [...dirs, ...files];
+}
+
+/** Where a raw colour is a defect: every component, and every stylesheet. */
+const isColourChecked = (path) => !path.endsWith("/") && (path.startsWith("src/components/") || path.endsWith(".css"));
+
+/** Blanks what may hold a raw colour, keeping line numbers: CSS comments and the palette itself. */
+function withoutPalette(path, source) {
+  if (!path.endsWith(".css")) return source;
+  const blank = (text) => text.replace(/[^\n]/g, " ");
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, blank);
+  if (path !== PALETTE) return code;
+  // The token blocks are flat, so the first brace at column 0 ends each one.
+  return code.replace(/^(?:@theme|\[data-theme="dark"\]) \{[\s\S]*?^\}/gm, blank);
 }
 
 /** The parts of a line where a colour could be written. */
@@ -104,8 +122,8 @@ for (const path of files) {
   if (why) problems.push(`${path}: ${why}`);
 }
 
-for (const path of files.filter((f) => f.startsWith("src/components/") && !f.endsWith("/"))) {
-  readFileSync(path, "utf8")
+for (const path of files.filter(isColourChecked)) {
+  withoutPalette(path, readFileSync(path, "utf8"))
     .split("\n")
     .forEach((line, i) => {
       const text = colourSearchText(path, line);
@@ -126,5 +144,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 const count = files.filter((f) => !f.endsWith("/")).length;
-console.log(`PASS | ${count} files under src/ are named to the standard, with no hex or colour-function value in components`);
+console.log(`PASS | ${count} files under src/ are named to the standard, with no hex or colour-function value in components or stylesheets`);
 console.log("\nSTRUCTURE MATCHES THE STANDARD");
