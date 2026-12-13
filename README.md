@@ -291,11 +291,11 @@ build, three runs a page, each budget held against the best of the three
 Lighthouse's default mobile emulation (slow 4G, 4× CPU), since every run was
 desktop until the first mobile one found three accessibility failures. Every
 page: accessibility ≥ 0.98, SEO ≥ 0.95, best practices ≥ 0.90, CLS < 0.05,
-TBT < 200 ms. Performance ≥ 0.85 and LCP < 4500 ms on `/`; ≥ 0.90 and
-< 3500 ms on the rest. Those two are floors a step under what was measured on
-2026-09-26 — `/` at 0.88–0.91 with LCP 3.5–3.9 s, the other two at 0.95–0.96
-and 2.7–2.9 s — to catch a slide without failing on runner noise. Raise them
-as the numbers improve.
+TBT < 200 ms, performance ≥ 0.95. LCP < 1300 ms on `/` and < 1700 ms on the
+rest. The LCP limits sit about 20% above what CI measured on 2026-12-12 with
+Lighthouse 13.8 — 1.06 s on `/`, 0.9 s and 1.4 s on the other two — to catch a
+slide without failing on runner noise. Measure again when Lighthouse changes
+version: 12.1 put the same `/` at 3.4 s.
 
 Fonts are self-hosted through `next/font`, which removes the only third-party
 request and reserves metrics so swapping in the real face causes no layout shift.
