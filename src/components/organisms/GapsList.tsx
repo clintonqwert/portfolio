@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import { StatusMark } from "@/components/shared/status-mark";
+import { StatusMark } from "@/components/atoms/StatusMark";
 import { formatDay } from "@/lib/dates";
 import type { GapView, Source } from "@/types/content";
 

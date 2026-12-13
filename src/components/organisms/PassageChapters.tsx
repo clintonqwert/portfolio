@@ -1,6 +1,6 @@
-import { Chapter, type ChapterRef } from "@/components/shared/chapter";
-import { Shot } from "@/components/shared/shot";
-import { ShotVideo } from "@/components/shared/shot-video";
+import { Chapter, type ChapterRef } from "@/components/organisms/Chapter";
+import { Shot } from "@/components/molecules/Shot";
+import { ShotVideo } from "@/components/molecules/ShotVideo";
 import { media } from "@/lib/design-tokens";
 import { slugify } from "@/lib/utils";
 import type { Passage } from "@/types/content";

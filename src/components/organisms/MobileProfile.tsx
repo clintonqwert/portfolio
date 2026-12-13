@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { Availability, ContactLinks } from "@/components/layout/profile-details";
-import { ResumeButton } from "@/components/layout/resume-button";
+import { Availability, ContactLinks } from "@/components/molecules/ProfileDetails";
+import { ResumeButton } from "@/components/atoms/ResumeButton";
 import type { ProfileSummary } from "@/types/content";
 
 /**
@@ -21,7 +21,7 @@ import type { ProfileSummary } from "@/types/content";
  * accent, in thumb reach. The overview's own résumé button gives way to this
  * one below lg, so the page offers it once.
  *
- * It shares its parts with the rail (profile-details, ResumeButton), so the
+ * It shares its parts with the rail (ProfileDetails, ResumeButton), so the
  * two can never list different links.
  */
 export function MobileProfile({ profile }: { profile: ProfileSummary }) {

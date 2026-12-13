@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-import { ShotPan } from "@/components/shared/shot-pan";
-import { WorkShot } from "@/components/home/work-shot";
-import { ShotVideo } from "@/components/shared/shot-video";
+import { ShotPan } from "@/components/molecules/ShotPan";
+import { WorkShot } from "@/components/molecules/WorkShot";
+import { ShotVideo } from "@/components/molecules/ShotVideo";
 import type { AgentRole, WorkPreview, FeaturedWork } from "@/types/content";
-import { EASE } from "@/components/ui/recipes";
+import { EASE } from "@/components/atoms/recipes";
 
 /**
  * A featured project: the live page, a recording of it, or (for the AI

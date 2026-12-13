@@ -3,10 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { BarCrumbs, RailNav } from "@/components/layout/rail-nav";
-import { Wordmark } from "@/components/layout/wordmark";
-import { Icon } from "@/components/ui/icons";
-import { CONTROL_LABEL, RING_CONTROL } from "@/components/ui/recipes";
+import { BarCrumbs, RailNav } from "@/components/organisms/RailNav";
+import { Wordmark } from "@/components/molecules/Wordmark";
+import { Icon } from "@/components/atoms/Icons";
+import { CONTROL_LABEL, RING_CONTROL } from "@/components/atoms/recipes";
 import { media } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
 import type { NavEntry } from "@/types/content";

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { Location } from "@/components/layout/profile-details";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Location } from "@/components/molecules/ProfileDetails";
+import { ThemeToggle } from "@/components/atoms/ThemeToggle";
 import type { ProfileSummary } from "@/types/content";
 
 /**

@@ -11,6 +11,11 @@ material work. The repository is the technical source of truth.
 - Preserve the static-first App Router architecture and the typed
   content-accessor layering. Components receive data as props; they never import
   content modules.
+- Components are grouped by atomic level: `atoms/`, `molecules/`, `organisms/`.
+  Never import from a higher level, and when two levels fit, choose the lower.
+  Component files are PascalCase, named after the export; other modules are
+  kebab-case. The tests for each level are in ProjectOS
+  `02-Architecture/frontend.md`.
 - **Do not invent claims.** Every fact on this site is verifiable against a
   repository or a live URL. `src/lib/content/profile.ts` holds the wording rules
   that are easy to get wrong — read them before editing prose.

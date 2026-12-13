@@ -154,7 +154,7 @@
     but with the shot square, cropped from the page's top, so it fits the
     height the row has. The square is the smaller of its column's width and
     the row's height less the caption, in the media cell's container units.
-    The text steps down to fit its half (tabland: in page-hero.tsx). The
+    The text steps down to fit its half (tabland: in PageHero.tsx). The
     media query is the tabland variant's; keep the two together.
   */
   @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem) {

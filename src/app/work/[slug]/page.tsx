@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { AssertionTable } from "@/components/shared/data-table";
-import { Chapter, type ChapterRef } from "@/components/shared/chapter";
-import { ChapterBar } from "@/components/layout/chapter-bar";
-import { Figures } from "@/components/case-study/figures";
-import { JsonLd } from "@/components/shared/json-ld";
-import { PageClose } from "@/components/layout/page-close";
-import { PageHero, type Spec } from "@/components/layout/page-hero";
+import { AssertionTable } from "@/components/organisms/case-study/AssertionTable";
+import { Chapter, type ChapterRef } from "@/components/organisms/Chapter";
+import { ChapterBar } from "@/components/organisms/ChapterBar";
+import { Figures } from "@/components/organisms/case-study/Figures";
+import { JsonLd } from "@/components/atoms/JsonLd";
+import { PageClose } from "@/components/organisms/PageClose";
+import { PageHero, type Spec } from "@/components/organisms/PageHero";
 import {
   PassageChapters,
   chapterNumber,
   passageRefs,
-} from "@/components/shared/passage-chapters";
-import { HERO_SIZES, Shot } from "@/components/shared/shot";
-import { StackList } from "@/components/case-study/stack-list";
+} from "@/components/organisms/PassageChapters";
+import { HERO_SIZES, Shot } from "@/components/molecules/Shot";
+import { StackList } from "@/components/organisms/case-study/StackList";
 import { WORK_IMAGES } from "@/lib/content/assets";
 import { getPagePosition } from "@/lib/content/navigation";
 import { CONTACT, CONTACT_HREF, RESUME } from "@/lib/content/profile";

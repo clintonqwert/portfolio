@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-import { MobileMenu } from "@/components/layout/mobile-menu";
-import { ProfileCard } from "@/components/layout/profile-card";
-import { Availability, ContactLinks, Location } from "@/components/layout/profile-details";
-import { RailNav } from "@/components/layout/rail-nav";
-import { ResumeButton } from "@/components/layout/resume-button";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { Wordmark } from "@/components/layout/wordmark";
+import { MobileMenu } from "@/components/organisms/MobileMenu";
+import { ProfileCard } from "@/components/molecules/ProfileCard";
+import { Availability, ContactLinks, Location } from "@/components/molecules/ProfileDetails";
+import { RailNav } from "@/components/organisms/RailNav";
+import { ResumeButton } from "@/components/atoms/ResumeButton";
+import { ThemeToggle } from "@/components/atoms/ThemeToggle";
+import { Wordmark } from "@/components/molecules/Wordmark";
 
 import type { NavEntry, ProfileSummary } from "@/types/content";
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type { ChapterRef } from "@/components/shared/chapter";
+import type { ChapterRef } from "@/components/organisms/Chapter";
 
 /**
  * Where you are in a long page: the chapter you are reading, its number out of

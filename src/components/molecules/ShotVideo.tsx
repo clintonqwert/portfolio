@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { PlayPauseButton } from "@/components/shared/play-pause-button";
-import { ShotCaption } from "@/components/shared/shot-caption";
+import { PlayPauseButton } from "@/components/atoms/PlayPauseButton";
+import { ShotCaption } from "@/components/molecules/ShotCaption";
 import { savingData } from "@/lib/reader-preferences";
 import type { VideoSlot } from "@/types/content";
 

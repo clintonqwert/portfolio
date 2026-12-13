@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Section, SectionHeading } from "@/components/molecules/Section";
 
 export default function NotFound() {
   return (

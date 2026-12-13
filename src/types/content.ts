@@ -141,7 +141,7 @@ export interface VideoSlot {
 /**
  * A figure placed inside a passage, with a line saying what it shows: a
  * screenshot, or a recording where motion is the point. Not "Figure": that
- * name was the old deck's stat component, and figures.tsx has a Figures.
+ * name was the old deck's stat component, and Figures.tsx has a Figures.
  */
 export type PassageFigure =
   | { image: ImageSlot; video?: never; caption: string }

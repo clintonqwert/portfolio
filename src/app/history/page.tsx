@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-import { Chapter, type ChapterRef } from "@/components/shared/chapter";
-import { ChapterBar } from "@/components/layout/chapter-bar";
-import { PageClose } from "@/components/layout/page-close";
-import { JsonLd } from "@/components/shared/json-ld";
-import { PageHero } from "@/components/layout/page-hero";
-import { StackGrid, TrackRecord } from "@/components/shared/track-record";
+import { Chapter, type ChapterRef } from "@/components/organisms/Chapter";
+import { ChapterBar } from "@/components/organisms/ChapterBar";
+import { PageClose } from "@/components/organisms/PageClose";
+import { JsonLd } from "@/components/atoms/JsonLd";
+import { PageHero } from "@/components/organisms/PageHero";
+import { StackGrid, TrackRecord } from "@/components/organisms/TrackRecord";
 import { getPagePosition } from "@/lib/content/navigation";
 import {
   HISTORY_LEDE,

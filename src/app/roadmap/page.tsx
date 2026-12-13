@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
-import { Chapter, type ChapterRef } from "@/components/shared/chapter";
-import { ChapterBar } from "@/components/layout/chapter-bar";
-import { PageClose } from "@/components/layout/page-close";
-import { JsonLd } from "@/components/shared/json-ld";
-import { PageHero } from "@/components/layout/page-hero";
-import { DirectionList } from "@/components/roadmap/direction-list";
-import { GapsList } from "@/components/roadmap/gaps-list";
-import { RoadmapList } from "@/components/roadmap/roadmap-list";
+import { Chapter, type ChapterRef } from "@/components/organisms/Chapter";
+import { ChapterBar } from "@/components/organisms/ChapterBar";
+import { PageClose } from "@/components/organisms/PageClose";
+import { JsonLd } from "@/components/atoms/JsonLd";
+import { PageHero } from "@/components/organisms/PageHero";
+import { DirectionList } from "@/components/organisms/DirectionList";
+import { GapsList } from "@/components/organisms/GapsList";
+import { RoadmapList } from "@/components/organisms/RoadmapList";
 import { getPagePosition } from "@/lib/content/navigation";
 import { CONTACT, CONTACT_HREF, RESUME } from "@/lib/content/profile";
 import { ROADMAP_LEDE, getDirection, getGaps, getRoadmap } from "@/lib/content/roadmap";

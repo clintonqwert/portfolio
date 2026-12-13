@@ -1,5 +1,5 @@
-import { Icon, type IconName } from "@/components/ui/icons";
-import { RING_CONTROL } from "@/components/ui/recipes";
+import { Icon, type IconName } from "@/components/atoms/Icons";
+import { RING_CONTROL } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 import type { ContactLink, ProfileSummary } from "@/types/content";
 
