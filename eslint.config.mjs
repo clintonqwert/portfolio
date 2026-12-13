@@ -44,9 +44,9 @@ const restrictImports = (...patterns) => ({
 
 /** Files Next.js or a tool loads by their default export. */
 const DEFAULT_EXPORT_FILES = [
-  "src/app/**/{page,layout,not-found,error,global-error,loading,template,default}.tsx",
-  "src/app/**/{opengraph-image,twitter-image,icon,apple-icon}.tsx",
-  "src/app/{robots,sitemap,manifest}.ts",
+  "src/app/**/{page,layout,not-found,global-not-found,error,global-error,loading,template,default,forbidden,unauthorized}.tsx",
+  "src/app/**/{opengraph-image,twitter-image,icon,apple-icon}.{ts,tsx}",
+  "src/app/**/{robots,sitemap,manifest}.ts",
   "*.config.{js,mjs,ts}",
   "lighthouserc*.{js,cjs}",
 ];
@@ -119,8 +119,9 @@ const eslintConfig = defineConfig([
   // Next.js and tools require these default exports.
   { files: DEFAULT_EXPORT_FILES, rules: { "no-restricted-exports": "off" } },
 
-  // Override default ignores of eslint-config-next.
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  // Override default ignores of eslint-config-next. `.ua/` is the local
+  // Understand-Anything knowledge graph (ProjectOS 03-AI/impact-map.md): generated, never committed.
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".ua/**"]),
 ]);
 
 export default eslintConfig;

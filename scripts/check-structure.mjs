@@ -12,16 +12,23 @@
  *   anything else    kebab-case: modules, CSS, folders
  *
  * Next.js route files and folders keep the framework's names: `page.tsx`,
- * `[slug]`, `(group)`, `_private`, `@slot`.
+ * `[slug]`, `(group)`, `(.)intercepted`, `_private`, `@slot`. A name is tested
+ * up to its first dot, so `global.d.ts` is `global`.
  *
- * Colours come from semantic tokens (globals.css). A hex value inside
- * src/components is a defect; share images, which CSS variables can't reach,
- * live in src/app.
+ * The files are the ones git would commit: tracked, or new and not ignored.
+ * A Finder `.DS_Store` is ignored, so it can't fail a local build.
+ *
+ * Colours come from semantic tokens (globals.css). A hex value or a colour
+ * function with literal numbers inside src/components is a defect; share
+ * images, which CSS variables can't reach, live in src/app. In .ts and .tsx
+ * files only string literals are searched, so JSX text such as `PR #412` or
+ * `&#8212;` isn't mistaken for a colour.
  *
  * usage: node scripts/check-structure.mjs
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, extname } from "node:path";
 
 /** Files that hold a family of components used together, named after the family. */
 const FAMILIES = new Set(["src/components/atoms/Icons.tsx", "src/components/molecules/Section.tsx"]);
@@ -29,16 +36,32 @@ const FAMILIES = new Set(["src/components/atoms/Icons.tsx", "src/components/mole
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 const CAMEL_HOOK = /^use[A-Z][A-Za-z0-9]*$/;
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-/** Next.js segment folders: dynamic, catch-all, route groups, private, parallel. */
-const ROUTE_SEGMENT = /^(\[{1,2}(\.\.\.)?[a-z][A-Za-z0-9]*\]{1,2}|\([a-z0-9-]+\)|_[a-z0-9-]+|@[a-z0-9-]+)$/;
-const HEX = /#[0-9a-fA-F]{3,8}\b/g;
+/** Next.js segment folders: dynamic, catch-all, groups, intercepting, private, parallel. */
+const ROUTE_SEGMENT =
+  /^(\[{1,2}(\.\.\.)?[a-z][A-Za-z0-9]*\]{1,2}|\([a-z0-9-]+\)|(\(\.{1,3}\)|\(\.\.\)\(\.\.\))[a-z0-9-]+|_[a-z0-9-]+|@[a-z0-9-]+)$/;
+/** A hex colour: 3, 4, 6 or 8 digits, and not an HTML entity such as `&#8212;`. */
+const HEX = /(?<!&)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z])/g;
+/** A colour function with a literal number, such as `rgb(255 0 0)`; `var()` inside one is fine. */
+const COLOUR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*[\d.][^)]*\)/g;
+/** The contents of a quoted or template string on one line. */
+const STRING = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 
-/** Every file under a folder, depth first. */
-function walk(dir) {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? [path + "/", ...walk(path)] : [path];
+/** The files git would commit under src/, plus each folder that holds them. */
+function listSource() {
+  const out = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z", "src"], {
+    encoding: "utf8",
   });
+  const files = out.split("\0").filter((f) => f && existsSync(f));
+  const dirs = new Set();
+  for (const f of files) {
+    for (let d = dirname(f); d !== "." && d !== "src" && !dirs.has(d + "/"); d = dirname(d)) dirs.add(d + "/");
+  }
+  return [...dirs, ...files];
+}
+
+/** The parts of a line where a colour could be written. */
+function colourSearchText(path, line) {
+  return path.endsWith(".css") ? line : (line.match(STRING) ?? []).join(" ");
 }
 
 /** Names a module exports as functions, consts or classes. */
@@ -51,7 +74,7 @@ function exportedNames(source) {
 /** Why a path breaks the naming standard, or null. */
 function nameProblem(path) {
   const isDir = path.endsWith("/");
-  const name = isDir ? basename(path.slice(0, -1)) : basename(path, extname(path));
+  const name = isDir ? basename(path.slice(0, -1)) : basename(path).split(".")[0];
   const inApp = path.startsWith("src/app/");
 
   if (isDir) {
@@ -60,6 +83,7 @@ function nameProblem(path) {
   }
 
   const ext = extname(path);
+  if (CAMEL_HOOK.test(name) && (ext === ".ts" || ext === ".tsx")) return null;
   if (ext === ".tsx" && path.startsWith("src/components/")) {
     if (!PASCAL.test(name)) return "component file is not PascalCase";
     if (FAMILIES.has(path)) return null;
@@ -68,12 +92,11 @@ function nameProblem(path) {
     }
     return null;
   }
-  if (CAMEL_HOOK.test(name) && (ext === ".ts" || ext === ".tsx")) return null;
   if (KEBAB.test(name)) return null;
   return "module is not kebab-case (a hook is useThing.ts)";
 }
 
-const files = walk("src");
+const files = listSource();
 const problems = [];
 
 for (const path of files) {
@@ -85,8 +108,9 @@ for (const path of files.filter((f) => f.startsWith("src/components/") && !f.end
   readFileSync(path, "utf8")
     .split("\n")
     .forEach((line, i) => {
-      for (const [hex] of line.matchAll(HEX)) {
-        problems.push(`${path}:${i + 1}: raw colour ${hex}; use a semantic token`);
+      const text = colourSearchText(path, line);
+      for (const [raw] of [...text.matchAll(HEX), ...text.matchAll(COLOUR_FN)]) {
+        problems.push(`${path}:${i + 1}: raw colour ${raw}; use a semantic token`);
       }
     });
 }
@@ -102,5 +126,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 const count = files.filter((f) => !f.endsWith("/")).length;
-console.log(`PASS | ${count} files under src/ are named to the standard, with no raw colour in components`);
+console.log(`PASS | ${count} files under src/ are named to the standard, with no hex or colour-function value in components`);
 console.log("\nSTRUCTURE MATCHES THE STANDARD");

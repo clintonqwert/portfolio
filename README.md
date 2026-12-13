@@ -26,7 +26,7 @@ npm run dev
 | `npm run typecheck` | `next typegen` then `tsc --noEmit` |
 | `npm run lint` | ESLint, `next/core-web-vitals` + TypeScript, plus the code standard: levels, content imports, named exports, size, `any`, naming |
 | `npm run check:claims` | Scans every `.ts` and `.tsx` file under `src/` for retired claims |
-| `npm run check:structure` | File and folder names follow the standard, and no component holds a hex colour; runs inside `build` |
+| `npm run check:structure` | File and folder names follow the standard, and no component holds a hex or colour-function value; runs inside `build` |
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
 | `npm run check:contrast` | WCAG 2.2 AA on both palettes, plus opacity modifiers |
 | `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, ten viewports (three at a 20px default font); needs a server |

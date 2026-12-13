@@ -22,8 +22,9 @@ material work. The repository is the technical source of truth.
   ESLint fails an upward import, a content value in a component, a default
   export outside route and config files, `any`, an object `type`, and a file or
   function over its size cap. `check:structure` fails a misnamed file or folder
-  and any hex colour in `src/components`; list a new family file in its
-  `FAMILIES`. Old violations sit in `eslint-suppressions.json`, which only
+  and any hex or colour-function value (`rgb()`, `oklch()`…) in
+  `src/components`; it reads only files git would commit. List a new family
+  file in its `FAMILIES`. Old violations sit in `eslint-suppressions.json`, which only
   shrinks: fix one, then run `npx eslint . --prune-suppressions`. Never add to
   it, and never suppress a size rule (G10).
 - **Do not invent claims.** Every fact on this site is verifiable against a

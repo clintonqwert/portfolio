@@ -66,9 +66,10 @@
     ── monochrome ──────────────────────────────────────────────────────
     Black ink, white paper, hairline rules, and solid black blocks for
     emphasis. Taken from Clinton's own earlier design for this site, which is
-    strictly monochrome: colour enters only through photography, never through
-    the interface. That is the whole idea, so there is no accent hue here — a
-    link is distinguished by weight, case and rule, not by turning blue.
+    strictly monochrome: colour enters through photography, and the interface
+    adds a single accent hue, kept to the few places "emphasis + states" below
+    lists. A link at rest is distinguished by weight, case and rule, not by
+    turning blue.
   */
   --color-canvas: oklch(1 0 0);
   --color-panel: oklch(1 0 0);
@@ -215,10 +216,10 @@
 }
 
 /*
-  Dark theme: the same drawing, inverted. Black paper, white ink, white
-  hairlines. Not a separate palette — in a monochrome system the inversion is
-  the honest move, and it is what the solid-black emphasis blocks become.
-  Both themes are contrast-checked independently by scripts/check-contrast.mjs.
+  Dark theme: the same drawing on black paper. White ink, white hairlines,
+  and the solid emphasis blocks turn white. It is a palette of its own, not a
+  computed inversion: every value is set here, and the accent is lifted for
+  the dark canvas. scripts/check-contrast.mjs checks both themes independently.
 */
 [data-theme="dark"] {
   --color-canvas: oklch(0.145 0 0);
