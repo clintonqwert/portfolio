@@ -5,13 +5,19 @@
  *
  * Run by hand, not in CI: it needs a build of the old version to compare with.
  *
- *   1. Computed styles of every element and its ::before and ::after, paired by
- *      DOM order. Layout is in there too: a computed width is the laid-out one.
+ *   1. Computed styles of every element, <html> and <body> included, and its
+ *      ::before, ::after and ::backdrop, paired by DOM order. Layout is in there too: a computed width is the laid-out one.
  *   2. The same for every link and button, hovered and keyboard-focused. The
  *      state is forced over CDP on the element and its ancestors, as a real
  *      pointer would. Pressed is reported but never fails.
  *   3. Screenshots, one screen at a time down the page. From lg the document
  *      doesn't scroll, <main> does, so a full-page capture would show one screen.
+ *
+ *   4. All three again with the phone menu open, below lg. It is a closed
+ *      <dialog> otherwise, which has no layout to compare.
+ *
+ * A route that doesn't answer as it should stops the run: two identical error
+ * pages would otherwise count as a match.
  *
  * Both builds are brought to the same moment first: what ends is finished, and
  * what loops is held one second in. The DOM has to match, so a refactor that
@@ -28,7 +34,8 @@
 import puppeteer from "puppeteer-core";
 
 const args = process.argv.slice(2);
-const [BEFORE, AFTER] = args.filter((a) => !a.startsWith("--"));
+// An origin, however it was pasted: a trailing slash would double every path's.
+const [BEFORE, AFTER] = args.filter((a) => !a.startsWith("--")).map((a) => (URL.canParse(a) ? new URL(a).origin : null));
 const ONLY = args.find((a) => a.startsWith("--only="))?.slice(7);
 const IS_QUICK = args.includes("--quick");
 if (!BEFORE || !AFTER) {
@@ -37,16 +44,23 @@ if (!BEFORE || !AFTER) {
 }
 const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
+/** The one route that has to answer 404; every other has to load. */
+const NOT_FOUND = "/a-page-that-does-not-exist";
+
 const ROUTES = [
   "/", "/standard", "/roadmap", "/history", "/autotrader",
   "/work/driftpilot", "/work/riflessi", "/work/tadvantage", "/work/mygarage", "/work/luxury-tax",
-  "/a-page-that-does-not-exist",
+  NOT_FOUND,
 ].filter((r) => !ONLY || r === ONLY);
+if (ROUTES.length === 0) {
+  console.error(`--only=${ONLY} is not a route this script knows. Add a new page to ROUTES.`);
+  process.exit(2);
+}
 
 /** Phone, tablet upright, tablet on its side (short: and tabland:), desktop. */
 const VIEWPORTS = [
-  { width: 375, height: 812, states: true },
-  { width: 768, height: 1024 },
+  { width: 375, height: 812, states: true, hasMenu: true },
+  { width: 768, height: 1024, hasMenu: true },
   { width: 1024, height: 768 },
   { width: 1440, height: 900, states: true },
 ].filter((v) => !IS_QUICK || v.states);
@@ -75,13 +89,15 @@ const launch = () =>
 /** Helpers the page itself runs, installed before any of its own script. */
 function installHelpers() {
   const SKIP = "script, style, link, template, next-route-announcer, nextjs-portal";
-  const nodes = () => [...document.body.querySelectorAll("*")].filter((el) => !el.matches(SKIP));
-  const PSEUDO = [null, "::before", "::after"];
+  const nodes = () =>
+    [document.documentElement, document.body, ...document.body.querySelectorAll("*")].filter((el) => !el.matches(SKIP));
+  const PSEUDO = [null, "::before", "::after", "::backdrop"];
 
   /** One element's styles as [property, value], without what isn't a look. */
   const styles = (el, pseudo) => {
+    if (pseudo === "::backdrop" && !el.matches("dialog[open]")) return [];
     const cs = getComputedStyle(el, pseudo);
-    if (pseudo && (cs.content === "none" || cs.content === "normal")) return [];
+    if (pseudo && pseudo !== "::backdrop" && (cs.content === "none" || cs.content === "normal")) return [];
     // Chrome lists custom properties too, in no fixed order. A token is an
     // input, not a look: what it paints is in the properties that use it.
     return [...cs].filter((prop) => !prop.startsWith("--")).map((prop) => {
@@ -125,8 +141,20 @@ function installHelpers() {
         v.currentTime = 0;
       }
     },
-    controls: () => nodes().flatMap((el, i) => (el.matches("a[href], button, summary") && el.checkVisibility() ? [i] : [])),
-    key: (i) => nodes()[i].outerHTML,
+    /** The links and buttons that can be seen: the open menu's, or else the page's. */
+    controls: () => {
+      const root = document.querySelector("dialog[open]") ?? document.body;
+      return nodes().flatMap((el, i) =>
+        root.contains(el) && el.matches("a[href], button, summary") && el.checkVisibility() ? [i] : [],
+      );
+    },
+    /** A control and what it sits in, since a .chip or .rail around it changes its ring. */
+    key: (i) => {
+      const el = nodes()[i];
+      const around = [];
+      for (let up = el.parentElement; up; up = up.parentElement) around.push(up.getAttribute("class"));
+      return `${el.outerHTML} in ${around.join(" < ")}`;
+    },
     /** Mark a control and its ancestors, for CDP to force a state on. */
     mark: (i) => {
       for (const el of document.querySelectorAll("[data-forced]")) el.removeAttribute("data-forced");
@@ -145,6 +173,8 @@ function installHelpers() {
       return window.__compare.hashes(indexes.map((j) => all[j]));
     },
     scroller: () => {
+      const menu = document.querySelector("dialog[open]");
+      if (menu) return menu;
       const main = document.querySelector("main");
       return main && main.scrollHeight > main.clientHeight + 1 ? main : document.scrollingElement;
     },
@@ -163,11 +193,16 @@ async function open(browser, origin, route, { width, height, theme, reduced }) {
   await page.evaluateOnNewDocument(installHelpers);
   await page.setRequestInterception(true);
   page.on("request", (r) => {
-    const { host, protocol } = new URL(r.url());
-    const isOffsite = protocol.startsWith("http") && !origin.endsWith(host);
+    const url = new URL(r.url());
+    const isOffsite = url.protocol.startsWith("http") && url.origin !== origin;
     (isOffsite ? r.abort() : r.continue()).catch(() => {});
   });
-  await page.goto(`${origin}${route}`, { waitUntil: "load", timeout: 30000 });
+  const response = await page.goto(`${origin}${route}`, { waitUntil: "load", timeout: 30000 });
+  // 304 is a page this browser already has, unchanged.
+  const expected = route === NOT_FOUND ? [404] : [200, 304];
+  if (!expected.includes(response?.status())) {
+    throw new Error(`${origin}${route} answered ${response?.status()}, not ${expected[0]}: nothing to compare`);
+  }
   await page.evaluate(async () => {
     await document.fonts.ready;
     const el = window.__compare.scroller();
@@ -187,7 +222,7 @@ async function open(browser, origin, route, { width, height, theme, reduced }) {
 /** Properties that differ between two elements, as lines to print. */
 function describe(a, b) {
   const lines = [];
-  ["", "::before", "::after"].forEach((pseudo, p) => {
+  ["", "::before", "::after", "::backdrop"].forEach((pseudo, p) => {
     for (const prop of new Set([...Object.keys(a.styles[p]), ...Object.keys(b.styles[p])])) {
       const [x, y] = [a.styles[p][prop], b.styles[p][prop]];
       if (x !== y) lines.push(`${pseudo}${pseudo && " "}${prop}: ${x ?? "(none)"} → ${y ?? "(none)"}`);
@@ -313,6 +348,30 @@ async function comparePixels(pages, canvas, where, height) {
 const browsers = await Promise.all([launch(), launch()]);
 const canvas = await browsers[0].newPage();
 
+/** Open the phone's menu in both builds and compare what it shows. */
+async function compareMenu(pages, c, where, seen) {
+  const isOpen = await both(pages, () => {
+    document.querySelector('header button[aria-controls="site-menu"]')?.click();
+    return document.querySelector("dialog#site-menu")?.open === true;
+  });
+  if (isOpen.includes(false)) throw new Error(`${where}: the menu did not open`);
+  // Its portrait is lazy: it loads now.
+  await Promise.all(pages.map((p) => p.waitForNetworkIdle({ idleTime: 250, timeout: 10000 }).catch(() => {})));
+  await both(pages, () => window.__compare.hold());
+  await Promise.all(pages.map(frames));
+  return compareLook(pages, c, `${where} menu`, seen);
+}
+
+/** Everything about the page as it now stands: styles, pixels, then states. */
+async function compareLook(pages, c, where, seen) {
+  const hashes = await both(pages, () => window.__compare.hashes());
+  let count = await diffElements(pages, where, hashes[0].map((_, i) => i), hashes);
+  // Before the states: forcing one can leave a few pixels behind.
+  if (!IS_QUICK) count += await comparePixels(pages, canvas, where, c.height);
+  if (c.states) count += await compareStates(pages, where, seen);
+  return count;
+}
+
 /** One look at a route in both builds: how many differences, and how many elements. */
 async function compareRoute(c, route, where, seen) {
   found = { lines: [], pressed: 0 };
@@ -324,11 +383,8 @@ async function compareRoute(c, route, where, seen) {
       report(where, `markup differs: ${before.length} elements → ${after.length}, first at #${at}`);
       return { count: 1, size: before.length };
     }
-    const hashes = await both(pages, () => window.__compare.hashes());
-    let count = await diffElements(pages, where, before.map((_, i) => i), hashes);
-    // Before the states: forcing one can leave a few pixels behind.
-    if (!IS_QUICK) count += await comparePixels(pages, canvas, where, c.height);
-    if (c.states) count += await compareStates(pages, where, seen);
+    let count = await compareLook(pages, c, where, seen);
+    if (c.hasMenu) count += await compareMenu(pages, c, where, seen);
     return { count, size: before.length };
   } finally {
     await Promise.all(pages.map((p) => p.close()));

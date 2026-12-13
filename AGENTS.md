@@ -23,8 +23,9 @@ material work. The repository is the technical source of truth.
   export outside route and config files, `any`, an object `type`, a boolean
   variable, parameter or component prop without an `is`, `has`, `can` or
   `should` prefix, and a file or function over its size cap. `check:structure` fails a misnamed file or folder
-  and any hex or colour-function value (`rgb()`, `oklch()`…) in
-  `src/components` or a stylesheet, outside the token blocks in `globals.css`; it reads only files git would commit. List a new family
+  and any raw colour (hex, `rgb()`, `oklch()`…, and in CSS a named one such as
+  `black`) in `src/components` or a stylesheet, outside the token blocks in
+  `globals.css`; it reads only files git would commit. List a new family
   file in its `FAMILIES`. `eslint-suppressions.json` is empty and stays
   empty: fix a violation, never record it there, and never suppress a size
   rule (G10).

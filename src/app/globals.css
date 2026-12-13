@@ -548,19 +548,20 @@
     /* Fade the ends so items read as passing behind the frame rather than
        being cut off by it. 48px was not enough travel: a word entering the
        frame was still at full opacity while half of it was still outside, so
-       it read as clipped text rather than as motion. */
+       it read as clipped text rather than as motion. A mask reads only how
+       opaque a colour is, so any solid token does. */
     -webkit-mask-image: linear-gradient(
       to right,
       transparent,
-      black 112px,
-      black calc(100% - 112px),
+      var(--color-fg) 112px,
+      var(--color-fg) calc(100% - 112px),
       transparent
     );
     mask-image: linear-gradient(
       to right,
       transparent,
-      black 112px,
-      black calc(100% - 112px),
+      var(--color-fg) 112px,
+      var(--color-fg) calc(100% - 112px),
       transparent
     );
   }

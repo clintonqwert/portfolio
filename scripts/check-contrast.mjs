@@ -141,25 +141,44 @@ for (const [themeName, tokens] of [
 // transparent)`, so CSS is read too. Only `color` and the text fill: a border,
 // a background or a shadow may be see-through, since no text is read from it.
 const textOpacity = [];
+const stylesheets = [];
 
-/** The text colours a stylesheet sets see-through: mixed with transparent, or with an alpha. */
-function fadedTextIn(source) {
+/** Declarations of the properties `name` matches, each with its line. */
+function declarations(source, name) {
   // Comments become spaces, so the line numbers still hold.
   const code = source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
-  const hits = [];
-  // A declaration follows `{`, `;` or `}`, so `background-color` and `--color-x` never match.
-  for (const m of code.matchAll(/(?<=[{;}]\s*)(color|-webkit-text-fill-color)\s*:\s*([^;}]+)/g)) {
-    const value = m[2].trim();
-    // `transparent` alone hides the text on purpose; mixed in, it fades it.
-    const isFaded =
-      /color-mix\([\s\S]*\btransparent\b/.test(value) ||
-      /--alpha\(/.test(value) ||
-      /\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)\([\s\S]*\/[\s\S]*\)/.test(value) ||
-      /\b(?:rgba|hsla)\(/.test(value) ||
-      /#(?:[0-9a-f]{8}|[0-9a-f]{4})\b/i.test(value);
-    if (isFaded) hits.push({ line: code.slice(0, m.index).split("\n").length, text: `${m[1]}: ${value.replace(/\s+/g, " ")}` });
+  // A declaration follows `{`, `;` or `}`, so `background-color` is never read as `color`.
+  return [...code.matchAll(new RegExp(`(?<=[{;}]\\s*)(${name})\\s*:\\s*([^;{}]+)`, "g"))].map((m) => ({
+    line: code.slice(0, m.index).split("\n").length,
+    property: m[1],
+    value: m[2].trim().replace(/\s+/g, " "),
+  }));
+}
+
+/** Whether a colour is see-through: mixed with transparent, or with an alpha. */
+const isFaded = (value) =>
+  // `transparent` alone hides the text on purpose; mixed in, it fades it.
+  /color-mix\(.*\btransparent\b/.test(value) ||
+  /--alpha\(/.test(value) ||
+  /\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch|color)\(.*\/.*\)/.test(value) ||
+  /\b(?:rgba|hsla)\(/.test(value) ||
+  /#(?:[0-9a-f]{8}|[0-9a-f]{4})\b/i.test(value);
+
+/** The text colours any stylesheet sets see-through, directly or through a custom property. */
+function fadedText(sheets) {
+  const properties = sheets.flatMap(({ source }) => declarations(source, "--[\\w-]+"));
+  const faded = new Set(properties.filter((d) => isFaded(d.value)).map((d) => d.property));
+  const usesFaded = (value) => [...value.matchAll(/var\(\s*(--[\w-]+)/g)].some(([, name]) => faded.has(name));
+  // One property can pass another on, so repeat until nothing new is faded.
+  for (let size = -1; size !== faded.size; ) {
+    size = faded.size;
+    for (const d of properties) if (usesFaded(d.value)) faded.add(d.property);
   }
-  return hits;
+  return sheets.flatMap(({ path, source }) =>
+    declarations(source, "color|-webkit-text-fill-color")
+      .filter((d) => isFaded(d.value) || usesFaded(d.value))
+      .map((d) => `${path}:${d.line}  ${d.property}: ${d.value}`),
+  );
 }
 
 (function walk(dir) {
@@ -174,11 +193,10 @@ function fadedTextIn(source) {
             textOpacity.push(`${full}:${i + 1}  text-${m[1]}/${m[2]}`);
           }
         });
-    } else if (entry.endsWith(".css")) {
-      for (const hit of fadedTextIn(readFileSync(full, "utf8"))) textOpacity.push(`${full}:${hit.line}  ${hit.text}`);
-    }
+    } else if (entry.endsWith(".css")) stylesheets.push({ path: full, source: readFileSync(full, "utf8") });
   }
 })("src");
+textOpacity.push(...fadedText(stylesheets));
 
 if (textOpacity.length > 0) {
   failures += textOpacity.length;

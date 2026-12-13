@@ -24,7 +24,9 @@
  * that file is searched). Share images, which CSS variables can't reach, are
  * .tsx files in src/app. In .ts and .tsx
  * files only string literals are searched, so JSX text such as `PR #412` or
- * `&#8212;` isn't mistaken for a colour.
+ * `&#8212;` isn't mistaken for a colour. In a stylesheet only declaration
+ * values are, so an `#id` selector or `url(#fade)` isn't either, and a named
+ * colour such as `black` counts there too.
  *
  * usage: node scripts/check-structure.mjs
  */
@@ -48,6 +50,32 @@ const ROUTE_SEGMENT =
 const HEX = /(?<!&)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z])/g;
 /** A colour function with a literal number, such as `rgb(255 0 0)`; `var()` inside one is fine. */
 const COLOUR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*[\d.][^)]*\)/g;
+/** `color(display-p3 1 0 0)`: the colour space comes before the numbers. */
+const COLOUR_SPACE_FN = /\bcolor\(\s*[a-z][a-z0-9-]*\s+[-+.\d][^)]*\)/g;
+/** CSS's named colours. `transparent`, `currentColor` and system colours are not raw values. */
+const NAMED = new RegExp(
+  `(?<![\\w-])(?:${`
+  aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood
+  cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray
+  darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen
+  darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue
+  firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew
+  hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan
+  lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray
+  lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue
+  mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred
+  midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid
+  palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple
+  rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue
+  slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white
+  whitesmoke yellow yellowgreen`
+    .trim()
+    .split(/\s+/)
+    .join("|")})(?![\\w-])`,
+  "gi",
+);
+/** Properties that take a colour, so a grid area or an animation named `tan` isn't one. */
+const TAKES_COLOUR = /^(?:--|(?:-webkit-)?(?:.*color$|background|border|outline|box-shadow|text-|fill$|stroke$|mask|filter|backdrop-filter|column-rule))/;
 /** The contents of a quoted or template string on one line. */
 const STRING = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 
@@ -67,19 +95,37 @@ function listSource() {
 /** Where a raw colour is a defect: every component, and every stylesheet. */
 const isColourChecked = (path) => !path.endsWith("/") && (path.startsWith("src/components/") || path.endsWith(".css"));
 
-/** Blanks what may hold a raw colour, keeping line numbers: CSS comments and the palette itself. */
-function withoutPalette(path, source) {
-  if (!path.endsWith(".css")) return source;
-  const blank = (text) => text.replace(/[^\n]/g, " ");
-  const code = source.replace(/\/\*[\s\S]*?\*\//g, blank);
-  if (path !== PALETTE) return code;
+/** The same text with everything but the line breaks blanked, so positions still hold. */
+const blank = (text) => text.replace(/[^\n]/g, " ");
+
+/** Raw colours in a stylesheet's declarations, each with its line. */
+function coloursInCss(path, source) {
+  let code = source.replace(/\/\*[\s\S]*?\*\//g, blank);
   // The token blocks are flat, so the first brace at column 0 ends each one.
-  return code.replace(/^(?:@theme|\[data-theme="dark"\]) \{[\s\S]*?^\}/gm, blank);
+  if (path === PALETTE) code = code.replace(/^(?:@theme|\[data-theme="dark"\]) \{[\s\S]*?^\}/gm, blank);
+  // A url() or a string holds a name, never a colour this page paints.
+  code = code.replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)|"[^"\n]*"|'[^'\n]*'/g, blank);
+
+  const hits = [];
+  // Whole declarations, not lines: a value can run over several.
+  for (const m of code.matchAll(/(?<=[{;}]\s*)([-\w]+)\s*:([^;{}]+)(?=[;}])/g)) {
+    const [, property, value] = m;
+    const start = m.index + m[0].length - value.length;
+    for (const pattern of [HEX, COLOUR_FN, COLOUR_SPACE_FN, ...(TAKES_COLOUR.test(property) ? [NAMED] : [])]) {
+      for (const hit of value.matchAll(pattern)) {
+        hits.push({ line: code.slice(0, start + hit.index).split("\n").length, raw: hit[0].replace(/\s+/g, " ") });
+      }
+    }
+  }
+  return hits;
 }
 
-/** The parts of a line where a colour could be written. */
-function colourSearchText(path, line) {
-  return path.endsWith(".css") ? line : (line.match(STRING) ?? []).join(" ");
+/** Raw colours in a component's string literals, each with its line. */
+function coloursInScript(source) {
+  return source.split("\n").flatMap((line, i) => {
+    const text = (line.match(STRING) ?? []).join(" ");
+    return [HEX, COLOUR_FN, COLOUR_SPACE_FN].flatMap((p) => [...text.matchAll(p)].map(([raw]) => ({ line: i + 1, raw })));
+  });
 }
 
 /** Names a module exports as functions, consts or classes. */
@@ -123,14 +169,10 @@ for (const path of files) {
 }
 
 for (const path of files.filter(isColourChecked)) {
-  withoutPalette(path, readFileSync(path, "utf8"))
-    .split("\n")
-    .forEach((line, i) => {
-      const text = colourSearchText(path, line);
-      for (const [raw] of [...text.matchAll(HEX), ...text.matchAll(COLOUR_FN)]) {
-        problems.push(`${path}:${i + 1}: raw colour ${raw}; use a semantic token`);
-      }
-    });
+  const source = readFileSync(path, "utf8");
+  for (const { line, raw } of path.endsWith(".css") ? coloursInCss(path, source) : coloursInScript(source)) {
+    problems.push(`${path}:${line}: raw colour ${raw}; use a semantic token`);
+  }
 }
 
 for (const family of FAMILIES) {
@@ -144,5 +186,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 const count = files.filter((f) => !f.endsWith("/")).length;
-console.log(`PASS | ${count} files under src/ are named to the standard, with no hex or colour-function value in components or stylesheets`);
+console.log(`PASS | ${count} files under src/ are named to the standard, with no raw colour in components or stylesheets`);
 console.log("\nSTRUCTURE MATCHES THE STANDARD");

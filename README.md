@@ -26,7 +26,7 @@ npm run dev
 | `npm run typecheck` | `next typegen` then `tsc --noEmit` |
 | `npm run lint` | ESLint, `next/core-web-vitals` + TypeScript, plus the code standard: levels, content imports, named exports, size, `any`, naming |
 | `npm run check:claims` | Scans every `.ts` and `.tsx` file under `src/` for retired claims |
-| `npm run check:structure` | File and folder names follow the standard, and no component or stylesheet holds a hex or colour-function value outside the token blocks; runs inside `build` |
+| `npm run check:structure` | File and folder names follow the standard, and no component or stylesheet holds a raw colour outside the token blocks; runs inside `build` |
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
 | `npm run check:contrast` | WCAG 2.2 AA on both palettes, and no see-through text colour in components or CSS |
 | `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, ten viewports (three at a 20px default font); needs a server |
@@ -226,7 +226,7 @@ moved, a hyphen means "part of" (`.marquee-track`), never "variant of".
 
 After a styling refactor, `scripts/compare-styles.mjs` compares the new build
 with an old one: computed styles at rest, hovered and focused, and screenshots
-down every page, in both themes. Build the old version in a git worktree, start
+down every page, in both themes, and the same with the phone menu open. Build the old version in a git worktree, start
 both, and pass the two origins, old first:
 
 ```sh
