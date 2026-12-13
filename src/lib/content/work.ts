@@ -26,7 +26,7 @@ const CASE_STUDIES: readonly CaseStudy[] = [
     role: "Sole engineer",
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Zod 4"],
     stats: [
-      { value: "37", label: "Prerendered routes", detail: "no runtime database" },
+      { value: "37", label: "Prerendered routes", detail: "in the first build, no runtime database" },
       { value: "3", label: "Defects caught", detail: "by the gate, missed in review" },
       { value: "237 kB", label: "Script weight", detail: "against a 260 kB ceiling" },
       { value: "27", label: "Merged pull requests", detail: "73 commits" },
@@ -34,12 +34,13 @@ const CASE_STUDIES: readonly CaseStudy[] = [
     assertions: {
       caption: "lighthouserc.json: budgets asserted on every pull request",
       // The public run behind the Result column: every assertion passed on
-      // main's CI run for cc3b829 (PR #54, 2026-09-28). The figure below is an
-      // earlier local re-run of 14f649f; #54 changed only the forms. Dated,
-      // not "last", so the label stays true when main moves on.
+      // main's CI run for 9870eb5 (2026-10-06). GitHub deletes a run's logs
+      // after 90 days, so these expire around 2027-01-04. The figure below is
+      // an earlier local re-run of 14f649f. Dated, not "last", so the label
+      // stays true when main moves on.
       evidence: {
-        label: "CI run on main, 28 Sep 2026 (cc3b829): every budget passing. Open the run",
-        href: `${REPO_HREF.driftpilot}/actions/runs/36467786880`,
+        label: "CI run on main, 6 Oct 2026 (9870eb5): every budget passing. Open the run",
+        href: `${REPO_HREF.driftpilot}/actions/runs/37528311704`,
       },
       rows: [
         { name: "Performance", threshold: "≥ 95", state: "passing" },
@@ -81,7 +82,7 @@ const CASE_STUDIES: readonly CaseStudy[] = [
       {
         heading: "The rest of the build",
         paragraphs: [
-          "The site is 37 statically prerendered routes with no runtime database. Content sits behind typed async accessors, so a headless CMS could take over as the source without touching a page or component.",
+          "The first build was 37 statically prerendered routes with no runtime database. Content sits behind typed async accessors, so a headless CMS could take over as the source without touching a page or component.",
           // The stats and `period` cover the Jun – Jul build: 27 merged PRs,
           // the last #53 on 30 Jul. The September fix is PR #54, merged
           // 2026-09-28, and the prose names its month so the period can stay
@@ -100,7 +101,7 @@ const CASE_STUDIES: readonly CaseStudy[] = [
     headline: "Proving the foundation was reusable",
     summary:
       "A second business on DriftPilot’s foundation, built in five weeks: I cut its 19 MB 3D hero to 2 MB and kept the home shop’s address out of every photo.",
-    period: "Jul – Sep 2026",
+    period: "Jul – Dec 2026",
     liveUrl: "riflessiautocare.ca",
     repoUrl: REPO.riflessi,
     role: "Sole engineer · self-directed",
@@ -123,16 +124,17 @@ const CASE_STUDIES: readonly CaseStudy[] = [
         // Every fact here is in the repository: seven acts and their pose
         // fields in lib/content/cinema.ts, the scroll driver and its lazy
         // imports in components/cinema/useScrollStory.ts, the render loop's
-        // frameloop switch in PaintStage.tsx.
+        // frameloop switch in PaintStage.tsx. The rests and the steered light are
+        // #25 and #27; native scrolling on touch is ai-context/08-decisions.md.
         heading: "Why a 3D model at all",
         paragraphs: [
-          "A detailer sells a finish, and you judge a finish from more than one angle. So the homepage is a scroll-driven sequence in seven acts. Each act pairs its copy with a camera pose and a material state: where the camera sits and what it points at, how bright the key light is, and how far the paint has come from freshly corrected to a cured ceramic coat. As you scroll, the car moves between them. A photo can’t do that, and it’s the reason the site has a 3D model at all. It’s also most of what makes the site feel premium.",
-          "GSAP ScrollTrigger tracks the progress and Lenis smooths the scroll. Both load in the same lazy chunk as the scene, so a visitor on the static fallback never downloads either one. Lenis only runs while the sequence is on the page, so every other route keeps native scrolling, and the render loop stops as soon as the sequence scrolls out of view.",
+          "A detailer sells a finish, and you judge a finish from more than one angle. So the homepage is a scroll-driven sequence in seven acts. Each act pairs its copy with a camera pose and a material state: where the camera sits and what it points at, how bright the key light is, and how far the paint has come from freshly corrected to a cured ceramic coat. As you scroll, the camera travels between them and rests on each act while its copy is on screen, and your cursor or finger steers the light. A photo can’t do that, and it’s the reason the site has a 3D model at all. It’s also most of what makes the site feel premium.",
+          "GSAP ScrollTrigger tracks the progress and Lenis smooths the scroll. Both load in the same lazy chunk as the scene, so a visitor on the static fallback never downloads either one. Lenis only runs while the sequence is on the page and you’re using a mouse or trackpad. Every other route, and every touch screen, keeps native scrolling, and the render loop stops as soon as the sequence scrolls out of view.",
         ],
         figure: {
           video: RIFLESSI_SCROLL_VIDEO,
           caption:
-            "The live homepage, scrolled from the first act to the last. Each act brings a new camera angle, and the light and paint finish change with it. Recorded 26 Sep 2026 in Chrome and played back at twice the scroll speed.",
+            "The live homepage, scrolled from the first act to the last. Each act brings a new camera angle, and the light and paint finish change with it. Recorded 26 Sep 2026 in Chrome and played back at twice the scroll speed. It predates the December update, so the camera doesn’t rest on each act and the light stays put.",
         },
       },
       {
@@ -143,15 +145,33 @@ const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
       {
+        // decideCapability and useStageLoadTiming in riflessiautocare's
+        // components/cinema/capability.ts; #27 and #28 changed who gets it.
         heading: "Gating at the import",
         paragraphs: [
-          "I gate the 3D scene at the dynamic import, so a device that can’t run it never downloads the chunk. Viewport size, CPU core count, device memory and a WebGL probe decide, and prefers-reduced-motion overrides all of them. Gating the render would have been easier, but it would still have shipped the payload.",
+          "I gate the 3D scene at the dynamic import, so a device that can’t run it never downloads the chunk. Reduced motion, Save-Data, fewer than four CPU cores or under 4 GB of memory, where the browser reports them, keep the static page, and so does no WebGL. I probe WebGL last, so a device already ruled out never opens a context. Screen size and touch don’t count against a device: phones and tablets get the car, and they start the download after the page has loaded and gone idle, or at once behind a short intro on a first visit. If the model fails to download or the browser drops the WebGL context, the page falls back to the static version. Gating the render would have been easier, but it would still have shipped the payload.",
         ],
       },
       {
         heading: "Keeping the shop’s address private",
         paragraphs: [
           "A preparation script strips every photo’s metadata, GPS included, and blurs any licence plate I’ve marked before the photo goes on the site. The shop runs from home and the site keeps the address private on purpose, so the GPS data in the first uploaded photo would have given it away. The script also lists every photo nobody has checked for plates yet, so a missed one shows up before it ships.",
+        ],
+      },
+      {
+        // Evidence, all in riflessiautocare: the light and the rests, #25; the
+        // car on phones and the 111 to 171 px, #27; the intro, #28; the check
+        // on a real phone and the 158 tests, #33; the 33 tests, the v1.0.0
+        // release; the Next.js patch, #24. The CLS of 0.20 and the ruled-out
+        // timed lock are in ai-context/08-decisions.md. No Lighthouse score is
+        // quoted: #27 and #28 measured the same code with different setups.
+        heading: "Since launch, December 2026",
+        paragraphs: [
+          "In December I made the homepage car something you play with. Your cursor, or your finger on a phone, steers the light, and every reflection on the paint and the plinth follows it. I rotate the baked lighting environment instead of moving a light, because a moving light means re-baking the reflections every frame, and a phone can’t afford that.",
+          "So there’s a still car to light, the camera rests on each act while its copy is on screen. I tried Lenis’s Snap plugin first and dropped it: snapping to the nearest act pulled a gentle scroll from the hero back to the top, and it ignores touch. I ruled out a timed lock as scroll-jacking. I shipped a flat stretch in the scroll-to-pose mapping around each act, plus a forward-only settle: a wheel scroll that stops within a quarter-screen of an act glides onto it. It never pulls you back, and a keyboard or scrollbar scroll lands where you sent it.",
+          "Phones and tablets got the car the same month. They fetch the model, about 1.7 MB more, after the page has loaded and gone idle, or at once behind a short intro on a first visit, and layout shift stays at 0. When I tried deciding the layout after load, the page shifted by a CLS of 0.20, so the car’s room is in the server-rendered CSS from the first paint. Turning a phone now keeps your place within a pixel, where the page used to move 111 to 171 px. The tests grew from 33 at v1.0.0 to 158 at v1.2.0.",
+          "That week I also patched Next.js from 16.3.6 to 16.5.1 for a Server Actions denial of service and an SSRF in Image Optimization. Both forms use Server Actions and next/image serves the photos. npm audit reported 0 vulnerabilities after the patch.",
+          "I’ve checked the car by eye on a real phone, Low Power Mode included, but I haven’t measured frame rate or heat, and headless Chrome can’t judge either. Riflessi has no Lighthouse gate in CI yet.",
         ],
       },
     ],
