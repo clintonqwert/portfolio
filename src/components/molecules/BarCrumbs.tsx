@@ -31,19 +31,19 @@ export function BarCrumbs({ links }: { links: NavEntry[] }) {
     <nav aria-label="Breadcrumb" data-bar-crumbs className="mt-1.5 min-w-0">
       <ol className="flex items-center gap-1.5 truncate font-display text-3xs font-medium uppercase leading-4 tracking-[0.08em] text-rail-muted">
         {trail.map((crumb, i) => {
-          const last = i === trail.length - 1;
+          const isLast = i === trail.length - 1;
           return (
             <li key={crumb.label} className="flex min-w-0 items-center gap-1.5">
-              {crumb.href && !last ? (
+              {crumb.href && !isLast ? (
                 <Link href={crumb.href} className="truncate no-underline hover:text-rail-ink">
                   {crumb.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined} className={cn("truncate", last && "text-rail-ink")}>
+                <span aria-current={isLast ? "page" : undefined} className={cn("truncate", isLast && "text-rail-ink")}>
                   {crumb.label}
                 </span>
               )}
-              {!last ? <span aria-hidden="true">/</span> : null}
+              {!isLast ? <span aria-hidden="true">/</span> : null}
             </li>
           );
         })}

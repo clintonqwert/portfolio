@@ -75,9 +75,9 @@ export function Shot({
   // A capture past TALL (height over 0.8 of its width) is a page, not a
   // view: below lg it shows through a window and pans down it, like a work
   // card.
-  const tall = !hero && image.height / image.width > TALL;
-  const frameClass = cn("shot-frame", tall && "shot-window");
-  const frameStyle = tall
+  const isTall = !hero && image.height / image.width > TALL;
+  const frameClass = cn("shot-frame", isTall && "shot-window");
+  const frameStyle = isTall
     ? ({ "--pan": panDuration(image.width, image.height) } as React.CSSProperties)
     : undefined;
   const frame = source ? (
@@ -98,7 +98,7 @@ export function Shot({
   return (
     <div className={hero ? "shot-drift" : undefined}>
       <figure className={hero ? "shot" : "shot-reveal"}>
-        {tall ? <ShotPan>{frame}</ShotPan> : frame}
+        {isTall ? <ShotPan>{frame}</ShotPan> : frame}
         <ShotCaption
           figure={figure}
           caption={caption}

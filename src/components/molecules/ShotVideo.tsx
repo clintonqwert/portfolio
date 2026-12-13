@@ -44,7 +44,7 @@ export function ShotVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const choice = useRef<"play" | "pause" | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -68,11 +68,11 @@ export function ShotVideo({
     near.observe(el);
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
+    let isInView = false;
     const update = () => {
-      if (!inView) return el.pause();
-      const wanted = choice.current === "play" || (choice.current === null && !still.matches && !savingData());
-      if (wanted) el.play().catch(() => {});
+      if (!isInView) return el.pause();
+      const shouldPlay = choice.current === "play" || (choice.current === null && !still.matches && !savingData());
+      if (shouldPlay) el.play().catch(() => {});
       else el.pause();
     };
 
@@ -83,7 +83,7 @@ export function ShotVideo({
       (entries) => {
         const entry = entries.at(-1);
         if (!entry) return;
-        inView = entry.isIntersecting;
+        isInView = entry.isIntersecting;
         update();
       },
       { root, threshold: 0.5 },
@@ -118,14 +118,14 @@ export function ShotVideo({
           loop
           playsInline
           preload="none"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
           className="block h-auto w-full"
         >
           <source src={video.src} type="video/mp4" />
         </video>
         <PlayPauseButton
-          playing={playing}
+          playing={isPlaying}
           onToggle={toggle}
           what="recording"
           className="absolute bottom-3 right-3"

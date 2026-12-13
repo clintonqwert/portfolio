@@ -90,7 +90,7 @@ function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
         }
 
         const { heading } = item;
-        const current = heading.href ? isCurrent(heading.href) : false;
+        const isHeadingCurrent = heading.href ? isCurrent(heading.href) : false;
         // my-2 separates a group from its neighbours. The margins collapse,
         // so the pages after the last group get the same 8px the groups do.
         return (
@@ -102,11 +102,11 @@ function RailList({ links, roomy }: { links: NavEntry[]; roomy: boolean }) {
               // tells them apart.
               <Link
                 href={heading.href}
-                aria-current={current ? "page" : undefined}
-                className={rowClass(current, roomy)}
+                aria-current={isHeadingCurrent ? "page" : undefined}
+                className={rowClass(isHeadingCurrent, roomy)}
               >
                 {heading.label}
-                {heading.index ? <Index value={heading.index} current={current} /> : null}
+                {heading.index ? <Index value={heading.index} current={isHeadingCurrent} /> : null}
               </Link>
             ) : (
               <span className="block px-2.5 pb-1 pt-1.5 font-display text-3xs font-medium uppercase tracking-[0.1em] text-rail-muted">

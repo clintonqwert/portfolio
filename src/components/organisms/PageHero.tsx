@@ -57,10 +57,10 @@ export function PageHero({
         <nav aria-label="Breadcrumb" className="enter hidden lg:block">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 label text-faint">
             {trail.map((crumb, i) => {
-              const last = i === trail.length - 1;
+              const isLast = i === trail.length - 1;
               return (
                 <li key={crumb.label} className="flex items-center gap-2">
-                  {crumb.href && !last ? (
+                  {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
                       className="py-1.5 text-ink no-underline underline-offset-[3px] hover:underline"
@@ -68,11 +68,11 @@ export function PageHero({
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span aria-current={last ? "page" : undefined} className="py-1.5">
+                    <span aria-current={isLast ? "page" : undefined} className="py-1.5">
                       {crumb.label}
                     </span>
                   )}
-                  {!last ? <span aria-hidden="true">/</span> : null}
+                  {!isLast ? <span aria-hidden="true">/</span> : null}
                 </li>
               );
             })}

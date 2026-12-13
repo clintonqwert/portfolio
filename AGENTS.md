@@ -24,8 +24,9 @@ material work. The repository is the technical source of truth.
   function over its size cap. `check:structure` fails a misnamed file or folder
   and any hex or colour-function value (`rgb()`, `oklch()`…) in
   `src/components`; it reads only files git would commit. List a new family
-  file in its `FAMILIES`. Old violations sit in `eslint-suppressions.json`, which only
-  shrinks: fix one, then run `npx eslint . --prune-suppressions`. Never add to
+  file in its `FAMILIES`. `eslint-suppressions.json` is empty and only
+  shrinks: if an old violation is ever recorded there, fix it, then run
+  `npx eslint . --prune-suppressions`. Never add to
   it, and never suppress a size rule (G10).
 - **Do not invent claims.** Every fact on this site is verifiable against a
   repository or a live URL. `src/lib/content/profile.ts` holds the wording rules

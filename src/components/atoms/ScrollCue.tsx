@@ -19,7 +19,7 @@ import { media } from "@/lib/design-tokens";
  * document below it).
  */
 export function ScrollCue({ target, label }: { target: string; label: string }) {
-  const [away, setAway] = useState(false);
+  const [isAway, setIsAway] = useState(false);
 
   useEffect(() => {
     const el = document.getElementById("scroll-sentinel");
@@ -34,7 +34,7 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
       const start = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY));
       observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry) setAway(!entry.isIntersecting);
+          if (entry) setIsAway(!entry.isIntersecting);
         },
         { rootMargin: `-${start}px 0px 0px 0px` },
       );
@@ -61,21 +61,21 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
           The entrance runs on this wrapper, not the link: an animation holding
           `transform` and `opacity` would stop the link's own fade-out transition. */}
       <div
-        aria-hidden={away}
+        aria-hidden={isAway}
         className="scroll-cue-dock enter"
         style={{ "--i": 5 } as React.CSSProperties}
       >
         <a
           href={`#${target}`}
           aria-label={label}
-          tabIndex={away ? -1 : undefined}
-          data-away={away}
+          tabIndex={isAway ? -1 : undefined}
+          data-away={isAway}
           onClick={(event) => {
             const el = document.getElementById(target);
             if (!el) return;
             event.preventDefault();
-            const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+            const isStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            el.scrollIntoView({ behavior: isStill ? "auto" : "smooth", block: "start" });
             history.replaceState(null, "", `#${target}`);
           }}
           className="scroll-cue no-underline"

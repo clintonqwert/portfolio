@@ -93,8 +93,8 @@ function load(img: HTMLImageElement) {
     },
     { once: true },
   );
-  const narrow = window.matchMedia(media.stacked).matches;
-  const srcset = narrow ? img.dataset.srcsetNarrow : img.dataset.srcset;
+  const isNarrow = window.matchMedia(media.stacked).matches;
+  const srcset = isNarrow ? img.dataset.srcsetNarrow : img.dataset.srcset;
   if (srcset) img.srcset = srcset;
   img.src = img.dataset.src;
   delete img.dataset.src;

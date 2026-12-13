@@ -49,7 +49,7 @@ export function MobileMenu({
   footer: ReactNode;
 }) {
   const sheet = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
   const close = () => sheet.current?.close();
@@ -79,11 +79,11 @@ export function MobileMenu({
         <button
           type="button"
           aria-haspopup="dialog"
-          aria-expanded={open}
+          aria-expanded={isOpen}
           aria-controls="site-menu"
           onClick={() => {
             sheet.current?.showModal();
-            setOpen(true);
+            setIsOpen(true);
           }}
           className={BAR_BUTTON}
         >
@@ -96,7 +96,7 @@ export function MobileMenu({
         ref={sheet}
         id="site-menu"
         aria-label="Site menu"
-        onClose={() => setOpen(false)}
+        onClose={() => setIsOpen(false)}
         // A click on any link in the sheet closes it, including the page you
         // are already on, which changes no route.
         onClick={(e) => {

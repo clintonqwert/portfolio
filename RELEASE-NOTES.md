@@ -14,6 +14,10 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **Every boolean reads as a yes-or-no question.** The sixteen recorded in
+  `eslint-suppressions.json` are renamed with an `is`, `has` or `should`
+  prefix (`open` is now `isOpen`), so the file is empty and lint enforces the
+  prefix everywhere. Only local names change; the pages are the same.
 - **Lint and `check:structure` enforce the code standard.** ESLint now fails
   an import from a higher component level, a content value imported into a
   component, a default export outside route and config files, `any`, an object
