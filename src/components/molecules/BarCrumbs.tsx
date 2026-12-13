@@ -20,8 +20,10 @@ export function BarCrumbs({ links }: { links: NavEntry[] }) {
   if (!page) return null;
   const trail: { label: string; href?: string }[] = [];
   if (page.kind === "link" && page.indent) {
-    const parent = links.slice(0, at).findLast((l) => l.kind === "heading");
-    if (parent) trail.push({ label: parent.label, href: parent.href });
+    // An unindented link closes the group above it, as it does in the rail, so
+    // the search stops there rather than reaching back to an earlier heading.
+    const above = links.slice(0, at).findLast((l) => l.kind === "heading" || !l.indent);
+    if (above?.kind === "heading") trail.push({ label: above.label, href: above.href });
   }
   trail.push({ label: page.label });
 

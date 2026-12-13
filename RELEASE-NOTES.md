@@ -14,6 +14,9 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **The phone breadcrumb groups pages as the menu does.** It could have put an
+  indented page under a heading whose group had already closed. No page was
+  affected. `check:behaviour` now compares the two on every page.
 - **Components are grouped by atomic level.** The 40 files in `src/components/`
   move from six folders into `atoms/`, `molecules/` and `organisms/`, and
   component files are named after what they export. Only paths, imports and

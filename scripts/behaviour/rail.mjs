@@ -72,7 +72,9 @@ export async function run() {
   // ── where you are, on a phone ────────────────────────────────────────────
   // The bar's second line is the breadcrumb, ending on the page the rail
   // marks; the page's own breadcrumb is hidden below lg, since the bar says
-  // it. At 1440 it is the other way round: the page's trail shows.
+  // it. At 1440 it is the other way round: the page's trail shows. Before the
+  // page comes the heading the rail nests it under, or nothing (review of
+  // #66): the bar works its parent out apart from the rail's own grouping.
   for (const path of ROUTES) {
     const r = {};
     for (const [width, height] of [[375, 800], [1440, 900]]) {
@@ -82,7 +84,12 @@ export async function run() {
         const index = marked?.querySelector("[data-index]")?.textContent ?? "";
         const pageCrumbs = document.querySelector('#top nav[aria-label="Breadcrumb"]');
         const barCrumbs = document.querySelector("header [data-bar-crumbs]");
+        // A nested page's list sits in its heading's row, after the heading.
+        const heading = marked?.closest("ul")?.closest("li")?.firstElementChild;
+        const number = heading?.querySelector("[data-index]")?.textContent ?? "";
         return {
+          railParent: heading ? heading.textContent.replace(number, "").trim() : null,
+          barParents: [...(barCrumbs?.querySelectorAll("li > :first-child:not([aria-current])") ?? [])].map((e) => e.textContent.trim()),
           page: marked ? marked.textContent.replace(index, "").trim() : null,
           bar: barCrumbs?.querySelector('[aria-current="page"]')?.textContent.trim() ?? null,
           barShown: barCrumbs !== null && barCrumbs.getBoundingClientRect().height > 0,
@@ -97,6 +104,11 @@ export async function run() {
     check(
       phone.barShown && phone.bar !== null && phone.bar === phone.page && !phone.pageShown && desk,
       `${path}: the bar's breadcrumb ends on ${phone.bar} (rail ${phone.page}); the page's own shows only on a desktop (375 ${phone.pageShown}, 1440 ${r[1440].pageShown})`,
+    );
+    const parents = phone.barParents.join(" / ");
+    check(
+      parents === (phone.railParent ?? ""),
+      `${path}: the bar puts the page under ${parents || "no heading"}, as the rail does (${phone.railParent ?? "no heading"})`,
     );
   }
 
