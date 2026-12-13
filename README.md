@@ -58,12 +58,10 @@ ProjectOS `01-Engineering/coding-standards.md`.
 ```
 src/app/              Routes. Metadata and layout only, no markup that belongs in a component.
 src/components/
-  layout/             Site chrome — rail, page hero, scroll cue, chapter bar, page close
-  home/               Homepage-specific sections
-  case-study/         Case-study-only sections — stack list, measured figures
-  roadmap/            /roadmap-only lists — items, direction, gaps
-  shared/             Cross-page fragments — chapters, tables, screenshots, JSON-LD
-  ui/                 Primitives and class recipes
+  atoms/              One element or control — buttons, icons, the scroll cue — and the class recipes
+  molecules/          A few atoms doing one job — work cards, screenshots, the wordmark
+  organisms/          A complete region of a page — the rail, heroes, chapters, lists
+    case-study/       Case-study-only regions — stack list, measured figures, budget table
 src/lib/content/      Typed async accessors. The only place facts live.
 src/lib/seo.ts        Central metadata and JSON-LD builders
 src/lib/design-tokens.ts  Mirrors the tokens in src/app/globals.css
@@ -73,6 +71,10 @@ src/lib/reader-preferences.ts  Whether the reader asked to save data
 src/lib/dates.ts, utils.ts  Date formatting; class names, slugs and reading time
 src/types/content.ts  The contract between content and presentation
 ```
+
+A component never imports from a higher level. Its file is named after what it
+exports (`WorkCard.tsx`), or after the family when it holds one (`Icons.tsx`);
+files that export no component are kebab-case.
 
 Every route is statically prerendered. There is no runtime database and no
 client-side data fetching.
@@ -137,9 +139,10 @@ work** (four cards named by the capability each proves), **How I work**,
 **Experience**, **What's next, and what's still missing** (the roadmap's stages
 and the open gaps), and **Start a conversation**, the page's one ink block.
 
-Chrome shares two small modules: `src/components/ui/icons.tsx` (the stroke
-icons and the filled marks) and `src/components/ui/recipes.ts` (the hairline control, its label
-and the transition timing), so a control is styled in one place.
+Chrome shares two small modules: `src/components/atoms/Icons.tsx` (the
+stroke icons and the filled marks) and `src/components/atoms/recipes.ts` (the
+hairline control, its label and the transition timing), so a control is styled
+in one place.
 
 A work card shows its live page through a window onto a whole-page capture
 that pans down while the card is hovered or focused, a scroll preview of the

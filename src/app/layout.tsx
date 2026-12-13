@@ -5,8 +5,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "./globals.css";
 
-import { SiteRail } from "@/components/layout/site-rail";
-import { ThemeScript } from "@/components/layout/theme-script";
+import { SiteRail } from "@/components/organisms/SiteRail";
+import { ThemeScript } from "@/components/atoms/ThemeScript";
 import { getNavLinks } from "@/lib/content/navigation";
 import { getProfileSummary } from "@/lib/content/profile";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/seo";

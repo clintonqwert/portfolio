@@ -1,16 +1,16 @@
 import Link from "next/link";
 
-import { ContactBlock } from "@/components/home/contact-block";
-import { LandingHero } from "@/components/home/landing-hero";
-import { PreviewLoader } from "@/components/home/preview-loader";
-import { WorkCard } from "@/components/home/work-card";
-import { ChapterBar } from "@/components/layout/chapter-bar";
-import { MobileProfile } from "@/components/layout/mobile-profile";
-import { DirectionList } from "@/components/roadmap/direction-list";
-import { Chapter, type ChapterRef } from "@/components/shared/chapter";
-import { JsonLd } from "@/components/shared/json-ld";
-import { TrackRecord } from "@/components/shared/track-record";
-import { EASE } from "@/components/ui/recipes";
+import { ContactBlock } from "@/components/organisms/ContactBlock";
+import { LandingHero } from "@/components/organisms/LandingHero";
+import { PreviewLoader } from "@/components/atoms/PreviewLoader";
+import { WorkCard } from "@/components/molecules/WorkCard";
+import { ChapterBar } from "@/components/organisms/ChapterBar";
+import { MobileProfile } from "@/components/organisms/MobileProfile";
+import { DirectionList } from "@/components/organisms/DirectionList";
+import { Chapter, type ChapterRef } from "@/components/organisms/Chapter";
+import { JsonLd } from "@/components/atoms/JsonLd";
+import { TrackRecord } from "@/components/organisms/TrackRecord";
+import { EASE } from "@/components/atoms/recipes";
 import { WORK_PREVIEWS } from "@/lib/content/assets";
 import {
   ROADMAP_TEASER,

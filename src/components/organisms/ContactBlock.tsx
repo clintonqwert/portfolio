@@ -1,5 +1,5 @@
-import { ResumeButton } from "@/components/layout/resume-button";
-import { EASE } from "@/components/ui/recipes";
+import { ResumeButton } from "@/components/atoms/ResumeButton";
+import { EASE } from "@/components/atoms/recipes";
 
 /**
  * The landing's last screen: what the reader needs to start a conversation.

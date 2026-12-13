@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-import { ChapterBar } from "@/components/layout/chapter-bar";
-import { PageClose } from "@/components/layout/page-close";
-import { JsonLd } from "@/components/shared/json-ld";
-import { PageHero } from "@/components/layout/page-hero";
-import { PassageChapters, passageRefs } from "@/components/shared/passage-chapters";
+import { ChapterBar } from "@/components/organisms/ChapterBar";
+import { PageClose } from "@/components/organisms/PageClose";
+import { JsonLd } from "@/components/atoms/JsonLd";
+import { PageHero } from "@/components/organisms/PageHero";
+import { PassageChapters, passageRefs } from "@/components/organisms/PassageChapters";
 import { PROJECT_OS_LEDE, PROJECT_OS_RAIL, getProjectOsPassages } from "@/lib/content/experience";
 import { getPagePosition } from "@/lib/content/navigation";
 import { CONTACT, CONTACT_HREF, RESUME } from "@/lib/content/profile";

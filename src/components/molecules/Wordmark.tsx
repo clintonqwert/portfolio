@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { BrandMark } from "@/components/ui/brand-mark";
+import { BrandMark } from "@/components/atoms/BrandMark";
 import { cn } from "@/lib/utils";
 
 const SIZE = {

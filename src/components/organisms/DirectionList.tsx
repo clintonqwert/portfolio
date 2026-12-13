@@ -1,4 +1,4 @@
-import { StatusMark } from "@/components/shared/status-mark";
+import { StatusMark } from "@/components/atoms/StatusMark";
 import type { DirectionStage } from "@/types/content";
 
 const LINK =

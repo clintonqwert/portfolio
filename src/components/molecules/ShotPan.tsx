@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { PlayPauseButton } from "@/components/shared/play-pause-button";
+import { PlayPauseButton } from "@/components/atoms/PlayPauseButton";
 import { media } from "@/lib/design-tokens";
 import { savingData } from "@/lib/reader-preferences";
 

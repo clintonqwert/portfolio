@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ResumeButton } from "@/components/layout/resume-button";
+import { ResumeButton } from "@/components/atoms/ResumeButton";
 import { cn } from "@/lib/utils";
 import type { PageLink } from "@/types/content";
 

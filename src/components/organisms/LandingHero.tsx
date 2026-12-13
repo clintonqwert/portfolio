@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-import { SkillMarquee } from "@/components/home/skill-marquee";
-import { ResumeButton } from "@/components/layout/resume-button";
-import { ScrollCue } from "@/components/layout/scroll-cue";
+import { SkillMarquee } from "@/components/organisms/SkillMarquee";
+import { ResumeButton } from "@/components/atoms/ResumeButton";
+import { ScrollCue } from "@/components/atoms/ScrollCue";
 import type { ProofPoint } from "@/types/content";
-import { EASE } from "@/components/ui/recipes";
+import { EASE } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 
 /**

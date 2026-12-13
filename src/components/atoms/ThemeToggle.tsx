@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-import { Icon } from "@/components/ui/icons";
-import { RING_CONTROL } from "@/components/ui/recipes";
+import { Icon } from "@/components/atoms/Icons";
+import { RING_CONTROL } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 
 type Theme = "light" | "dark";

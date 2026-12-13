@@ -1,4 +1,4 @@
-import { EASE } from "@/components/ui/recipes";
+import { EASE } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 
 /**

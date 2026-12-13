@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { ShotCaption } from "@/components/shared/shot-caption";
-import { ShotPan } from "@/components/shared/shot-pan";
+import { ShotCaption } from "@/components/molecules/ShotCaption";
+import { ShotPan } from "@/components/molecules/ShotPan";
 import { media } from "@/lib/design-tokens";
 import { panDuration } from "@/lib/pan";
 import { cn } from "@/lib/utils";

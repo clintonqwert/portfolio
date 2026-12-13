@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ScrollCue } from "@/components/layout/scroll-cue";
+import { ScrollCue } from "@/components/atoms/ScrollCue";
 import { cn } from "@/lib/utils";
 
 /** One cell of the title block. */

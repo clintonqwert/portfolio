@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { EASE } from "@/components/ui/recipes";
+import { EASE } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 import type { NavEntry, NavHeading, NavLink } from "@/types/content";
 

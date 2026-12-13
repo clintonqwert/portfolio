@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-import { ChapterBar } from "@/components/layout/chapter-bar";
-import { PageClose } from "@/components/layout/page-close";
-import { JsonLd } from "@/components/shared/json-ld";
-import { PageHero } from "@/components/layout/page-hero";
-import { PassageChapters, passageRefs } from "@/components/shared/passage-chapters";
-import { HERO_SIZES, Shot } from "@/components/shared/shot";
+import { ChapterBar } from "@/components/organisms/ChapterBar";
+import { PageClose } from "@/components/organisms/PageClose";
+import { JsonLd } from "@/components/atoms/JsonLd";
+import { PageHero } from "@/components/organisms/PageHero";
+import { PassageChapters, passageRefs } from "@/components/organisms/PassageChapters";
+import { HERO_SIZES, Shot } from "@/components/molecules/Shot";
 import { AUTOSYNC_IMAGE } from "@/lib/content/assets";
 import { AUTOTRADER_LEDE, AUTOTRADER_RAIL, getAutoTraderPassages } from "@/lib/content/experience";
 import { getPagePosition } from "@/lib/content/navigation";
