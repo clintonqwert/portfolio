@@ -21,11 +21,12 @@ npm run dev
 | Script | Does |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` | Claims, token, logo and contrast checks, then production build |
+| `npm run build` | Claims, structure, token, logo and contrast checks, then production build |
 | `npm run start` | Serves the production build on port 3000 |
 | `npm run typecheck` | `next typegen` then `tsc --noEmit` |
-| `npm run lint` | ESLint, `next/core-web-vitals` + TypeScript |
+| `npm run lint` | ESLint, `next/core-web-vitals` + TypeScript, plus the code standard: levels, content imports, named exports, size, `any`, naming |
 | `npm run check:claims` | Scans every `.ts` and `.tsx` file under `src/` for retired claims |
+| `npm run check:structure` | File and folder names follow the standard, and no component holds a hex or colour-function value; runs inside `build` |
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
 | `npm run check:contrast` | WCAG 2.2 AA on both palettes, plus opacity modifiers |
 | `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, ten viewports (three at a 20px default font); needs a server |
@@ -74,7 +75,8 @@ src/types/content.ts  The contract between content and presentation
 
 A component never imports from a higher level. Its file is named after what it
 exports (`WorkCard.tsx`), or after the family when it holds one (`Icons.tsx`);
-files that export no component are kebab-case.
+files that export no component are kebab-case. `npm run check:structure`
+enforces the names, and ESLint the levels.
 
 Every route is statically prerendered. There is no runtime database and no
 client-side data fetching.
@@ -339,9 +341,9 @@ reports to Lighthouse CI's temporary public storage.
 the Node version in `.nvmrc`:
 
 1. `npm ci`
-2. `check:claims` and `check:contrast`
+2. `check:claims`, `check:contrast` and `check:structure`
 3. lint and typecheck
-4. the production build, which also runs `check:tokens` and `check:logos`
+4. the production build, which also runs `check:structure`, `check:tokens` and `check:logos`
 5. `check:overflow` and `check:behaviour` against that build
 6. the Lighthouse budgets, desktop then mobile
 

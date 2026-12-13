@@ -18,6 +18,9 @@ docs/
 # Where an agent session left off. Local scratch, never committed.
 HANDOFF.md
 
+# The Understand-Anything knowledge graph (ProjectOS 03-AI/impact-map.md). Generated, local only.
+.ua/
+
 # macOS
 .DS_Store
 **/.DS_Store

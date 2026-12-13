@@ -14,6 +14,16 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **Lint and `check:structure` enforce the code standard.** ESLint now fails
+  an import from a higher component level, a content value imported into a
+  component, a default export outside route and config files, `any`, an object
+  `type`, a component file over 200 lines and a function over 40 lines in a
+  `.ts` module. The new `check:structure` fails a misnamed file or folder and
+  a hex or colour-function value inside a component, reading only the files
+  git would commit; the build and CI run it. Two `globals.css` comments that
+  contradicted the palette are corrected. Sixteen booleans
+  without an `is`, `has`, `can` or `should` prefix are recorded in
+  `eslint-suppressions.json`, which only shrinks. The pages are the same.
 - **ESLint 10.** Version 9 is no longer supported. The same 86 rules are
   active, and nothing in the code had to change. Three plugins that
   `eslint-config-next` brings don't list ESLint 10 yet, so npm warns about them
