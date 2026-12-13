@@ -14,6 +14,13 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **The AI page's figures and tools are current.** `/standard` counts 59
+  documents and 4,088 lines, and says they are in a private repository. It
+  now covers how releases are tagged and published, links this site's, and
+  says one rules file serves Codex and Claude Code. The landing's AI card no
+  longer lists Gemini CLI, which nothing in the repositories backs.
+  - In every page's facts box, a link's arrow stays with its last word instead
+    of wrapping onto a line by itself.
 - **The roadmap is current to December 2026.** Shipped now holds Riflessi's
   homepage intro, its accessibility fixes and its interactive car, in place of
   three September items past the 60-day rule. Drive reads "In development ·

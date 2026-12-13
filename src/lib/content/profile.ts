@@ -81,6 +81,7 @@ export const CONTACT_HREF = {
 export const REPO = {
   driftpilot: `${CONTACT.github}/driftpilot-site`,
   riflessi: `${CONTACT.github}/riflessiautocare`,
+  portfolio: `${CONTACT.github}/portfolio`,
 } as const;
 
 /**
@@ -90,6 +91,7 @@ export const REPO = {
 export const REPO_HREF = {
   driftpilot: `https://${REPO.driftpilot}`,
   riflessi: `https://${REPO.riflessi}`,
+  portfolio: `https://${REPO.portfolio}`,
 } as const;
 
 /**

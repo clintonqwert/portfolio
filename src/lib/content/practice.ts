@@ -6,7 +6,7 @@ import type { Principle, Role, StackGroup } from "@/types/content";
 export const HISTORY_LEDE =
   "Where I’ve worked since 2016, the tools I’ve used, and the principles I hold my work to.";
 
-/** How I work — the six principles in the practice grid. */
+/** How I work — the seven principles in the practice grid. */
 export async function getPrinciples(): Promise<Principle[]> {
   return [
     {
