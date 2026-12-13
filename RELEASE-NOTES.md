@@ -14,6 +14,10 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **Repository maintenance.** Dependabot now opens routine updates weekly, at
+  most five at a time, with `next` and `eslint-config-next` in one pull
+  request. `engines` pins Node to 22.x, so Vercel runs the version CI tests.
+  `checkout` moves to v7 and `setup-node` to v6, and `@types/node` to 22.
 - **Development tools: no known advisories.** `npm audit` went from 33 (1
   critical, 14 high) to 0. `@lhci/cli` moves from 0.14 to 0.17, which brings
   Lighthouse 13, and the rest are lockfile updates. Nothing that ships with the

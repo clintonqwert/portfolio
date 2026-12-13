@@ -15,6 +15,9 @@ docs/
 # Agent scratch space. Currently holds an uploaded resume PDF with a phone number.
 .devswarm-temp/
 
+# Where an agent session left off. Local scratch, never committed.
+HANDOFF.md
+
 # macOS
 .DS_Store
 **/.DS_Store
