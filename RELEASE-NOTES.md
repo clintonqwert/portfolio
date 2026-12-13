@@ -14,6 +14,10 @@ shipped them, newest first.
 
 ## Unreleased
 
+- **ESLint 10.** Version 9 is no longer supported. The same 86 rules are
+  active, and nothing in the code had to change. Three plugins that
+  `eslint-config-next` brings don't list ESLint 10 yet, so npm warns about them
+  on install; each of their rules that reports was tried on code that breaks it.
 - **The phone breadcrumb groups pages as the menu does.** It could have put an
   indented page under a heading whose group had already closed. No page was
   affected. `check:behaviour` now compares the two on every page.
