@@ -14,6 +14,12 @@ shipped them, newest first.
 
 ## Unreleased
 
+Nothing yet.
+
+## v2.0.1 — 2026-12-12
+
+A patch: the Next.js security upgrade (#47).
+
 - **Security: Next.js 16.2.7 to 16.5.1,** with `eslint-config-next` to match.
   `npm audit --omit=dev` went from 1 critical and 3 high (`next`, `postcss`,
   `sharp`, `source-map-js`) to 0 vulnerabilities. The critical advisories
