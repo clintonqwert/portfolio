@@ -14,7 +14,13 @@ shipped them, newest first.
 
 ## Unreleased
 
-Nothing yet.
+- **Security: Next.js 16.2.7 to 16.5.1,** with `eslint-config-next` to match.
+  `npm audit --omit=dev` went from 1 critical and 3 high (`next`, `postcss`,
+  `sharp`, `source-map-js`) to 0 vulnerabilities. The critical advisories
+  include remote code execution in `next/og`, which draws the share image, and
+  in the Image Optimization API. Nothing on the site changes: the share image
+  is byte-identical, and the pages load about 10 kB less script. Advisories in
+  the development tools remain, and are handled separately.
 
 ## v2.0.0 — 2026-12-06
 
