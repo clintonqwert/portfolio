@@ -15,8 +15,17 @@ material work. The repository is the technical source of truth.
   Never import from a higher level, and when two levels fit, choose the lower.
   Component files are PascalCase, named after the export. A file that holds a
   family, meaning an icon set or components only used together, is named after
-  the family (`Icons.tsx`). Other modules are kebab-case. The tests for each
-  level are in ProjectOS `02-Architecture/frontend.md`.
+  the family (`Icons.tsx`). Hook files are camelCase (`useThing.ts`); other
+  modules and folders are kebab-case. The tests for each level are in ProjectOS
+  `02-Architecture/frontend.md`.
+- **Lint enforces the code standard; `check:structure` enforces file names.**
+  ESLint fails an upward import, a content value in a component, a default
+  export outside route and config files, `any`, an object `type`, and a file or
+  function over its size cap. `check:structure` fails a misnamed file or folder
+  and any hex colour in `src/components`; list a new family file in its
+  `FAMILIES`. Old violations sit in `eslint-suppressions.json`, which only
+  shrinks: fix one, then run `npx eslint . --prune-suppressions`. Never add to
+  it, and never suppress a size rule (G10).
 - **Do not invent claims.** Every fact on this site is verifiable against a
   repository or a live URL. `src/lib/content/profile.ts` holds the wording rules
   that are easy to get wrong — read them before editing prose.

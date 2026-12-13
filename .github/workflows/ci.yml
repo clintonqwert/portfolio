@@ -33,6 +33,9 @@ jobs:
       - name: Contrast (WCAG AA)
         run: npm run check:contrast
 
+      - name: File names and raw colours
+        run: npm run check:structure
+
       - name: Lint
         run: npm run lint
 

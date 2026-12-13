@@ -8,11 +8,12 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:behaviour": "node scripts/check-behaviour.mjs",
-    "build": "npm run check:claims && npm run check:tokens && npm run check:logos && npm run check:contrast && next build",
+    "build": "npm run check:claims && npm run check:structure && npm run check:tokens && npm run check:logos && npm run check:contrast && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "check:tokens": "node scripts/check-tokens.mjs",
+    "check:structure": "node scripts/check-structure.mjs",
     "gen:logos": "node scripts/generate-logos.mjs",
     "check:logos": "node scripts/check-logos.mjs"
   },
