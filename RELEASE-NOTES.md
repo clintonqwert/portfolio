@@ -14,6 +14,13 @@ shipped them, newest first.
 
 ## Unreleased
 
+Nothing yet.
+
+## v2.1.0 — 2026-12-12
+
+A minor: new content. The case studies (#51), the roadmap (#52) and the AI
+page (#53) describe the projects as of December 2026.
+
 - **The AI page's figures and tools are current.** `/standard` counts 59
   documents and 4,088 lines, and says they are in a private repository. It
   now covers how releases are tagged and published, links this site's, and
