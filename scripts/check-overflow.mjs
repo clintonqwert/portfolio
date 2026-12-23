@@ -123,10 +123,10 @@ try {
           // pans down on hover. The page running past the window is the
           // design, the image is one element with alt text, and the card is
           // still measured: this only exempts the window itself.
-          el.classList.contains("work-shot-frame") ||
+          el.classList.contains("work-shot") ||
           // A case study's tall capture, below lg with a pan available, is
           // the same kind of window, with a Pause button (Shot, ShotPan).
-          el.classList.contains("shot-window") ||
+          el.classList.contains("shot__window") ||
           // An ellipsis is a signpost, not a loss — the reader can see that
           // something was shortened, which is the whole difference. Both the
           // single-line (`truncate`) and multi-line (`line-clamp-N`) forms

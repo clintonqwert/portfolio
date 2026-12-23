@@ -1,0 +1,96 @@
+@layer components {
+  .availability {
+    display: flex;
+    flex-direction: column;
+    gap: --spacing(1.5);
+  }
+
+  .availability--start {
+    align-items: flex-start;
+  }
+
+  /* The phone profile: centred until it sits beside the portrait. */
+  .availability--center-until-md {
+    align-items: center;
+    text-align: center;
+
+    @variant md {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .availability__status {
+    display: inline-flex;
+    align-items: center;
+    gap: --spacing(2);
+    padding: --spacing(1) --spacing(2);
+    color: var(--color-rail-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-3xs);
+    line-height: 1;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    box-shadow: inset 0 0 0 1px var(--color-rail-line);
+  }
+
+  /*
+    The availability dot: the accent, with a halo, and a ring that breathes
+    out from it three times on arrival, so "open to work" reads as live
+    (owner, 2026-12-05). The accent here is a signal, not decoration, which is the
+    job PRODUCT.md gives it. Under reduced motion the ring is not drawn and
+    the halo alone remains.
+  */
+  .availability__dot {
+    position: relative;
+    flex-shrink: 0;
+    width: --spacing(1.75);
+    height: --spacing(1.75);
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-accent) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .availability__dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: var(--color-accent);
+      /* Three breaths, then still: anything that moves on its own for
+         more than five seconds needs a way to stop it (WCAG 2.2.2), and
+         a dot that settles needs none. */
+      animation: status-glow 2.4s var(--ease-out-quart) 3 both;
+    }
+  }
+
+  @keyframes status-glow {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(3.2);
+    }
+  }
+
+  .availability__line {
+    display: flex;
+    align-items: center;
+    gap: --spacing(2.5);
+  }
+
+  .availability__divider {
+    width: 1px;
+    height: --spacing(3.5);
+    background-color: var(--color-rail-line);
+  }
+
+  .availability__roles {
+    color: var(--color-rail-muted);
+    text-wrap: pretty;
+  }
+}

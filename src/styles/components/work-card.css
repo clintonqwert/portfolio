@@ -1,0 +1,198 @@
+/*
+  A featured project. The call to action is the card's one link, stretched over
+  the whole card (its ::after). Hover and :active reach the card from anything
+  inside it, the Pause button above the link included, so they light the whole
+  card and not only the link.
+*/
+@layer components {
+  .work-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--color-line);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+
+    @variant hover {
+      border-color: var(--color-fg);
+    }
+
+    &:focus-within,
+    &:active {
+      border-color: var(--color-fg);
+    }
+  }
+
+  /* A recording's button sits above the stretched link. */
+  .work-card__media {
+    position: relative;
+    z-index: 10;
+  }
+
+  .work-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: --spacing(5);
+
+    @variant lg {
+      padding: --spacing(6);
+    }
+  }
+
+  .work-card__capability {
+    color: var(--color-faint);
+  }
+
+  .work-card__title {
+    margin-top: --spacing(3);
+    color: var(--color-fg);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+
+  .work-card__text {
+    margin-top: --spacing(3);
+    color: var(--color-muted);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+  }
+
+  .work-card__stack {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: --spacing(3);
+    row-gap: --spacing(1);
+    margin-top: --spacing(4);
+    color: var(--color-faint);
+  }
+
+  .work-card__cta {
+    display: flex;
+    align-items: center;
+    gap: --spacing(2);
+    margin-top: auto;
+    padding-top: --spacing(6);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    text-decoration-line: none;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .work-card__arrow {
+    display: inline-block;
+    transition-property: transform, translate, scale, rotate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+  }
+
+  .work-card {
+    @variant hover {
+      .work-card__cta {
+        color: var(--color-accent);
+      }
+
+      .work-card__arrow {
+        translate: --spacing(0.5);
+      }
+    }
+
+    &:active {
+      .work-card__cta {
+        color: var(--color-accent);
+      }
+
+      .work-card__arrow {
+        translate: --spacing(0.5);
+      }
+    }
+  }
+
+  /*
+    Hovered or keyboard-focused: the screenshot pans down the whole page at a
+    steady pace (--pan, set per image from its length), after a short pause so a
+    pointer crossing the page does not set every card off. Hover-capable
+    pointers only, from lg; below it the pan plays on its own (work-shot.css).
+  */
+  @media (width >= theme(--breakpoint-lg)) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .work-card:hover .work-shot__image,
+    .work-card:focus-within .work-shot__image {
+      transform: translateY(calc(-100% + 100cqh));
+      transition: transform var(--pan, 4s) cubic-bezier(0.45, 0.05, 0.55, 0.95) 160ms;
+    }
+  }
+
+  /* The AI card's picture, 16:9 like the screenshots beside it, but not their
+     clipping frame: if the roles ever need more height than the ratio gives,
+     the panel grows rather than cutting a role off unseen. Rows are sized to
+     fit the ratio at the narrowest two-up card (~334px wide, 188px tall), which
+     check:behaviour holds: with 6px of row padding the panel was 208px there,
+     20px taller than its row. */
+  .work-card__roles {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: var(--aspect-video);
+    padding: --spacing(2) --spacing(5);
+    background-color: var(--color-overlay);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+
+    @variant lg {
+      padding-inline: --spacing(6);
+    }
+  }
+
+  .work-card__role-list {
+    border-block-width: 1px;
+    border-color: var(--color-line);
+  }
+
+  .work-card__role {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: --spacing(4);
+    padding-block: --spacing(1);
+
+    &:not(:last-child) {
+      border-bottom-width: 1px;
+      border-color: var(--color-line);
+    }
+  }
+
+  .work-card__role-term {
+    display: flex;
+    align-items: center;
+    gap: --spacing(2);
+    color: var(--color-fg);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+
+  .work-card__role-writes {
+    padding: --spacing(0.5) --spacing(1.5);
+    line-height: 1;
+  }
+
+  .work-card__role-returns {
+    color: var(--color-muted);
+    text-align: right;
+  }
+
+  .work-card__roles-note {
+    margin-top: --spacing(1.5);
+    color: var(--color-faint);
+  }
+}

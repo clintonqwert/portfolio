@@ -67,8 +67,8 @@
       container-type: size;
     }
 
-    .hero-fit .hero-media .shot-drift,
-    .hero-fit .hero-media .shot {
+    .hero-fit .hero-media .shot__drift,
+    .hero-fit .hero-media .shot__unveil {
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -84,8 +84,7 @@
       overflow: hidden;
     }
 
-    /* max-height, not height: the image carries h-auto, a utility, which
-       outranks this layer. Capped at the frame, cover crops it from the top. */
+    /* Capped at the frame, cover crops it from the top. */
     .hero-fit .hero-media .shot-frame img {
       max-height: 100%;
       object-fit: cover;
@@ -93,7 +92,7 @@
     }
 
     @container (height < 8rem) {
-      .hero-fit .hero-media .shot-drift {
+      .hero-fit .hero-media .shot__drift {
         display: none;
       }
     }
@@ -129,7 +128,7 @@
       grid-column: 1 / -1;
     }
 
-    .hero-fit .hero-media .shot {
+    .hero-fit .hero-media .shot__unveil {
       justify-content: center;
     }
 
@@ -139,7 +138,7 @@
       aspect-ratio: 1 / 1;
     }
 
-    /* min-height fills the square (the image's own h-auto would leave a
+    /* min-height fills the square (the image's own auto height would leave a
        16:9 strip in it); cover crops the page to it from the top. */
     .hero-fit .hero-media .shot-frame img {
       min-height: 100%;
@@ -306,71 +305,6 @@
     }
     to {
       transform: scaleY(1);
-    }
-  }
-
-  /*
-    A screenshot on a secondary page. The frame is a hairline that firms to
-    ink when the shot links to the live site, the same answer a work card
-    gives. The image drifts a little slower than the page as the hero leaves,
-    which is the whole of the parallax: a few dozen pixels, on the frame
-    rather than the image, so nothing is ever cropped to make room for it.
-  */
-  .shot-frame {
-    display: block;
-    border: var(--surface-border) solid var(--color-line);
-    background-color: var(--color-overlay);
-    transition: border-color var(--duration-fast) var(--ease-out-quart);
-  }
-
-  a.shot-frame:hover,
-  a.shot-frame:focus-visible {
-    border-color: var(--color-line-strong);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .shot {
-      animation: unveil var(--duration-slow) var(--ease-out-quart) 120ms both;
-    }
-
-    /* A figure further down opens as it rises into view, by the same
-       almost-shown unveil: it is never clipped to nothing, so a reader who
-       arrives by anchor link or with the timeline unsupported still sees it. */
-    @supports (animation-timeline: view()) {
-      .shot-reveal {
-        animation: unveil linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 60%;
-      }
-    }
-
-    @supports (animation-timeline: view()) {
-      .shot-drift {
-        animation: drift linear both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 100%;
-      }
-    }
-  }
-
-  /* Starts almost fully shown: the shot is often the largest paint on the
-     page, and an image clipped to nothing would hold that measurement back. */
-  /* The clip only. It used to fade up from 60% too, and a figure below the
-     fold sits at its first keyframe until it scrolls in, so its caption was
-     below contrast whenever it was not yet on screen: Lighthouse flagged the
-     caption on /work/riflessi at 2.5:1. The same fix .rise had (styles/shared/motion.css). */
-  @keyframes unveil {
-    from {
-      clip-path: inset(0 0 6% 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
-  }
-
-  @keyframes drift {
-    to {
-      transform: translateY(-40px);
     }
   }
 

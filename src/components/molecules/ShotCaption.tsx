@@ -25,21 +25,18 @@ export function ShotCaption({
 }) {
   return (
     <figcaption
-      className={cn(
-        "mt-2.5 flex gap-x-4 gap-y-1 meta text-faint",
-        caption ? "flex-col sm:flex-row sm:items-baseline" : "items-baseline",
-      )}
+      className={cn("meta shot-caption", caption && "shot-caption--with-text")}
     >
-      <span className="label shrink-0">Fig. {figure}</span>
+      <span className="label shot-caption__figure">Fig. {figure}</span>
       {caption ? (
-        <span className="max-w-[60ch] font-body text-sm leading-snug text-muted">{caption}</span>
+        <span className="shot-caption__text">{caption}</span>
       ) : null}
       {source ? (
-        <span className={cn("min-w-0", caption ? "sm:ml-auto sm:shrink-0" : "")}>
+        <span className="shot-caption__source">
           {shouldLinkSource ? (
             <a
               href={source.href}
-              className="py-2 underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2"
+              className="shot-caption__link"
             >
               {source.label}
             </a>
@@ -48,7 +45,7 @@ export function ShotCaption({
           )}
         </span>
       ) : null}
-      {isPending ? <span className="shrink-0">Screenshot pending</span> : null}
+      {isPending ? <span className="shot-caption__pending">Screenshot pending</span> : null}
     </figcaption>
   );
 }

@@ -37,7 +37,7 @@ export async function run() {
   for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 1080]]) {
     const page = await open("/", { width, height });
     const box = await page.evaluate(() => {
-      const r = document.querySelector(".rail .portrait")?.getBoundingClientRect();
+      const r = document.querySelector(".rail .profile-card__portrait")?.getBoundingClientRect();
       return r ? [Math.round(r.width), Math.round(r.height)] : null;
     });
     check(box !== null && box[0] === box[1], `${width}x${height}: the rail's portrait is square (${box?.join("x")})`);

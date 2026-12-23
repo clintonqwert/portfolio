@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { cn } from "@/lib/utils";
 import type { NavEntry } from "@/types/content";
 
 /**
@@ -28,18 +27,18 @@ export function BarCrumbs({ links }: { links: NavEntry[] }) {
   trail.push({ label: page.label });
 
   return (
-    <nav aria-label="Breadcrumb" data-bar-crumbs className="mt-1.5 min-w-0">
-      <ol className="flex items-center gap-1.5 truncate font-display text-3xs font-medium uppercase leading-4 tracking-[0.08em] text-rail-muted">
+    <nav aria-label="Breadcrumb" data-bar-crumbs className="bar-crumbs">
+      <ol className="bar-crumbs__list">
         {trail.map((crumb, i) => {
           const isLast = i === trail.length - 1;
           return (
-            <li key={crumb.label} className="flex min-w-0 items-center gap-1.5">
+            <li key={crumb.label} className="bar-crumbs__item">
               {crumb.href && !isLast ? (
-                <Link href={crumb.href} className="truncate no-underline hover:text-rail-ink">
+                <Link href={crumb.href} className="bar-crumbs__crumb bar-crumbs__link">
                   {crumb.label}
                 </Link>
               ) : (
-                <span aria-current={isLast ? "page" : undefined} className={cn("truncate", isLast && "text-rail-ink")}>
+                <span aria-current={isLast ? "page" : undefined} className="bar-crumbs__crumb">
                   {crumb.label}
                 </span>
               )}

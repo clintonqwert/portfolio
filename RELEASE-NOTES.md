@@ -30,6 +30,11 @@ shipped them, newest first.
   `tone="on-ink"` on `ResumeButton` and `size="sm"` on `Icon`. Pressed controls
   now look like their hover, including on touch screens. The pages otherwise
   look the same.
+- **Molecules use named classes.** The screenshot frame and its reveal are
+  shared, since the screenshot and the recording both use them. Pressing a work
+  card, a screenshot frame, or a caption or breadcrumb link now looks like its
+  hover. A tapped screenshot frame no longer keeps its firmer border after the
+  tap, on screens without hover. The pages otherwise look the same.
 
 ## v2.2.0 — 2026-12-13
 

@@ -177,12 +177,12 @@ export async function run() {
   ]) {
     const page = await open("/autotrader", { width: 390, height: 844, reduced, saveData, script });
     const found = await page.evaluate(() => {
-      const f = document.querySelector(".shot-window");
+      const f = document.querySelector(".shot__window");
       if (f) window.scrollTo(0, window.scrollY + f.getBoundingClientRect().top - 150);
       return f !== null;
     });
     if (!found) {
-      check(false, `/autotrader at 390px${label}: the tall capture (.shot-window) is missing`);
+      check(false, `/autotrader at 390px${label}: the tall capture (.shot__window) is missing`);
       await page.close();
       continue;
     }
@@ -193,7 +193,7 @@ export async function run() {
       : await page.evaluate(() => document.querySelector('button[aria-label$="the scroll"]') !== null);
     if (saveData) await becomes(page, () => document.querySelector('[data-pan="off"]') !== null);
     const ratio = await page.evaluate(() => {
-      const frame = document.querySelector(".shot-window").getBoundingClientRect();
+      const frame = document.querySelector(".shot__window").getBoundingClientRect();
       return Math.round((frame.width / frame.height) * 100) / 100;
     });
     const wantPause = script && windowed;
@@ -210,7 +210,7 @@ export async function run() {
   {
     const page = await open(STUDY, { width: 1440, height: 900, reduced: true });
     const moving = await page.evaluate(() =>
-      [".scroll-cue__drop", ".rise", ".enter", ".shot", ".hero-word"]
+      [".scroll-cue__drop", ".rise", ".enter", ".shot__unveil", ".hero-word"]
         .map((sel) => [sel, document.querySelector(sel)])
         .filter(([, el]) => el && getComputedStyle(el).animationName !== "none")
         .map(([sel]) => sel),

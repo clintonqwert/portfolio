@@ -3,13 +3,6 @@ import Link from "next/link";
 import { BrandMark } from "@/components/atoms/BrandMark";
 import { cn } from "@/lib/utils";
 
-const TEXT = {
-  /** The phone and tablet bar, and the menu's bar. */
-  bar: "text-sm leading-[15px]",
-  /** The head of the desktop rail. */
-  rail: "text-base leading-[18px]",
-} as const;
-
 /**
  * The CR mark and the name beside it, the name on two lines (given names,
  * then the surname and its full stop), so the mark stands as tall as the
@@ -20,6 +13,9 @@ const TEXT = {
  * edge (owner, 2026-12-05): the bar's breadcrumb, which sets its own space
  * above it, so a page without one leaves no gap. It is outside the link,
  * since it holds links of its own.
+ *
+ * `size`: "bar" in the phone and tablet bar and the menu's bar; "rail" at the
+ * head of the desktop rail.
  */
 export function Wordmark({
   name,
@@ -28,8 +24,9 @@ export function Wordmark({
   className,
 }: {
   name: string;
-  size: keyof typeof TEXT;
+  size: "bar" | "rail";
   below?: React.ReactNode;
+  /** Placement only, such as `mb-4`. */
   className?: string;
 }) {
   // Given names, then the surname; a one-word name is the second line alone.
@@ -37,17 +34,12 @@ export function Wordmark({
   const first = split > 0 ? name.slice(0, split) : null;
   const last = split > 0 ? name.slice(split + 1) : name;
   return (
-    <div className={cn("min-w-0", className)}>
-      <Link href="/" className="flex items-center gap-3 no-underline">
+    <div className={cn("wordmark", `wordmark--${size}`, className)}>
+      <Link href="/" className="wordmark__link">
         <BrandMark size={size} />
-        <span
-          className={cn(
-            "min-w-0 font-display font-semibold uppercase tracking-[0.04em] text-rail-ink",
-            TEXT[size],
-          )}
-        >
-          {first ? <span className="block">{first}</span> : null}
-          <span className="block">
+        <span className="wordmark__name">
+          {first ? <span className="wordmark__line">{first}</span> : null}
+          <span className="wordmark__line">
             {last}
             <span aria-hidden="true">.</span>
           </span>

@@ -1,0 +1,37 @@
+@layer components {
+  .wordmark {
+    min-width: 0;
+  }
+
+  .wordmark__link {
+    display: flex;
+    align-items: center;
+    gap: --spacing(3);
+    text-decoration-line: none;
+  }
+
+  .wordmark__name {
+    min-width: 0;
+    color: var(--color-rail-ink);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Each leading is half the mark's height, so its two lines stand as tall as
+     the mark. */
+  .wordmark--bar .wordmark__name {
+    font-size: var(--text-sm);
+    line-height: 15px;
+  }
+
+  .wordmark--rail .wordmark__name {
+    font-size: var(--text-base);
+    line-height: 18px;
+  }
+
+  .wordmark__line {
+    display: block;
+  }
+}

@@ -1,6 +1,6 @@
 /*
-  Surfaces that several components share. A surface owns what it is drawn with,
-  a fill or a ring, and the text colour that reads on it, as one pair.
+  Surfaces that several components share: what each is drawn with, a fill, a ring
+  or a frame, and the text colour that reads on it where it sets one.
 */
 @layer components {
   /*
@@ -38,5 +38,33 @@
     &:active {
       box-shadow: inset 0 0 0 1px var(--color-rail-ink);
     }
+  }
+
+  /*
+    The frame around a screenshot or a recording. A hairline that firms when the
+    shot links to the live site, the same answer a work card gives.
+  */
+  .shot-frame {
+    display: block;
+    border: var(--surface-border) solid var(--color-line);
+    background-color: var(--color-overlay);
+    transition: border-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  a.shot-frame {
+    @variant hover {
+      border-color: var(--color-line-strong);
+    }
+
+    &:focus-visible,
+    &:active {
+      border-color: var(--color-line-strong);
+    }
+  }
+
+  .shot-frame__media {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }

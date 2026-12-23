@@ -21,7 +21,7 @@ export function PreviewLoader() {
     if (!scope) return;
 
     const canPan = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-    // The phone pan (ShotPan, and work-shot-pan in globals.css): below lg,
+    // The phone pan (ShotPan, and work-shot-pan in shared/motion.css): below lg,
     // with motion allowed. The same conditions as the CSS that runs it, so no
     // page is fetched that will not pan.
     const stackedPan = window.matchMedia(`${media.stacked} and (prefers-reduced-motion: no-preference)`);
@@ -52,7 +52,7 @@ export function PreviewLoader() {
 function onIntent(scope: HTMLElement): () => void {
   const handle = (event: Event) => {
     const card = (event.target as Element | null)?.closest(".work-card");
-    const img = card?.querySelector<HTMLImageElement>("img.work-shot-image[data-src]");
+    const img = card?.querySelector<HTMLImageElement>("img.work-shot__image[data-src]");
     if (img) load(img);
   };
   scope.addEventListener("pointerover", handle);
@@ -75,7 +75,7 @@ function nearViewport(scope: HTMLElement): () => void {
     },
     { rootMargin: "300px 0px" },
   );
-  scope.querySelectorAll<HTMLImageElement>("img.work-shot-image[data-src]").forEach((img) => {
+  scope.querySelectorAll<HTMLImageElement>("img.work-shot__image[data-src]").forEach((img) => {
     // The image itself is clipped by its window; its box still intersects.
     observer.observe(img);
   });
@@ -84,7 +84,7 @@ function nearViewport(scope: HTMLElement): () => void {
 
 function load(img: HTMLImageElement) {
   if (!img.dataset.src) return;
-  // Shown once it has arrived (see .work-shot-image). Until then the window
+  // Shown once it has arrived (see .work-shot__image). Until then the window
   // beneath is the picture, and a fetch that fails leaves it that way.
   img.addEventListener(
     "load",
