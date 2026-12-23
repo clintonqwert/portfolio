@@ -118,7 +118,7 @@ try {
           el.closest(".marquee") !== null ||
           // The scroll cue's dots fall the length of its thread and shrink
           // away — that is the animation. Decorative and aria-hidden.
-          el.classList.contains("scroll-cue-thread") ||
+          el.classList.contains("scroll-cue__thread") ||
           // A work card's screenshot is a window onto a whole page, which it
           // pans down on hover. The page running past the window is the
           // design, the image is one element with alt text, and the card is

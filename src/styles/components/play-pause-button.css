@@ -1,0 +1,26 @@
+@layer components {
+  .play-pause-button {
+    display: inline-flex;
+    align-items: center;
+    gap: --spacing(2);
+    min-height: --spacing(7);
+    padding: --spacing(1.5) --spacing(2.5);
+    font-family: var(--font-mono);
+    font-size: var(--text-3xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  /*
+    It sits over a photograph or a recording. The backdrop is whatever the frame
+    is showing, so no single ring colour is safe: the accent ring on an ink chip
+    over Riflessi's dark recording measured ink on ink in the light theme, and
+    focus was invisible. Two tones that always contrast with each other (paper
+    ring, ink halo) keep it visible on any frame, in both themes.
+  */
+  .play-pause-button:focus-visible {
+    outline-color: var(--color-surface);
+    box-shadow: 0 0 0 7px var(--color-fg);
+  }
+}

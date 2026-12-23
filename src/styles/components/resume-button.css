@@ -1,0 +1,88 @@
+/*
+  The résumé download, in the accent wherever it appears. Paper text on the
+  accent is held at AA in both themes by check:contrast, so nothing inside it is
+  dimmed. Hover and pressed go to ink, or to paper on an ink block.
+*/
+@layer components {
+  .resume-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: --spacing(2);
+    color: var(--color-accent-fg);
+    text-decoration-line: none;
+    background-color: var(--color-accent);
+    /* Keeps the focus ring clear of the fill. */
+    outline-offset: 2px;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+
+    @variant hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    &:active {
+      background-color: var(--color-accent-active);
+    }
+  }
+
+  /* Small capitals, one voice at two sizes. */
+  .resume-button--compact,
+  .resume-button--touch {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* In the rail and every page's close. */
+  .resume-button--compact {
+    padding: --spacing(2.5) --spacing(3);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+
+  /* The same voice a size up, about 43px tall, in the phone's thumb reach. */
+  .resume-button--touch {
+    padding: --spacing(3);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  /* The mono action voice, beside the other action it pairs with. */
+  .resume-button--large {
+    padding: --spacing(3) --spacing(5);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  /* Where the button shrinks to its words, so the gap is what sets the arrow apart. */
+  .resume-button--gap-wide {
+    gap: --spacing(3);
+  }
+
+  .resume-button--gap-wider {
+    gap: --spacing(4);
+  }
+
+  /* On an ink block, where the usual ink hover would vanish into the block. */
+  .resume-button--on-ink {
+    @variant hover {
+      color: var(--color-fg);
+      background-color: var(--color-surface);
+    }
+
+    &:active {
+      color: var(--color-fg);
+      background-color: var(--color-surface);
+    }
+  }
+
+  .resume-button__label {
+    display: flex;
+    align-items: baseline;
+    gap: --spacing(2);
+  }
+}

@@ -179,7 +179,7 @@ export function PageHero({
         </div>
 
         {/* Last in the hero's flow, under the headline's first letter, and
-            sticky to the screen's foot (.scroll-cue-dock): when the content
+            sticky to the screen's foot (.scroll-cue): when the content
             runs past the fold it holds at the bottom of the screen rather
             than following the content out of sight. */}
         <ScrollCue target={next} label={cueLabel} />

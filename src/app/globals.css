@@ -14,7 +14,7 @@
 */
 @custom-variant tabland (@media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem));
 /*
-  Pages — the hero, chapters, scroll cue, chapter bar and figures every
+  Pages — the hero, chapters, chapter bar and figures every
   route is built from, the landing page included — live in their own file. The tokens
   they draw on stay here, where check:tokens and check:contrast read them.
 */
@@ -23,6 +23,7 @@
 @import "../styles/shared/surface.css";
 @import "../styles/shared/layout.css";
 @import "./article.css";
+@import "../styles/components/index.css";
 
 /*
   MIRROR RULE: the colour tokens below are duplicated in
@@ -329,18 +330,6 @@
   }
 
   /*
-    A control laid over a photograph or a recording. Its backdrop is whatever
-    the frame is showing, so no single ring colour is safe: the accent ring on
-    an ink chip over Riflessi's dark recording measured ink on ink in the light
-    theme, and focus was invisible. Two tones that always contrast with each
-    other — paper ring, ink halo — keep it visible on any frame, in both themes.
-  */
-  .over-media:focus-visible {
-    outline-color: var(--color-surface);
-    box-shadow: 0 0 0 7px var(--color-fg);
-  }
-
-  /*
     A thin, square-edged scrollbar rather than the OS default — the same
     hairline-and-no-radius vocabulary as everything else, so the one element
     on the page a browser normally owns still reads as part of the drawing.
@@ -471,30 +460,6 @@
 
   .profile-card-toggle {
     grid-area: toggle;
-  }
-
-  /*
-    The CR mark (BrandMark): a block of the rail's ink with the letters cut
-    through to the rail behind it, so the light theme draws ink on paper and
-    the dark one paper on ink from the same two tokens, never by inverting
-    the light image. The mask is the PNG's block as alpha (cr-mark-mask.png,
-    derived from cr-mark.png); the height comes from the caller and the
-    width follows the mark's own proportion. Forced colours would drop the
-    background, so there it takes the system's text colour.
-  */
-  .brand-mark {
-    display: block;
-    flex-shrink: 0;
-    aspect-ratio: 360 / 303;
-    background-color: var(--color-rail-ink);
-    mask: url("/brand/cr-mark-mask.png") center / contain no-repeat;
-  }
-
-  @media (forced-colors: active) {
-    .brand-mark {
-      forced-color-adjust: none;
-      background-color: CanvasText;
-    }
   }
 
   @media (height >= 58rem) {

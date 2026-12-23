@@ -1,0 +1,14 @@
+@layer components {
+  .theme-toggle {
+    padding: --spacing(1.5) --spacing(2.5);
+    color: var(--color-rail-muted);
+
+    @variant hover {
+      color: var(--color-rail-ink);
+    }
+
+    &:active {
+      color: var(--color-rail-ink);
+    }
+  }
+}

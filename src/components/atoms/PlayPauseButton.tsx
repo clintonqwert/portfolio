@@ -20,6 +20,7 @@ export function PlayPauseButton({
   onToggle: () => void;
   /** What moves, for the name: "recording", "scroll". */
   what: string;
+  /** Placement only: the corner of the media it sits in. */
   className?: string;
 }) {
   return (
@@ -27,12 +28,9 @@ export function PlayPauseButton({
       type="button"
       onClick={onToggle}
       aria-label={`${isPlaying ? "Pause" : "Play"} the ${what}`}
-      className={cn(
-        "chip over-media inline-flex min-h-7 cursor-pointer items-center gap-2 px-2.5 py-1.5 font-mono text-3xs uppercase tracking-[0.08em]",
-        className,
-      )}
+      className={cn("chip play-pause-button", className)}
     >
-      <Icon name={isPlaying ? "pause" : "play"} className="size-2.5" />
+      <Icon name={isPlaying ? "pause" : "play"} size="xs" />
       {isPlaying ? "Pause" : "Play"}
     </button>
   );

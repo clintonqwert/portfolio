@@ -1,6 +1,6 @@
 /*
-  Surfaces that several components share. A surface owns its background and the
-  text colour that reads on it, as one pair.
+  Surfaces that several components share. A surface owns what it is drawn with,
+  a fill or a ring, and the text colour that reads on it, as one pair.
 */
 @layer components {
   /*
@@ -12,5 +12,31 @@
   .chip {
     background-color: var(--color-fg);
     color: var(--color-surface);
+  }
+
+  /*
+    A control in the chrome drawn with a hairline: the theme toggle, the phone
+    bar's Menu and Close, and the contact icon buttons. The ring firms to ink
+    under the pointer. Rail tokens, because these live in the rail, its bar and
+    its sheet, and the overview's profile, which shares the rail's palette.
+  */
+  .ring-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-rail-ink);
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--color-rail-line);
+    transition-property: color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+
+    @variant hover {
+      box-shadow: inset 0 0 0 1px var(--color-rail-ink);
+    }
+
+    &:active {
+      box-shadow: inset 0 0 0 1px var(--color-rail-ink);
+    }
   }
 }

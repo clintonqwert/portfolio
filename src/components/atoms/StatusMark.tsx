@@ -13,14 +13,12 @@ export function StatusMark({
 }: {
   isFilled: boolean;
   label: string;
+  /** Placement only, such as `mt-2`. */
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 label", className)}>
-      <span
-        aria-hidden="true"
-        className={cn("size-[7px] shrink-0 border border-current", isFilled ? "bg-current" : "")}
-      />
+    <span className={cn("label status-mark", isFilled && "status-mark--filled", className)}>
+      <span aria-hidden="true" className="status-mark__marker" />
       {label}
     </span>
   );

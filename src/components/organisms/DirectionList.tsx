@@ -18,7 +18,7 @@ export function DirectionList({ stages }: { stages: DirectionStage[] }) {
             {String(i + 1).padStart(2, "0")} · {stage.project}
           </p>
           <h3 className="display-tight mt-1 text-xl leading-snug text-fg">{stage.name}</h3>
-          <StatusMark isFilled={stage.done} label={stage.statusLabel} className="mt-2 text-faint" />
+          <StatusMark isFilled={stage.done} label={stage.statusLabel} className="mt-2" />
           <p className="mt-2 text-base leading-relaxed text-muted">{stage.summary}</p>
           <p className="mt-1 text-sm text-muted">
             <a href={stage.source.href} className={LINK}>

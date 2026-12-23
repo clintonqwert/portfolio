@@ -5,8 +5,8 @@ export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
   {
     const page = await open(STUDY, { width: 1440, height: 900 });
-    const cueAway = () => document.querySelector(".scroll-cue")?.dataset.away === "true";
-    const cueHome = () => document.querySelector(".scroll-cue")?.dataset.away === "false";
+    const cueAway = () => document.querySelector(".scroll-cue__link")?.dataset.away === "true";
+    const cueHome = () => document.querySelector(".scroll-cue__link")?.dataset.away === "false";
 
     check(await becomes(page, cueHome), "cue is shown on arrival");
     await scrollTo(page, 250);
@@ -16,9 +16,9 @@ export async function run() {
 
     // The cue links to the first chapter, so its own href names the target.
     const first = await page.evaluate(() =>
-      document.querySelector(".scroll-cue")?.getAttribute("href")?.slice(1),
+      document.querySelector(".scroll-cue__link")?.getAttribute("href")?.slice(1),
     );
-    await page.focus(".scroll-cue");
+    await page.focus(".scroll-cue__link");
     await page.keyboard.press("Enter");
     // Lands under the 44px bar: the section's scroll margin is 56px.
     const landed = await becomes(
@@ -53,13 +53,13 @@ export async function run() {
   // room to hold it. A tablet keeps it: shown on arrival, on screen, and
   // gone once scrolling starts.
   const shown = () => {
-    const dock = document.querySelector(".scroll-cue-dock");
+    const dock = document.querySelector(".scroll-cue");
     if (!dock || getComputedStyle(dock).display === "none") return false;
     const r = dock.getBoundingClientRect();
     return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
   };
   const hidden = () => {
-    const dock = document.querySelector(".scroll-cue-dock");
+    const dock = document.querySelector(".scroll-cue");
     return dock !== null && getComputedStyle(dock).display === "none";
   };
   for (const [kind, sizes] of [["phone", PHONES], ["short window", SHORT_WINDOWS]]) {
@@ -80,7 +80,7 @@ export async function run() {
       await scrollTo(page, 250);
       const away = await becomes(
         page,
-        () => document.querySelector(".scroll-cue")?.dataset.away === "true",
+        () => document.querySelector(".scroll-cue__link")?.dataset.away === "true",
       );
       check(arrived && away, `${path} at ${width}x${height} (tablet): cue on arrival ${arrived}, gone on scroll ${away}`);
     }
@@ -106,9 +106,9 @@ export async function run() {
         const img = frame?.querySelector("img");
         // Inside the frame's hairline: clientHeight leaves the border out.
         const band = frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
-        const dock = document.querySelector(".scroll-cue-dock");
+        const dock = document.querySelector(".scroll-cue");
         if (!dock || getComputedStyle(dock).display === "none") return { hit: null, band };
-        const d = document.querySelector(".scroll-cue").getBoundingClientRect();
+        const d = document.querySelector(".scroll-cue__link").getBoundingClientRect();
         const seen = (el) => {
           const b = el.getBoundingClientRect();
           const clip = el.closest(".shot-frame")?.getBoundingClientRect();
@@ -116,7 +116,7 @@ export async function run() {
           return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
         };
         const over = [...document.querySelectorAll("#top h1, #top p, #top img, #top a, #top dt, #top dd, #top li")]
-          .filter((el) => !el.closest(".scroll-cue-dock") && getComputedStyle(el).visibility !== "hidden" && seen(el));
+          .filter((el) => !el.closest(".scroll-cue") && getComputedStyle(el).visibility !== "hidden" && seen(el));
         return { hit: over.length ? over[0].tagName.toLowerCase() : null, band };
       });
       if (hit) hits.push(`${path} (${hit})`);
@@ -210,7 +210,7 @@ export async function run() {
   {
     const page = await open(STUDY, { width: 1440, height: 900, reduced: true });
     const moving = await page.evaluate(() =>
-      [".scroll-cue-drop", ".rise", ".enter", ".shot", ".hero-word"]
+      [".scroll-cue__drop", ".rise", ".enter", ".shot", ".hero-word"]
         .map((sel) => [sel, document.querySelector(sel)])
         .filter(([, el]) => el && getComputedStyle(el).animationName !== "none")
         .map(([sel]) => sel),

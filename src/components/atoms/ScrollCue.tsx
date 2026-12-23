@@ -6,7 +6,7 @@ import { media } from "@/lib/design-tokens";
 
 /**
  * "There is more below", for a hero that fills its viewport and so reads as a
- * finished page: a thread with dots dropping down it (see .scroll-cue).
+ * finished page: a thread with dots dropping down it (scroll-cue.css).
  *
  * A real link to the first chapter, so it is also the keyboard's way down. The
  * loop is CSS; this only decides when the cue has done its job: once the
@@ -55,14 +55,14 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
   return (
     <>
       {/* Last in the hero's flow and sticky to the screen's foot (see
-          .scroll-cue-dock): on the first screen of every page, in the same
+          scroll-cue.css): on the first screen of every page, in the same
           place, however long the hero runs. Unstuck, it followed the content,
           and on a phone that put it below the fold.
           The entrance runs on this wrapper, not the link: an animation holding
           `transform` and `opacity` would stop the link's own fade-out transition. */}
       <div
         aria-hidden={isAway}
-        className="scroll-cue-dock enter"
+        className="enter scroll-cue"
         style={{ "--i": 5 } as React.CSSProperties}
       >
         <a
@@ -78,17 +78,17 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
             el.scrollIntoView({ behavior: isStill ? "auto" : "smooth", block: "start" });
             history.replaceState(null, "", `#${target}`);
           }}
-          className="scroll-cue no-underline"
+          className="scroll-cue__link"
         >
-          <span className="scroll-cue-thread" aria-hidden="true">
-            <span className="scroll-cue-dot" />
-            <span className="scroll-cue-dot scroll-cue-drop" />
+          <span className="scroll-cue__thread" aria-hidden="true">
+            <span className="scroll-cue__dot" />
+            <span className="scroll-cue__dot scroll-cue__drop" />
             <span
-              className="scroll-cue-dot scroll-cue-drop"
+              className="scroll-cue__dot scroll-cue__drop"
               style={{ "--delay": "0.92s" } as React.CSSProperties}
             />
           </span>
-          <span className="label pt-px leading-none text-fg">Scroll</span>
+          <span className="label scroll-cue__label">Scroll</span>
         </a>
       </div>
     </>

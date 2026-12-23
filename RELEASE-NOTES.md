@@ -23,6 +23,13 @@ shipped them, newest first.
 - **`check:contrast` and `check:structure` read stylesheets**, so a see-through
   text colour or a raw colour fails there too. `scripts/compare-styles.mjs`
   compares two builds and reports anything a reader would see change.
+- **Atoms use named classes.** Each has its own stylesheet in
+  `src/styles/components/`, and `.ring-control` joins the shared surfaces.
+  `ContactLinks` converts with them, since its hover is drawn on that ring. A
+  look that a caller used to pass as utilities is now a typed prop, such as
+  `tone="on-ink"` on `ResumeButton` and `size="sm"` on `Icon`. Pressed controls
+  now look like their hover, including on touch screens. The pages otherwise
+  look the same.
 
 ## v2.2.0 — 2026-12-13
 

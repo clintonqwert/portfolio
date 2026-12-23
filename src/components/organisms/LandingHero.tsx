@@ -5,7 +5,6 @@ import { ResumeButton } from "@/components/atoms/ResumeButton";
 import { ScrollCue } from "@/components/atoms/ScrollCue";
 import type { ProofPoint } from "@/types/content";
 import { EASE } from "@/components/atoms/recipes";
-import { cn } from "@/lib/utils";
 
 /**
  * The landing's first screen: who this is, what they do, the proof, and the
@@ -99,7 +98,8 @@ export function LandingHero({
             <ResumeButton
               href={resume.href}
               size="large"
-              className={cn("gap-4", profile ? "hidden lg:flex" : "")}
+              gap="wider"
+              className={profile ? "hidden lg:flex" : undefined}
             >
               Download résumé
               <span>PDF, {resume.size}</span>

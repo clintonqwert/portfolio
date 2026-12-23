@@ -3,11 +3,11 @@ import Link from "next/link";
 import { BrandMark } from "@/components/atoms/BrandMark";
 import { cn } from "@/lib/utils";
 
-const SIZE = {
+const TEXT = {
   /** The phone and tablet bar, and the menu's bar. */
-  bar: { mark: "h-[30px]", text: "text-sm leading-[15px]" },
+  bar: "text-sm leading-[15px]",
   /** The head of the desktop rail. */
-  rail: { mark: "h-[36px]", text: "text-base leading-[18px]" },
+  rail: "text-base leading-[18px]",
 } as const;
 
 /**
@@ -28,11 +28,10 @@ export function Wordmark({
   className,
 }: {
   name: string;
-  size: keyof typeof SIZE;
+  size: keyof typeof TEXT;
   below?: React.ReactNode;
   className?: string;
 }) {
-  const s = SIZE[size];
   // Given names, then the surname; a one-word name is the second line alone.
   const split = name.lastIndexOf(" ");
   const first = split > 0 ? name.slice(0, split) : null;
@@ -40,11 +39,11 @@ export function Wordmark({
   return (
     <div className={cn("min-w-0", className)}>
       <Link href="/" className="flex items-center gap-3 no-underline">
-        <BrandMark className={s.mark} />
+        <BrandMark size={size} />
         <span
           className={cn(
             "min-w-0 font-display font-semibold uppercase tracking-[0.04em] text-rail-ink",
-            s.text,
+            TEXT[size],
           )}
         >
           {first ? <span className="block">{first}</span> : null}

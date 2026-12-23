@@ -212,12 +212,13 @@ converts, it keeps its utilities.
 
 ```
 src/app/globals.css        Tailwind, the tokens, the base layer, and component classes not yet moved
-src/app/article.css        The pages' layer: chapters, scroll cue, chapter bar, figures. Also moving out
+src/app/article.css        The pages' layer: chapters, chapter bar, figures. Also moving out
 src/styles/shared/         Classes that two or more components use
   type.css                 .label .meta .display-hero .display-tight .figure-value
   motion.css               .rise .enter .hero-word, and the drawn-line keyframes
-  surface.css              .chip
+  surface.css              .chip .ring-control
   layout.css               .sheet .hero .titleblock
+src/styles/components/     One file per converted component, listed in index.css
 ```
 
 A type role never sets colour — the same `.label` is ink in a chapter head and

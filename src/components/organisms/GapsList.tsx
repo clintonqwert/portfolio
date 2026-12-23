@@ -38,7 +38,7 @@ export function GapsList({ gaps }: { gaps: GapView[] }) {
         >
           <div className="min-w-0">
             {gap.state === "closed" ? (
-              <StatusMark isFilled label={`Closed ${formatDay(gap.closedOn)}`} className="mb-1 text-faint" />
+              <StatusMark isFilled label={`Closed ${formatDay(gap.closedOn)}`} className="mb-1" />
             ) : null}
             <p className={`font-mono text-sm ${gap.state === "closed" ? "text-faint" : "text-signal"}`}>
               {gap.state === "closed" ? <s className="decoration-1">{gap.gap}</s> : gap.gap}

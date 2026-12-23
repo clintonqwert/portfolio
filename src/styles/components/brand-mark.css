@@ -1,0 +1,34 @@
+/*
+  The CR mark: a block of the rail's ink with the letters cut through to the
+  rail behind it, so the light theme draws ink on paper and the dark one paper
+  on ink from the same two tokens, never by inverting the light image. The mask
+  is the PNG's block as alpha (cr-mark-mask.png, derived from cr-mark.png); the
+  size sets the height and the width follows the mark's own proportion. Forced
+  colours would drop the background, so there it takes the system's text colour.
+*/
+@layer components {
+  .brand-mark {
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 360 / 303;
+    background-color: var(--color-rail-ink);
+    mask: url("/brand/cr-mark-mask.png") center / contain no-repeat;
+  }
+
+  /* Each height matches the two lines of the name beside it, 15px and 18px
+     leading, so the mark stands as tall as the name. */
+  .brand-mark--bar {
+    height: --spacing(7.5);
+  }
+
+  .brand-mark--rail {
+    height: --spacing(9);
+  }
+
+  @media (forced-colors: active) {
+    .brand-mark {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}
