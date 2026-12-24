@@ -215,8 +215,8 @@ src/app/globals.css        Tailwind, the tokens, the base layer, and component c
 src/app/article.css        The pages' layer: chapters, chapter bar, figures. Also moving out
 src/styles/shared/         Classes that two or more components use
   type.css                 .label .meta .display-hero .display-tight .figure-value
-  motion.css               .rise .enter .hero-word, and the drawn-line keyframes
-  surface.css              .chip .ring-control
+  motion.css               .rise .enter .hero-word .shot-reveal, and the drawn-line, unveil and page-pan keyframes
+  surface.css              .chip .ring-control .shot-frame .shot-frame__media
   layout.css               .sheet .hero .titleblock
 src/styles/components/     One file per converted component, listed in index.css
 ```
