@@ -35,6 +35,17 @@ shipped them, newest first.
   card, a screenshot frame, or a caption or breadcrumb link now looks like its
   hover. A tapped screenshot frame no longer keeps its firmer border after the
   tap, on screens without hover. The pages otherwise look the same.
+- **Every page shares with a picture.** Only `/` had a share image: a page's
+  own `openGraph` block replaces its parent's, image included. Each case study
+  and `/autotrader` now has a card with its headline and screenshot, and the
+  other pages use the site's card. `sharp`, which Next.js already installed, is
+  a declared dependency, since it converts the screenshots for the cards.
+- **A long headline word no longer runs off a phone** when the reader's default
+  font is large. `check:overflow` gained a phone at 24px, which caught it.
+- **Breadcrumb links on phones are 24px tall to tap**, up from 16px, and look
+  the same.
+- **The browser checks exit once they have a verdict.** Google's updater can
+  outlive Chrome holding its output pipes, which left them hanging.
 
 ## v2.2.0 — 2026-12-13
 
