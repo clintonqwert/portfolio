@@ -30,7 +30,7 @@ npm run dev
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
 | `npm run check:contrast` | WCAG 2.2 AA on both palettes, and no see-through text colour in components or CSS |
 | `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, eleven viewports (three at a 20px default font, one phone at 24px); needs a server |
-| `npm run check:behaviour` | What the pages promise, one module per surface in `scripts/behaviour/`: the landing and its work cards, the rail (it fits a 768px-tall window), the reading order, the phone menu, recordings that fetch nothing until seen, roadmap links, brand icons, the `/gaps` redirect, focus and reduced motion; needs a server |
+| `npm run check:behaviour` | What the pages promise, one module per surface in `scripts/behaviour/`: the landing and its work cards, the rail (it fits a 768px-tall window), the reading order, the phone menu, recordings that fetch nothing until seen, roadmap links, brand icons, share images, the `/gaps` redirect, focus and reduced motion; needs a server |
 | `npm run check:logos` | Skill logos match the generator and the skill list |
 | `npm run gen:logos` | Regenerate `src/lib/logos.ts` from simple-icons |
 

@@ -40,6 +40,7 @@ shipped them, newest first.
   and `/autotrader` now has a card with its headline and screenshot, and the
   other pages use the site's card. `sharp`, which Next.js already installed, is
   a declared dependency, since it converts the screenshots for the cards.
+  `check:behaviour` fails if a page loses its card or a card its screenshot.
 - **A long headline word no longer runs off a phone** when the reader's default
   font is large. `check:overflow` gained a phone at 24px, which caught it.
 - **Breadcrumb links on phones are 24px tall to tap**, up from 16px, and look

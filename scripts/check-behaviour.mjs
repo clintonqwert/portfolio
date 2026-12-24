@@ -54,6 +54,7 @@
  * than waiting for them, and walks the routes in one page per screen size.
  *
  * usage: node scripts/check-behaviour.mjs [origin]
+ *  - Every page shares with a picture, and a card with a screenshot shows it.
  */
 import { browser, failures } from "./behaviour/harness.mjs";
 import * as landing from "./behaviour/landing.mjs";
@@ -63,8 +64,9 @@ import * as pages from "./behaviour/pages.mjs";
 import * as readingPath from "./behaviour/reading-path.mjs";
 import * as recording from "./behaviour/recording.mjs";
 import * as roadmap from "./behaviour/roadmap.mjs";
+import * as share from "./behaviour/share.mjs";
 
-const SECTIONS = [landing, rail, site, pages, readingPath, recording, roadmap];
+const SECTIONS = [landing, rail, site, pages, readingPath, recording, roadmap, share];
 
 try {
   for (const section of SECTIONS) await section.run();
