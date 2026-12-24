@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 
 import { NAME } from "@/lib/content/profile";
+import { withFullStop } from "@/lib/utils";
 
 /**
  * What every share card has in common, and the card for a page with a story of
@@ -23,19 +24,20 @@ export const CARD_COLORS = { canvas: "#ffffff", ink: "#0f0f0f", muted: "#5d5d5d"
 
 export const CARD_SIZE = { width: 1200, height: 630 };
 
-const SHOT_SIZE = { width: 640, height: 566 };
+const SHOT_WIDTH = 640;
 
 // Cards are prerendered, so files are read at build time and nothing is fetched.
 const readPublic = (path: string) => readFileSync(join(process.cwd(), "public", path));
 const toPngUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`;
 
 /**
- * A screenshot cropped to its top left, where a page's identity is. Converted,
- * because the screenshots are WebP and Satori leaves a WebP out without an error.
+ * A screenshot at the card's width, whole: most of these pages are centred, so a
+ * crop from either side cuts a headline mid-word. Converted, because the
+ * screenshots are WebP and Satori leaves a WebP out without an error.
  */
-async function cropShot(path: string): Promise<string> {
-  const png = await sharp(readPublic(path)).resize({ ...SHOT_SIZE, position: "left top" }).png().toBuffer();
-  return toPngUrl(png);
+async function readShot(path: string) {
+  const { data, info } = await sharp(readPublic(path)).resize({ width: SHOT_WIDTH }).png().toBuffer({ resolveWithObject: true });
+  return { src: toPngUrl(data), width: info.width, height: info.height };
 }
 
 /** The negative-space CR from the brand sheet (public/brand). */
@@ -56,7 +58,7 @@ interface StoryCardInput {
 /** A page's card: its name and headline, beside the screenshot its hero shows. */
 export async function renderStoryCard({ name, headline, shot }: StoryCardInput): Promise<ImageResponse> {
   const { canvas, ink, muted, line } = CARD_COLORS;
-  const shotUrl = shot ? await cropShot(shot) : undefined;
+  const image = shot ? await readShot(shot) : undefined;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: canvas }}>
@@ -82,21 +84,18 @@ export async function renderStoryCard({ name, headline, shot }: StoryCardInput):
                 color: ink,
               }}
             >
-              {`${headline}.`}
+              {withFullStop(headline)}
             </div>
           </div>
           <div style={{ fontSize: 23, color: muted }}>{NAME}</div>
         </div>
-        {/* It runs off the card's right and bottom edges. */}
-        {shotUrl ? (
-          <div style={{ width: SHOT_SIZE.width, display: "flex", paddingTop: 64 }}>
+        {image ? (
+          <div style={{ width: SHOT_WIDTH, display: "flex", alignItems: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- Satori draws plain images, not next/image */}
             <img
-              src={shotUrl}
-              width={SHOT_SIZE.width}
-              height={SHOT_SIZE.height}
+              {...image}
               alt=""
-              style={{ borderTop: `1px solid ${line}`, borderLeft: `1px solid ${line}` }}
+              style={{ border: `1px solid ${line}`, borderRightWidth: 0 }}
             />
           </div>
         ) : null}

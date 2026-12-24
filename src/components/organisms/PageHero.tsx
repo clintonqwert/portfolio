@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ScrollCue } from "@/components/atoms/ScrollCue";
-import { cn } from "@/lib/utils";
+import { cn, withFullStop } from "@/lib/utils";
 
 /** One cell of the title block. */
 export interface Spec {
@@ -119,7 +119,7 @@ export function PageHero({
                   : "max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.25rem)]",
               )}
             >
-              {title.split(" ").map((word, i, words) => (
+              {withFullStop(title).split(" ").map((word, i, words) => (
                 <span key={i}>
                   <span
                     aria-hidden="true"
@@ -127,7 +127,6 @@ export function PageHero({
                     style={{ "--w": i } as React.CSSProperties}
                   >
                     {word}
-                    {i === words.length - 1 && !/[.!?]$/.test(word) ? "." : null}
                   </span>
                   {i < words.length - 1 ? " " : null}
                 </span>
