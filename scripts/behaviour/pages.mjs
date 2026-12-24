@@ -139,7 +139,7 @@ export async function run() {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
       const m = await page.evaluate(() => {
-        const header = document.querySelector("header").getBoundingClientRect();
+        const header = document.querySelector("header:not(.rail)").getBoundingClientRect();
         const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-height"));
         // The overview's portrait, or a page's kicker line (the chip's own
         // line, which the chip is centred in).
