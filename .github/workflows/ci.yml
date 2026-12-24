@@ -46,7 +46,7 @@ jobs:
         run: npm run build
 
       # Fit and behaviour, against the build just made. check-overflow proves
-      # nothing spills or is silently clipped at eleven viewports; check-behaviour
+      # nothing spills or is silently clipped at thirteen viewports; check-behaviour
       # proves the landing, the rail, the phone menu and the secondary pages'
       # cue, chapter bar, ids, focus and reduced motion still do what they
       # promise. The server is stopped afterwards so Lighthouse can start its

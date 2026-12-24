@@ -110,13 +110,13 @@ export function PageHero({
             <h1
               id="page-title"
               aria-label={title}
-              // The rem minimum grows with the reader's default font; 10vw caps it,
+              // The rem minimum grows with the reader's default font; the vw caps it,
               // or one long word runs off a phone's side. No cap at 16px from 320px.
               className={cn(
                 "display-hero hero-title mt-5 text-fg",
                 media
                   ? "text-[clamp(min(2rem,10vw),3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
-                  : "max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.25rem)]",
+                  : "max-w-[24ch] text-[clamp(min(2.25rem,11.25vw),4.4vw,4.25rem)]",
               )}
             >
               {withFullStop(title).split(" ").map((word, i, words) => (

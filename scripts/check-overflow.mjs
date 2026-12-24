@@ -63,6 +63,10 @@ const VIEWPORTS = [
   // A phone at 24px (150%). A rem size with no cap at the screen's width let
   // one long headline word push /work/driftpilot 53px sideways.
   { name: "390x844 at 24px", width: 390, height: 844, font: 24 },
+  // The narrowest phone at 24px, and a phone at 32px (200%, as far as WCAG
+  // 1.4.4 asks). The overview's headline ran 39px and 83px off the side.
+  { name: "320x693 at 24px", width: 320, height: 693, font: 24 },
+  { name: "390x844 at 32px", width: 390, height: 844, font: 32 },
 ];
 
 const browser = await puppeteer.launch({

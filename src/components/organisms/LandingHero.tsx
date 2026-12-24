@@ -57,7 +57,9 @@ export function LandingHero({
           <h1
             id="page-title"
             aria-label={headline}
-            className="display-hero max-w-[22ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-fg"
+            // The rem minimum grows with the reader's default font; 11.25vw caps it,
+            // or one long word runs off a phone's side. No cap at 16px from 320px.
+            className="display-hero max-w-[22ch] text-[clamp(min(2.25rem,11.25vw),4.8vw,4.5rem)] uppercase leading-[1.02] text-fg"
           >
             {headline.split(" ").map((word, i, words) => (
               <span key={i}>
