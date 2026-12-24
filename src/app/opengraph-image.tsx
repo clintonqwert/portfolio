@@ -1,8 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-
 import { ImageResponse } from "next/og";
 
+import { CARD_COLORS, CARD_SIZE, CardMark } from "@/app/_components/share-card";
 import { FACTS, HEADLINE, LEDE, LOCATION, NAME, ROLE_TITLE } from "@/lib/content/profile";
 
 /**
@@ -14,31 +12,15 @@ import { FACTS, HEADLINE, LEDE, LOCATION, NAME, ROLE_TITLE } from "@/lib/content
  *
  * Next reuses this for `twitter:image` given `summary_large_image`, so there is
  * no second file to keep in sync.
- *
- * Colours are literal hex, which is a defect anywhere else in this codebase.
- * Satori resolves neither CSS custom properties nor `oklch()`, so these are the
- * sRGB values of the light theme's --color-surface, --color-fg, --color-muted
- * and --color-line. The card carries no accent: it has no action to mark. If
- * the palette moves, these move with it —
- * they did not when it went monochrome, and the card stayed navy and teal
- * until 2026-09-26, when the brand mark joined it and would have clashed.
- *
- * The mark is the negative-space CR from the brand sheet (public/brand), read
- * at build time and inlined: the card is prerendered, so nothing is fetched.
  */
 export const runtime = "nodejs";
 export const alt = `${NAME} — ${ROLE_TITLE}`;
-export const size = { width: 1200, height: 630 };
+export const size = CARD_SIZE;
 export const contentType = "image/png";
 
-const CANVAS = "#ffffff";
-const INK = "#0f0f0f";
-const MUTED = "#5d5d5d";
-const LINE = "#bebebe";
+const { canvas: CANVAS, ink: INK, muted: MUTED, line: LINE } = CARD_COLORS;
 
-export default async function OpengraphImage() {
-  const mark = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/brand/cr-mark.png")).toString("base64")}`;
-
+export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div
@@ -91,7 +73,7 @@ export default async function OpengraphImage() {
             {`${HEADLINE} ${LEDE}`}
           </div>
         </div>
-          <img src={mark} width={120} height={101} alt="" />
+          <CardMark />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
