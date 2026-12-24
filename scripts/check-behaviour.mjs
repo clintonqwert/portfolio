@@ -42,6 +42,7 @@
  *    accent is ink, so inside a chip it once drew ink on ink — identical
  *    colours, invisible focus — and neither Lighthouse nor check:contrast can
  *    see a computed outline against its computed surface. This can.
+ *    Nor is a ring cut off by an ancestor that hides its overflow.
  *
  * One module per surface, in ./behaviour/, sharing harness.mjs (the browser,
  * the tally and the helpers); this file runs them in order. Split from one

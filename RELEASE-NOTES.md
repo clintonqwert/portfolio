@@ -42,9 +42,10 @@ shipped them, newest first.
   a declared dependency, since it converts the screenshots for the cards.
   `check:behaviour` fails if a page loses its card or a card its screenshot.
 - **A long headline word no longer runs off a phone** when the reader's default
-  font is large. `check:overflow` gained a phone at 24px, which caught it.
+  font is large. `check:overflow` gained phones at 24px and 32px, which catch it.
 - **Breadcrumb links on phones are 24px tall to tap**, up from 16px, and look
-  the same.
+  the same. Their keyboard focus ring shows whole: it was cut to one bar.
+  `check:behaviour` now fails on any focus ring that is cut off.
 - **The browser checks exit once they have a verdict.** Google's updater can
   outlive Chrome holding its output pipes, which left them hanging.
 

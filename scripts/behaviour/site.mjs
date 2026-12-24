@@ -1,5 +1,29 @@
 /** Every route: the brand icons, unique ids and visible focus inside ink blocks, the /gaps redirect, and the Lighthouse URLs answering 200. */
-import { check, open, ORIGIN, ROUTES } from "./harness.mjs";
+import { check, open, ORIGIN, ROUTES, visit } from "./harness.mjs";
+
+/** Links and buttons whose focus ring reaches past an ancestor that hides its overflow. */
+const findCutRings = () => {
+  const cut = [];
+  for (const el of document.querySelectorAll("a[href], button, [tabindex]:not([tabindex='-1'])")) {
+    if (!el.checkVisibility({ visibilityProperty: true }) || el.closest("[aria-hidden='true']")) continue;
+    el.focus({ focusVisible: true, preventScroll: true });
+    if (document.activeElement !== el) continue;
+    const style = getComputedStyle(el);
+    const reach = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    const box = el.getBoundingClientRect();
+    for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+      if (!/hidden|clip/.test(getComputedStyle(up).overflow)) continue;
+      const edge = up.getBoundingClientRect();
+      const past = Math.max(edge.left - box.left, edge.top - box.top, box.right - edge.right, box.bottom - edge.bottom) + reach;
+      // Half a pixel is rounding.
+      if (past > 0.5) {
+        cut.push(`${(el.getAttribute("aria-label") ?? el.textContent).trim().slice(0, 40)} by ${past.toFixed(1)}px`);
+        break;
+      }
+    }
+  }
+  return cut;
+};
 
 export async function run() {
   // ── the brand icons ─────────────────────────────────────────────────────
@@ -60,6 +84,19 @@ export async function run() {
       return out;
     });
     check(hidden.length === 0, `${route} focus is visible inside ink blocks${hidden.length ? ` (invisible on: ${hidden.join("; ")})` : ""}`);
+    await page.close();
+  }
+  // ── a focus ring nothing cuts off, on every route ───────────────────────
+  // An outline is drawn outside its element, so an ancestor that hides its
+  // overflow hides the ring too: the phone breadcrumb's showed as one bar.
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const page = await open(ROUTES[0], { width, height });
+    for (const route of ROUTES) {
+      await visit(page, route);
+      await page.keyboard.press("Shift");
+      const cut = await page.evaluate(findCutRings);
+      check(cut.length === 0, `${route} focus rings are whole at ${width}px${cut.length ? ` (cut: ${cut.join("; ")})` : ""}`);
+    }
     await page.close();
   }
   // /gaps became /roadmap on 2026-09-28. Old links must keep working, and
