@@ -60,6 +60,9 @@ const VIEWPORTS = [
   { name: "1100x800 at 20px", width: 1100, height: 800, font: 20 },
   { name: "1440x900 at 20px", width: 1440, height: 900, font: 20 },
   { name: "1920x1080 at 20px", width: 1920, height: 1080, font: 20 },
+  // A phone at 24px (150%). A rem size with no cap at the screen's width let
+  // one long headline word push /work/driftpilot 53px sideways.
+  { name: "390x844 at 24px", width: 390, height: 844, font: 24 },
 ];
 
 const browser = await puppeteer.launch({
