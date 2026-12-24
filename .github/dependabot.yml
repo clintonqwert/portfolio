@@ -8,9 +8,10 @@ updates:
     # routine version bumps so they can be reviewed in one sitting.
     open-pull-requests-limit: 5
     groups:
-      # next and eslint-config-next must move together.
+      # next and eslint-config-next must move together. sharp too: Next.js
+      # installs its own range, and a newer one here would be a second copy.
       next:
-        patterns: ["next", "eslint-config-next"]
+        patterns: ["next", "eslint-config-next", "sharp"]
       react:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
     ignore:
