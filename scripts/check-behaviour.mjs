@@ -56,6 +56,8 @@
  *
  * usage: node scripts/check-behaviour.mjs [origin]
  *  - Every page shares with a picture, and a card with a screenshot shows it.
+ *  - Every link and button sits inside a landmark, every title fits a search
+ *    result, and a page that isn't there is not indexed.
  */
 import { browser, failures } from "./behaviour/harness.mjs";
 import * as landing from "./behaviour/landing.mjs";

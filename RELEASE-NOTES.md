@@ -46,6 +46,12 @@ shipped them, newest first.
 - **Breadcrumb links on phones are 24px tall to tap**, up from 16px, and look
   the same. Their keyboard focus ring shows whole: it was cut to one bar.
   `check:behaviour` now fails on any focus ring that is cut off.
+- **The desktop rail is a landmark**, so screen reader users can jump to the
+  profile and contact links. Its look is the same.
+- **Shorter search titles for Tadvantage and myGarage**, and a shorter search
+  description for Tadvantage (owner, 2026-12-24). The pages' own words stay.
+- **The 404 page only says noindex.** It also named the home page as its
+  canonical and said "index, follow". `check:behaviour` covers all three.
 - **The browser checks exit once they have a verdict.** Google's updater can
   outlive Chrome holding its output pipes, which left them hanging.
 
