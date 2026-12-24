@@ -182,6 +182,11 @@ const CASE_STUDIES: readonly CaseStudy[] = [
     headline: "Six and a half years on a dealer platform, and the parts I put my name on",
     summary:
       "The platform behind dealer websites, from Convertus through the acquisition into AutoSync. Over six and a half years I was release master on several of its releases between v3 and v12.7, built its SEO subsystem and co-built myGarage.",
+    search: {
+      title: "The platform behind dealer websites",
+      description:
+        "The platform behind dealer websites. Over six and a half years I was release master on several releases, built its SEO subsystem and co-built myGarage.",
+    },
     period: "6.5 years \u00b7 Convertus \u2192 AutoTrader",
     // The platform's own product site. autosyncmotors.com, the public demo
     // dealer site, is shown on /autotrader and /work/mygarage instead.
@@ -288,6 +293,7 @@ const CASE_STUDIES: readonly CaseStudy[] = [
     headline: "A saved-vehicle list that has to survive the vehicle changing under it",
     summary:
       "Saved vehicles, viewing history and price-drop alerts, stored so a shopper’s list still makes sense across dealer sites, even after a vehicle sells.",
+    search: { title: "Saved vehicles, history and price-drop alerts" },
     period: "2019 · Convertus, on the Tadvantage platform",
     liveUrl: null,
     repoUrl: null,

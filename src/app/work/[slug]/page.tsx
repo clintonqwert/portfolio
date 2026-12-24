@@ -40,8 +40,8 @@ export async function generateMetadata({
   if (!study) return {};
 
   return buildMetadata({
-    title: `${study.name} — ${study.headline}`,
-    description: study.summary,
+    title: `${study.name} — ${study.search?.title ?? study.headline}`,
+    description: study.search?.description ?? study.summary,
     path: `/work/${study.slug}`,
   });
 }
