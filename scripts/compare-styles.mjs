@@ -430,3 +430,6 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("THE TWO BUILDS LOOK THE SAME");
+// Said outright, not left to Node: in a long run Chrome can start Google's
+// updater, which outlives it holding its output pipes, and Node waits on those.
+process.exit(0);
