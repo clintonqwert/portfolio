@@ -1,7 +1,8 @@
 @layer components {
   .bar-crumbs {
     min-width: 0;
-    margin-top: --spacing(1.5);
+    /* 6px above the text and none below, less the crumbs' own padding. */
+    margin-block: --spacing(0.5) --spacing(-1);
   }
 
   .bar-crumbs__list {
@@ -27,7 +28,9 @@
     min-width: 0;
   }
 
+  /* The padding makes a link 24px tall, the WCAG 2.2 target floor. */
   .bar-crumbs__crumb {
+    padding-block: --spacing(1);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
