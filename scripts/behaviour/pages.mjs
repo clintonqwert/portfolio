@@ -1,5 +1,5 @@
-/** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
-import { becomes, check, coveredByCue, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
+/** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and beside the sidebar and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
+import { becomes, check, coveredByCue, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, SIDEBAR_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
@@ -51,10 +51,11 @@ export async function run() {
   // and on its side (owner, 2026-12-05), and so is it in a window of a
   // tablet's width that is shorter than any tablet, where the hero has no
   // room to hold it. A tablet keeps it: shown on arrival, on screen, and
-  // gone once scrolling starts.
+  // gone once scrolling starts. Beside the sidebar it always shows.
   const shown = () => {
     const dock = document.querySelector(".scroll-cue");
     if (!dock || getComputedStyle(dock).display === "none") return false;
+    if (dock.querySelector("a").dataset.away === "true") return false;
     const r = dock.getBoundingClientRect();
     return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
   };
@@ -87,6 +88,18 @@ export async function run() {
     await page.close();
   }
 
+  // Beside the sidebar it shows on every page, however short the window.
+  for (const [width, height] of SIDEBAR_WINDOWS) {
+    const page = await open(ROUTES[0], { width, height });
+    const missing = [];
+    for (const path of ROUTES) {
+      if (path !== ROUTES[0]) await visit(page, path);
+      if (!(await becomes(page, shown, undefined, 1500))) missing.push(path);
+    }
+    await page.close();
+    check(missing.length === 0, `${width}x${height}: the cue shows beside the sidebar on every page${missing.length ? ` — not on ${missing.join(", ")}` : ""}`);
+  }
+
   // ── a tablet's hero fits above the cue, on every page ───────────────────
   // The cue holds at the foot of the screen, so whatever reaches it is
   // covered. On a tablet a hero fits its screen instead: a shot takes the
@@ -94,7 +107,11 @@ export async function run() {
   // the cue overlaps is a failure; one clipped inside its frame is not.
   // A hero shot's frame is never taller than its picture: on a tall tablet
   // upright it once grew past it, and showed empty frame under the shot.
-  for (const [width, height] of [...TABLETS, ...SHORT_WINDOWS]) {
+  // Beside the sidebar the cue shows even in a window too short to hold it, under
+  // 700px tall (owner, 2026-12-25), so only the shots are held there. Two case
+  // studies run past a laptop's window, and their cue holds over the text.
+  for (const [width, height] of [...TABLETS, ...SHORT_WINDOWS, ...SIDEBAR_WINDOWS.filter(([w]) => w < 1280)]) {
+    const hasRoom = width < 1024 || height >= 700;
     const hits = [];
     const gaps = [];
     const page = await open(ROUTES[0], { width, height });
@@ -112,7 +129,7 @@ export async function run() {
       if (band > 1) gaps.push(`${path} (${band}px)`);
     }
     await page.close();
-    check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
+    if (hasRoom) check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
     check(gaps.length === 0, `${width}x${height}: every hero shot fills its frame${gaps.length ? ` — empty frame on ${gaps.join(", ")}` : ""}`);
   }
 

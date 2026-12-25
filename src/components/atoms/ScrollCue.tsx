@@ -11,8 +11,8 @@ const getPageStart = (sentinel: HTMLElement) =>
 /**
  * Whether the cue would cover the end of the content before it, with the page at
  * its top. Worked out from where things rest rather than read off the cue, so a
- * page reloaded halfway down gets the same answer. Offsets, not the cue's own
- * box: its entrance and its fade both move that.
+ * page reloaded halfway down gets the same answer. Sizes and offsets, not the
+ * cue's own position: its entrance and its fade both move that.
  */
 function isOverContent(cue: HTMLElement, sentinel: HTMLElement): boolean {
   const content = cue.previousElementSibling;
@@ -22,9 +22,9 @@ function isOverContent(cue: HTMLElement, sentinel: HTMLElement): boolean {
   const contentEnd =
     getPageStart(sentinel) + content.getBoundingClientRect().bottom - sentinel.getBoundingClientRect().top;
   const foot = window.innerHeight - parseFloat(getComputedStyle(cue).bottom);
-  const cueTop = foot - cue.offsetHeight + link.offsetTop;
-  // Half a pixel of rounding is not an overlap.
-  return contentEnd > cueTop + 1;
+  const cueTop = foot - cue.getBoundingClientRect().height + link.offsetTop;
+  // The box's own edge is not its text, and an iPad mini's falls right here.
+  return contentEnd > cueTop + 2;
 }
 
 /**
@@ -49,8 +49,8 @@ export function ScrollCue({
   target: string;
   label: string;
   /**
-   * Stay away where the hero runs past the screen and the cue would sit on it.
-   * Without this it holds over the content, on its own square of paper.
+   * With no sidebar, stay away where the hero runs past the screen and the cue
+   * would sit on it. Beside the sidebar it always shows (owner, 2026-12-25).
    */
   shouldAvoidContent?: boolean;
 }) {
@@ -93,7 +93,8 @@ export function ScrollCue({
     const cue = cueRef.current;
     const sentinel = document.getElementById("scroll-sentinel");
     if (!shouldAvoidContent || !cue?.previousElementSibling || !sentinel) return;
-    const measure = () => setIsCovering(isOverContent(cue, sentinel));
+    const stacked = window.matchMedia(media.stacked);
+    const measure = () => setIsCovering(stacked.matches && isOverContent(cue, sentinel));
     // The content's size covers the fonts, the width and a change of motion
     // setting, and reports once on its own; the window's height is not in it.
     const content = new ResizeObserver(measure);

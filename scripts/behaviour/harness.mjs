@@ -34,11 +34,17 @@ export const TABLETS = [
 ];
 
 /**
- * Windows of a tablet's width that are shorter than any tablet: a small
- * laptop's browser, a 7-inch tablet on its side. The hero is not fitted to
- * hold its cue there, so the cue is not drawn (scroll-cue.css).
+ * Windows without the sidebar that are shorter than any tablet: a small laptop's
+ * browser at half width, a 7-inch tablet on its side. The hero has no room for its
+ * cue there, so the cue is not drawn (scroll-cue.css).
  */
-export const SHORT_WINDOWS = [[1024, 600], [900, 560], [1024, 640]];
+export const SHORT_WINDOWS = [[900, 560], [1000, 700]];
+
+/**
+ * Windows with the sidebar, where the cue always shows (owner, 2026-12-25): the
+ * shortest ones, an iPad on its side less its browser's bars, and laptops.
+ */
+export const SIDEBAR_WINDOWS = [[1024, 600], [1024, 640], [1024, 700], [1180, 720], [1280, 720], [1366, 768], [1440, 900]];
 
 /** The landing's DriftPilot card, and the whole-page image its hover pans. */
 export const DRIFTPILOT_CARD = '.work-card:has(a[href="/work/driftpilot"])';

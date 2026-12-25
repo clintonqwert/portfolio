@@ -204,11 +204,11 @@
 
       @variant short {
         margin-top: --spacing(6);
+      }
 
-        /* The strip wraps there, and is taller (skill-marquee.css). */
-        @media (prefers-reduced-motion: reduce) {
-          margin-top: --spacing(3);
-        }
+      /* The strip wraps then, and is taller (skill-marquee.css). */
+      @media (prefers-reduced-motion: reduce) and (height < 56rem) {
+        margin-top: --spacing(3);
       }
     }
   }

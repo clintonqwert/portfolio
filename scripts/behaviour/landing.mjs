@@ -110,22 +110,26 @@ export async function run() {
     await page.close();
   }
   // ── the cue covers nothing on the landing, with and without motion ──────
-  // Where the hero runs past the screen, the cue stays away rather than sit on
-  // it. Reduced motion is its own case: the strip wraps there and is taller.
-  // Beyond the tablets: a tablet's screen less its browser's bars, half a
-  // desktop screen, the smallest laptops, and just above the `short` variant.
+  // Beside the sidebar it always shows, so the hero has to leave it room. With
+  // no sidebar it stays away rather than sit on the text. Reduced motion is its
+  // own case: the strip wraps there and is taller. Beyond the tablets: their
+  // screens less the browser's bars, half a desktop screen, the smallest
+  // laptops, and either side of the height where the wrapped strip loosens.
   for (const reduced of [false, true]) {
     const page = await open("/", { width: 1440, height: 900, reduced });
-    for (const [width, height] of [...TABLETS, [768, 950], [960, 900], [1024, 860], [1180, 853], [1280, 720], [1366, 768], [1440, 900]]) {
+    for (const [width, height] of [...TABLETS, [768, 950], [960, 900], [1180, 720], [1280, 720], [1366, 768], [1024, 860], [1180, 853], [1024, 900], [1440, 900]]) {
       await page.setViewport({ width, height });
       await visit(page, "/");
       await settle(page);
       const hit = await coveredByCue(page);
-      check(!hit, `the cue covers nothing on / at ${width}x${height}${reduced ? " with reduced motion" : ""}${hit ? ` (${hit})` : ""}`);
+      const isShown = await page.evaluate(() => {
+        const link = document.querySelector(".scroll-cue__link");
+        return link.checkVisibility() && link.dataset.away === "false";
+      });
+      const motion = reduced ? " with reduced motion" : "";
+      check(!hit, `the cue covers nothing on / at ${width}x${height}${motion}${hit ? ` (${hit})` : ""}`);
+      if (width >= 1024) check(isShown, `the cue shows on / beside the sidebar at ${width}x${height}${motion}`);
     }
-    // The last window has room for it, so staying away everywhere is no way to pass.
-    const isShown = await page.evaluate(() => document.querySelector(".scroll-cue__link")?.dataset.away === "false");
-    check(isShown, `the cue shows on / at 1440x900${reduced ? " with reduced motion" : ""}`);
     await page.close();
   }
   // ── the overview stacked: profile, and playing screenshots ─────────────

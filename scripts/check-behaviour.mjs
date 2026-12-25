@@ -16,10 +16,10 @@
  *    duplicate would silently retarget the cue, the chapter bar and deep links.
  *  - The scroll cue shows on arrival, hides once scrolling starts, returns at
  *    the top, and — as a link — lands the first chapter just under the chapter
- *    bar, with the hash updated. It is drawn on tablets and not on phones or
- *    short windows, and on a tablet it covers nothing in any hero, whose
- *    shot fills its frame.
- *    On the landing it covers nothing in the hero, with or without motion.
+ *    bar, with the hash updated. It always shows beside the sidebar, and on an
+ *    upright tablet, and not on phones or short windows without the sidebar. On
+ *    a tablet it covers nothing in any hero, whose shot fills its frame. On the
+ *    landing that holds on laptops too, with or without motion.
  *  - The chapter bar appears once the hero has gone and names the chapter.
  *  - On a phone the overview carries the rail's profile — portrait, role and
  *    every contact link — and each work card's screenshot loads as it nears

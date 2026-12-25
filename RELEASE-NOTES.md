@@ -65,9 +65,13 @@ shipped them, newest first.
   prop other than `className`, or a name changed later.
 - **Every skill shows under reduced motion.** The skills strip stood still there
   and was cut off at its width. It wraps now.
-- **The landing's scroll cue never covers its hero.** On a short tablet window or
-  a small laptop it sat on the proof points or the skills. It stays away there,
-  and `check:behaviour` holds that with and without reduced motion.
+- **The scroll cue always shows beside the sidebar** (owner, 2026-12-25). It was
+  missing in windows 1024 to 1279px wide and under 768px tall, such as an iPad on
+  its side in a browser. Under 768px tall it is shorter and sits lower.
+- **The landing's scroll cue keeps off its hero.** It sat on the proof points or
+  the skills in short tablet windows and on small laptops. The hero leaves it
+  room on a laptop from 720px tall, and with no sidebar it stays away where it
+  would cover text. `check:behaviour` holds both, with and without motion.
 - **Chapter headings no longer run off a narrow phone** when the reader's default
   font is large. `check:overflow` gained the narrowest phone at 32px.
 - **The skip link has room around its text** when it takes focus.

@@ -124,8 +124,9 @@ repeating the title. The menu's contacts are the same icon buttons.
 On a phone or a tablet every page's first line sits 40px under the bar (the
 hero centres only from lg). On a phone, heroes are only
 as tall as their content, and there is no scroll cue; nor is there in a
-window of a tablet's width shorter than any tablet (md to xl, under 48rem
-tall). On a tablet the cue stays, and a hero with a shot fits one screen: the
+window without the sidebar shorter than any tablet (md to lg, under 48rem
+tall). Beside the sidebar the cue always shows (owner, 2026-12-25). On a
+tablet it stays, and a hero with a shot fits one screen: the
 shot takes the height left, cropped from its top, never taller than its
 picture, and goes under 8rem. On a tablet on its side
 (lg to xl, landscape) the text and a square shot sit side by side over the
@@ -197,7 +198,8 @@ The hero headline is set in capitals at a medium weight, its words rising
 in turn. A hero that fits its viewport reads as a finished page, so a
 **scroll cue** — a thread with dots dropping down it, both after
 architech-template.webflow.io — sits at the fold until the reader starts
-scrolling. On `/` it stays away where it would cover the hero's own text.
+scrolling. On `/`, with no sidebar beside it, it stays away where it would cover
+the hero's own text.
 At ≥1024px a **chapter bar** slides in once the hero has gone, naming the
 current chapter with a scroll-timeline progress line. Both are small
 IntersectionObserver clients;

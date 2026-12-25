@@ -119,11 +119,10 @@
       -webkit-mask-image: none;
       mask-image: none;
 
-      /* Three rows on a tablet on its side, tight enough to leave the cue its place. */
-      @variant lg {
-        @variant short {
-          padding-block: --spacing(1.5);
-        }
+      /* Three rows beside the sidebar, tight enough to leave the cue its place. The
+         rows stop reaching it at 56rem, a little above the `short` variant. */
+      @media (width >= theme(--breakpoint-lg)) and (height < 56rem) {
+        padding-block: --spacing(1.5);
       }
     }
 
@@ -138,10 +137,8 @@
       gap: --spacing(2) --spacing(5);
       width: 100%;
 
-      @variant lg {
-        @variant short {
-          row-gap: --spacing(1);
-        }
+      @media (width >= theme(--breakpoint-lg)) and (height < 56rem) {
+        row-gap: --spacing(1);
       }
 
       &[aria-hidden="true"] {
