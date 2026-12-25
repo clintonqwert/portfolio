@@ -8,6 +8,15 @@
 @custom-variant short (@media (height < 52rem));
 
 /*
+  A window beside the sidebar with no height to spare: a laptop's browser, or an
+  iPad on its side. The scroll cue is shorter there (scroll-cue.css), and under
+  reduced motion the overview's skills, which wrap, sit tighter to stay clear of
+  it (landing-hero.css, skill-marquee.css). From 56rem both have the room. The
+  three have to agree on that height. Used through @variant snug.
+*/
+@custom-variant snug (@media (width >= theme(--breakpoint-lg)) and (height < 56rem));
+
+/*
   A tablet on its side, or any window of that shape: lg to xl wide, wider
   than tall. A case study's hero sets its text beside its shot there, so the
   text steps down to fit a half-width column (page-hero.css). Used through @variant tabland.

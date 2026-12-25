@@ -78,10 +78,9 @@
     above, where it would cover most of the screen: a page there scrolls
     inside its frame, and can look finished at the fold. On a laptop's window, or
     an iPad's on its side, it is shorter and sits lower, which is the 40px the
-    overview needs to keep its skills clear of it from 720px tall. From 56rem the
-    hero has the room.
+    overview needs to keep its skills clear of it from 720px tall.
   */
-  @media (width >= theme(--breakpoint-lg)) and (height < 56rem) {
+  @variant snug {
     .scroll-cue {
       --thread: 60px;
 

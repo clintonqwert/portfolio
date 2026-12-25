@@ -207,8 +207,10 @@
       }
 
       /* The strip wraps then, and is taller (skill-marquee.css). */
-      @media (prefers-reduced-motion: reduce) and (height < 56rem) {
-        margin-top: --spacing(3);
+      @media (prefers-reduced-motion: reduce) {
+        @variant snug {
+          margin-top: --spacing(3);
+        }
       }
     }
   }

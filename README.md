@@ -125,12 +125,13 @@ On a phone or a tablet every page's first line sits 40px under the bar (the hero
 centres only from lg). On a phone, heroes are only as tall as their content, and
 there is no scroll cue; nor is there in a window without the sidebar shorter
 than any tablet (md to lg, under 48rem tall). Beside the sidebar the cue always
-shows (owner, 2026-12-25), shorter in a window under 56rem tall and gone only
-under 30rem, where it would cover most of the screen. On a tablet it stays, and
-a hero with a shot fits one screen: the shot takes the height left, cropped from
-its top, never taller than its picture, and goes under 8rem. On a tablet on its
-side (lg to xl, landscape) the text and a square shot sit side by side over the
-facts box, the text a size smaller (the `tabland` variant).
+shows (owner, 2026-12-25), shorter in a window under 56rem tall (the `snug`
+variant) and gone only under 30rem, where it would cover most of the screen. On
+a tablet it stays, and a hero with a shot fits one screen: the shot takes the
+height left, cropped from its top, never taller than its picture, and goes under
+8rem. On a tablet on its side (lg to xl, landscape) the text and a square shot
+sit side by side over the facts box, the text a size smaller (the `tabland`
+variant).
 The overview tightens its spacing on desktop windows under 52rem tall (the
 `short` variant).
 

@@ -119,9 +119,8 @@
       -webkit-mask-image: none;
       mask-image: none;
 
-      /* Three rows beside the sidebar, tight enough to leave the cue its place. The
-         rows stop reaching it at 56rem, a little above the `short` variant. */
-      @media (width >= theme(--breakpoint-lg)) and (height < 56rem) {
+      /* Three rows beside the sidebar, tight enough to leave the cue its place. */
+      @variant snug {
         padding-block: --spacing(1.5);
       }
     }
@@ -137,7 +136,7 @@
       gap: --spacing(2) --spacing(5);
       width: 100%;
 
-      @media (width >= theme(--breakpoint-lg)) and (height < 56rem) {
+      @variant snug {
         row-gap: --spacing(1);
       }
 
