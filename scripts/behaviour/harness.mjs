@@ -172,6 +172,26 @@ export async function coveredByCue(page) {
   return hit;
 }
 
+/**
+ * The hero's links a click can't reach because the scroll cue's box is over them.
+ * The box is as wide as the page and mostly empty, so nobody sees what it blocks.
+ * What the cue itself is drawn on is coveredByCue's business.
+ */
+export const blockedByCue = (page) =>
+  page.evaluate(() => {
+    const cue = document.querySelector(".scroll-cue");
+    if (!cue?.checkVisibility()) return [];
+    const link = cue.querySelector("a");
+    return [...document.querySelectorAll("#top a")]
+      .filter((el) => !cue.contains(el) && el.checkVisibility())
+      .filter((el) => {
+        const b = el.getBoundingClientRect();
+        const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        return top !== null && cue.contains(top) && (link.dataset.away === "true" || !link.contains(top));
+      })
+      .map((el) => el.textContent.trim().slice(0, 24));
+  });
+
 /** Whichever element is scrolling: <main> at desktop, the document below it. */
 export const scrollTo = (page, y) =>
   page.evaluate((y) => {

@@ -67,11 +67,15 @@ shipped them, newest first.
   and was cut off at its width. It wraps now.
 - **The scroll cue always shows beside the sidebar** (owner, 2026-12-25). It was
   missing in windows 1024 to 1279px wide and under 768px tall, such as an iPad on
-  its side in a browser. Under 768px tall it is shorter and sits lower.
+  its side in a browser. Under 896px tall it is shorter and sits lower,
+  and only under 480px is it gone.
 - **The landing's scroll cue keeps off its hero.** It sat on the proof points or
   the skills in short tablet windows and on small laptops. The hero leaves it
   room on a laptop from 720px tall, and with no sidebar it stays away where it
   would cover text. `check:behaviour` holds both, with and without motion.
+- **Links beside the scroll cue answer a click.** The cue's empty box, as wide as
+  the page, lay over them until the reader scrolled: `driftpilot.ca` on its case
+  study, in a laptop's window.
 - **Chapter headings no longer run off a narrow phone** when the reader's default
   font is large. `check:overflow` gained the narrowest phone at 32px.
 - **The skip link has room around its text** when it takes focus.

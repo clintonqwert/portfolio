@@ -1,5 +1,5 @@
 /** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and beside the sidebar and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
-import { becomes, check, coveredByCue, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, SIDEBAR_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
+import { becomes, blockedByCue, check, coveredByCue, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, SIDEBAR_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
@@ -92,11 +92,15 @@ export async function run() {
   for (const [width, height] of SIDEBAR_WINDOWS) {
     const page = await open(ROUTES[0], { width, height });
     const missing = [];
+    const blocked = [];
     for (const path of ROUTES) {
       if (path !== ROUTES[0]) await visit(page, path);
       if (!(await becomes(page, shown, undefined, 1500))) missing.push(path);
+      await settle(page);
+      for (const name of await blockedByCue(page)) blocked.push(`${path} ${name}`);
     }
     await page.close();
+    check(blocked.length === 0, `${width}x${height}: the cue's box blocks no link in a hero${blocked.length ? ` — ${blocked.join(", ")}` : ""}`);
     check(missing.length === 0, `${width}x${height}: the cue shows beside the sidebar on every page${missing.length ? ` — not on ${missing.join(", ")}` : ""}`);
   }
 

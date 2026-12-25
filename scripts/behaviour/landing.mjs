@@ -1,5 +1,5 @@
 /** The landing page: its first screen, the work cards, their pan on hover and playing on a phone (with Pause), and reduced motion. */
-import { becomes, check, coveredByCue, DRIFTPILOT_CARD, DRIFTPILOT_PAGE, open, settle, TABLETS, visit } from "./harness.mjs";
+import { becomes, blockedByCue, check, coveredByCue, DRIFTPILOT_CARD, DRIFTPILOT_PAGE, open, settle, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the landing's first screen ──────────────────────────────────────────
@@ -117,17 +117,19 @@ export async function run() {
   // laptops, and either side of the height where the wrapped strip loosens.
   for (const reduced of [false, true]) {
     const page = await open("/", { width: 1440, height: 900, reduced });
-    for (const [width, height] of [...TABLETS, [768, 950], [960, 900], [1180, 720], [1280, 720], [1366, 768], [1024, 860], [1180, 853], [1024, 900], [1440, 900]]) {
+    for (const [width, height] of [...TABLETS, [768, 950], [960, 900], [1180, 720], [1280, 720], [1366, 768], [1024, 832], [1280, 832], [1024, 860], [1180, 853], [1024, 900], [1440, 900]]) {
       await page.setViewport({ width, height });
       await visit(page, "/");
       await settle(page);
       const hit = await coveredByCue(page);
+      const blocked = await blockedByCue(page);
       const isShown = await page.evaluate(() => {
         const link = document.querySelector(".scroll-cue__link");
         return link.checkVisibility() && link.dataset.away === "false";
       });
       const motion = reduced ? " with reduced motion" : "";
       check(!hit, `the cue covers nothing on / at ${width}x${height}${motion}${hit ? ` (${hit})` : ""}`);
+      check(blocked.length === 0, `the cue's box blocks no link on / at ${width}x${height}${motion}${blocked.length ? ` (${blocked.join(", ")})` : ""}`);
       if (width >= 1024) check(isShown, `the cue shows on / beside the sidebar at ${width}x${height}${motion}`);
     }
     await page.close();
