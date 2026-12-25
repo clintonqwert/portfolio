@@ -7,14 +7,17 @@
  * It reads the syntax tree, not the text, so only what reaches an element counts
  * as a class: "hidden" in `type="hidden"` or in a sentence doesn't. A class held
  * in a constant, a map or a function of the same file is followed there. A value
- * it can't follow, such as an imported constant, fails, because it would hide
- * what it holds. The one value let through is a prop named className, which is
- * read where it is passed.
+ * it can't follow fails, because it would hide what it holds: an import, a prop,
+ * or a name changed later by more than a plain `=`. The one value let through is
+ * a prop named className, renamed or not, which is read where it is passed.
  *
- * What it can't see: whether a prop's value has a rule. `note--${variant}` only
- * needs some class starting `note--`.
+ * What it can't see: whether a prop's value has a rule, since `note--${variant}`
+ * only needs some class starting `note--`; and a map or list changed through a
+ * second name for it.
  */
 import ts from "typescript";
+
+import { CLASS_NAME, isAssignment, readNames, unwrap } from "./names.mjs";
 
 /**
  * Utilities that place an element inside its parent, at a breakpoint if need be:
@@ -24,8 +27,6 @@ import ts from "typescript";
 const PLACEMENT =
   /^(?:(?:sm|md|lg|xl|2xl|short|tabland):)*-?(?:m[trblxy]?-[\w./-]+|(?:top|right|bottom|left)-[\w./-]+|inset(?:-[xy])?-(?!shadow|ring)[\w./-]+|z-[\w-]+|absolute|self-[a-z]+|justify-self-[a-z]+|place-self-[a-z]+|col-[\w-]+|row-[\w-]+|order-[\w-]+|shrink(?:-\d+)?|grow(?:-\d+)?|basis-[\w./-]+)$/;
 
-/** An attribute or prop that carries classes. */
-const CLASS_NAME = /^class$|[cC]lassName$/;
 /** Where a value that isn't known here sits inside a class: `note--${variant}`. */
 const HOLE = "${}";
 
@@ -49,31 +50,6 @@ function isAllowedClass(name, defined) {
   return defined.has(name) || PLACEMENT.test(name);
 }
 
-/** The value itself, out of its parentheses and type assertions. */
-function unwrap(node) {
-  let inner = node;
-  while (
-    ts.isParenthesizedExpression(inner) || ts.isAsExpression(inner) ||
-    ts.isSatisfiesExpression(inner) || ts.isNonNullExpression(inner)
-  ) inner = inner.expression;
-  return inner;
-}
-
-/** What each name in a file is set to: its constants, functions and prop defaults. */
-function readDeclarations(file) {
-  const values = new Map();
-  const visit = (node) => {
-    const isValue = (ts.isVariableDeclaration(node) || ts.isBindingElement(node)) && node.initializer;
-    if ((isValue || ts.isFunctionDeclaration(node)) && node.name && ts.isIdentifier(node.name)) {
-      const value = isValue ? unwrap(node.initializer) : node;
-      values.set(node.name.text, [...(values.get(node.name.text) ?? []), value]);
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(file);
-  return values;
-}
-
 /** Each value a function can return, leaving out the functions inside it. */
 function returnedValues(fn) {
   if (fn.body && !ts.isBlock(fn.body)) return [fn.body];
@@ -95,7 +71,7 @@ class ClassReader {
   #following = new Set();
 
   constructor(file) {
-    this.declared = readDeclarations(file);
+    this.names = readNames(file);
   }
 
   /** Read one value that ends up as a class. */
@@ -168,33 +144,43 @@ class ClassReader {
     else this.unread.push(node);
   }
 
+  /** What a call passes to a parameter named className of a function in this file. */
+  readArguments(call) {
+    if (!ts.isIdentifier(call.expression)) return;
+    for (const fn of this.names.get(call.expression.text)?.values.filter(ts.isFunctionLike) ?? []) {
+      fn.parameters.forEach(({ name }, i) => {
+        const value = call.arguments.slice(0, i + 1).find(ts.isSpreadElement) ?? call.arguments[i];
+        if (value && ts.isIdentifier(name) && CLASS_NAME.test(name.text)) this.read(value);
+      });
+    }
+  }
+
   #readName(node) {
-    if (node.text === "undefined") return;
-    // A prop's own name: what it holds is read where it is passed.
-    if (CLASS_NAME.test(node.text) && !this.declared.has(node.text)) return;
-    this.#follow(node, (value) => this.read(value));
+    if (node.text !== "undefined") this.#follow(node, (value) => this.read(value));
   }
 
   /** `LOOK[size]` or `LOOK.small`: every value the map holds. */
   #readMember(node) {
+    if (!ts.isIdentifier(node.expression)) return this.unread.push(node);
     const member = ts.isPropertyAccessExpression(node) ? node.name.text : "";
-    // next/font's class for a font's CSS variable, and a className among props.
-    if (member === "variable" || CLASS_NAME.test(member)) return;
-    if (!ts.isIdentifier(node.expression)) this.unread.push(node);
-    else this.#follow(node.expression, (map) => {
+    const holder = this.names.get(node.expression.text);
+    if (holder?.isProps && CLASS_NAME.test(member)) return;
+    // next/font's class for a font's CSS variable.
+    if (member === "variable" && holder?.values.every(ts.isCallExpression)) return;
+    this.#follow(node.expression, (map) => {
       if (!ts.isObjectLiteralExpression(map)) return false;
       this.#readAll(map.properties.map((p) => p.initializer ?? p));
     });
   }
 
   /** Read what a name in this file is set to. `readValue` returns false for a value of the wrong kind. */
-  #follow(name, readValue) {
-    const values = this.declared.get(name.text);
-    if (!values) this.unread.push(name);
-    if (!values || this.#following.has(name.text)) return;
-    this.#following.add(name.text);
-    for (const value of values) if (readValue(value) === false) this.unread.push(name);
-    this.#following.delete(name.text);
+  #follow(id, readValue) {
+    const name = this.names.get(id.text);
+    if (!name || name.isOpen || (name.values.length === 0 && !name.isClassProp)) this.unread.push(id);
+    if (!name || this.#following.has(id.text)) return;
+    this.#following.add(id.text);
+    for (const value of name.values) if (readValue(value) === false) this.unread.push(id);
+    this.#following.delete(id.text);
   }
 }
 
@@ -205,20 +191,28 @@ const isJoiner = (node) => ts.isIdentifier(node.expression) && /^(cn|clsx)$/.tes
 const isEmptyValue = (node) =>
   [ts.SyntaxKind.FalseKeyword, ts.SyntaxKind.TrueKeyword, ts.SyntaxKind.NullKeyword, ts.SyntaxKind.NumericLiteral].includes(node.kind);
 
+/** The values a call hands to an element as classes. */
+function calledValues(node) {
+  if (isJoiner(node)) return [node];
+  if (!ts.isPropertyAccessExpression(node.expression)) return [];
+  const { expression: holder, name: method } = node.expression;
+  const [first, second] = node.arguments;
+  if (method.text === "setAttribute") return first?.text === "class" && second ? [second] : [];
+  if (!/\bclassList$/.test(holder.getText())) return [];
+  // toggle's second argument is a condition.
+  if (method.text === "toggle") return node.arguments.slice(0, 1);
+  return /^(add|remove|replace)$/.test(method.text) ? [...node.arguments] : [];
+}
+
 /** The values a node hands to an element as classes. */
 function classValues(node) {
-  if (ts.isCallExpression(node)) {
-    if (isJoiner(node)) return [node];
-    const callee = node.expression;
-    const isClassList = ts.isPropertyAccessExpression(callee) && /\bclassList$/.test(callee.expression.getText());
-    return isClassList && /^(add|remove|toggle|replace)$/.test(callee.name.text) ? node.arguments.filter(ts.isStringLiteralLike) : [];
+  if (ts.isCallExpression(node)) return calledValues(node);
+  if (isAssignment(node)) {
+    return ts.isPropertyAccessExpression(node.left) && CLASS_NAME.test(node.left.name.text) ? [node.right] : [];
   }
-  if (ts.isBinaryExpression(node)) {
-    const isSet = node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left);
-    return isSet && CLASS_NAME.test(node.left.name.text) ? [node.right] : [];
-  }
-  const isNamed = (ts.isJsxAttribute(node) || ts.isPropertyAssignment(node) || ts.isBindingElement(node)) && CLASS_NAME.test(node.name.getText());
-  if (!isNamed || !node.initializer) return [];
+  if (ts.isShorthandPropertyAssignment(node)) return CLASS_NAME.test(node.name.text) ? [node.name] : [];
+  const isHolder = ts.isJsxAttribute(node) || ts.isPropertyAssignment(node) || ts.isBindingElement(node);
+  if (!isHolder || !node.initializer || !CLASS_NAME.test((node.propertyName ?? node.name).text)) return [];
   const value = ts.isJsxExpression(node.initializer) ? node.initializer.expression : node.initializer;
   return value ? [value] : [];
 }
@@ -229,6 +223,7 @@ export function classProblems(path, source, defined) {
   const reader = new ClassReader(file);
   const visit = (node) => {
     for (const value of classValues(node)) reader.read(value);
+    if (ts.isCallExpression(node)) reader.readArguments(node);
     ts.forEachChild(node, visit);
   };
   visit(file);
