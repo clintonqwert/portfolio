@@ -138,4 +138,18 @@
       transform: none;
     }
   }
+
+  /* The site's standard colour change. */
+  .fade-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+  }
+
+  /* The site's standard small move: a link's arrow answering the pointer. */
+  .fast-move {
+    transition-property: transform, translate, scale, rotate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+  }
 }

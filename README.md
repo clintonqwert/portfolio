@@ -26,10 +26,10 @@ npm run dev
 | `npm run typecheck` | `next typegen` then `tsc --noEmit` |
 | `npm run lint` | ESLint, `next/core-web-vitals` + TypeScript, plus the code standard: levels, content imports, named exports, size, `any`, naming |
 | `npm run check:claims` | Scans every `.ts` and `.tsx` file under `src/` for retired claims |
-| `npm run check:structure` | File and folder names follow the standard, and no component or stylesheet holds a raw colour outside the token blocks; runs inside `build` |
+| `npm run check:structure` | File and folder names follow the standard, and no component or stylesheet holds a raw colour outside the token blocks, and a class in markup has a rule or only places the element; runs inside `build` |
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
 | `npm run check:contrast` | WCAG 2.2 AA on both palettes, and no see-through text colour in components or CSS |
-| `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, thirteen viewports (three at a 20px default font, three phones at 24px or 32px); needs a server |
+| `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, fourteen viewports (three at a 20px default font, four phones at 24px or 32px); needs a server |
 | `npm run check:behaviour` | What the pages promise, one module per surface in `scripts/behaviour/`: the landing and its work cards, the rail (it fits a 768px-tall window), the reading order, the phone menu, recordings that fetch nothing until seen, roadmap links, brand icons, share images, the `/gaps` redirect, landmarks, search titles, the 404's tags, focus and reduced motion; needs a server |
 | `npm run check:logos` | Skill logos match the generator and the skill list |
 | `npm run gen:logos` | Regenerate `src/lib/logos.ts` from simple-icons |
@@ -59,11 +59,12 @@ ProjectOS `01-Engineering/coding-standards.md`.
 ```
 src/app/              Routes. Metadata and layout only, no markup that belongs in a component.
 src/components/
-  atoms/              One element or control — buttons, icons, the scroll cue — and the class recipes
+  atoms/              One element or control — buttons, icons, the scroll cue
   molecules/          A few atoms doing one job — work cards, screenshots, the wordmark
   organisms/          A complete region of a page — the rail, heroes, chapters, lists
     case-study/       Case-study-only regions — stack list, measured figures, budget table
 src/styles/shared/    CSS classes that two or more components use
+src/styles/components/  One CSS file per component, BEM
 src/lib/content/      Typed async accessors. The only place facts live.
 src/lib/seo.ts        Central metadata and JSON-LD builders
 src/lib/design-tokens.ts  Mirrors the tokens in src/app/globals.css
@@ -110,7 +111,7 @@ content.
 Below 1024px the rail becomes a sticky bar in the page's gutter: the wordmark,
 with the breadcrumb under it (the pages drop their own below 1024px), and a
 **Menu** button. Menu opens the rail's own list as a full-screen sheet (a
-modal `<dialog>`, so focus stays in it and Esc closes it) with 38px rows,
+modal `<dialog>`, so focus stays in it and Esc closes it) with rows of about 37px,
 so the whole menu fits a 375×800 screen,
 the portrait, role and an icon-only theme toggle at the top, and the résumé
 and contacts at the foot. On the overview the hero opens with a profile card
@@ -120,15 +121,17 @@ a tablet, and the skills strip is its rule. The bar has the name, so the
 card leaves it out, and the headline says what the work is rather than
 repeating the title. The menu's contacts are the same icon buttons.
 
-On a phone or a tablet every page's first line sits 40px under the bar (the
-hero centres only from lg). On a phone, heroes are only
-as tall as their content, and there is no scroll cue; nor is there in a
-window of a tablet's width shorter than any tablet (md to xl, under 48rem
-tall). On a tablet the cue stays, and a hero with a shot fits one screen: the
-shot takes the height left, cropped from its top, never taller than its
-picture, and goes under 8rem. On a tablet on its side
-(lg to xl, landscape) the text and a square shot sit side by side over the
-facts box, the text a size smaller (the `tabland` variant).
+On a phone or a tablet every page's first line sits 40px under the bar (the hero
+centres only from lg). On a phone, heroes are only as tall as their content, and
+there is no scroll cue; nor is there in a window without the sidebar shorter
+than any tablet (md to lg, under 48rem tall). Beside the sidebar the cue always
+shows (owner, 2026-12-25), shorter in a window under 56rem tall (the `snug`
+variant) and gone only under 30rem, where it would cover most of the screen. On
+a tablet it stays, and a hero with a shot fits one screen: the shot takes the
+height left, cropped from its top, never taller than its picture, and goes under
+8rem. On a tablet on its side (lg to xl, landscape) the text and a square shot
+sit side by side over the facts box, the text a size smaller (the `tabland`
+variant).
 The overview tightens its spacing on desktop windows under 52rem tall (the
 `short` variant).
 
@@ -142,10 +145,9 @@ work** (four cards named by the capability each proves), **How I work**,
 **Experience**, **What's next, and what's still missing** (the roadmap's stages
 and the open gaps), and **Start a conversation**, the page's one ink block.
 
-Chrome shares two small modules: `src/components/atoms/Icons.tsx` (the
-stroke icons and the filled marks) and `src/components/atoms/recipes.ts` (the
-hairline control, its label and the transition timing), so a control is styled
-in one place.
+Chrome shares `src/components/atoms/Icons.tsx` (the stroke icons and the filled
+marks) and the `.ring-control` class (the hairline control), so a control is
+styled in one place.
 
 A work card shows its live page through a window onto a whole-page capture
 that pans down while the card is hovered or focused, a scroll preview of the
@@ -197,33 +199,35 @@ The hero headline is set in capitals at a medium weight, its words rising
 in turn. A hero that fits its viewport reads as a finished page, so a
 **scroll cue** — a thread with dots dropping down it, both after
 architech-template.webflow.io — sits at the fold until the reader starts
-scrolling. At ≥1024px a **chapter
-bar** slides in once the hero has gone, naming the current chapter with a
-scroll-timeline progress line. Both are small IntersectionObserver clients;
+scrolling. On `/`, with no sidebar beside it, it stays away where it would cover
+the hero's own text.
+At ≥1024px a **chapter bar** slides in once the hero has gone, naming the
+current chapter with a scroll-timeline progress line. Both are small
+IntersectionObserver clients;
 every other motion is CSS — scroll-driven where it tracks reading, off under
 `prefers-reduced-motion`, and never gating content that is otherwise
 visible.
 
 ### CSS conventions
 
-The site is moving from utilities at the call site to named classes, one CSS
-file per component (ProjectOS `02-Architecture/styling.md`). Until a component
-converts, it keeps its utilities.
+The site uses named classes, one CSS file per component (ProjectOS
+`02-Architecture/styling.md`). A utility in markup only places a component inside
+its parent, and `check:structure` fails anything else.
 
 ```
-src/app/globals.css        Tailwind, the tokens, the base layer, and component classes not yet moved
-src/app/article.css        The pages' layer: chapters, chapter bar, figures. Also moving out
+src/app/globals.css        Tailwind, the tokens and the base layer
 src/styles/shared/         Classes that two or more components use
-  type.css                 .label .meta .display-hero .display-tight .figure-value
-  motion.css               .rise .enter .hero-word .shot-reveal, and the drawn-line, unveil and page-pan keyframes
-  surface.css              .chip .ring-control .shot-frame .shot-frame__media
-  layout.css               .sheet .hero .titleblock
-src/styles/components/     One file per converted component, listed in index.css
+  type.css                 .label .meta .display-hero .display-tight .figure-value .body-relaxed .role-label
+  motion.css               .rise .enter .hero-word .shot-reveal .fade-colors .fast-move, and the shared keyframes
+  surface.css              .chip .ring-control .shot-frame .shot-frame__media .index-chip .portrait
+  layout.css               .sheet .hero .hero-sheet .titleblock .ruled-list .ruled-row .split-row
+                           .gap-name .gap-consequence .fine-print
+  link.css                 .text-link .source-link
+src/styles/components/     One file per component, listed in index.css in level order
 ```
 
 A type role never sets colour — the same `.label` is ink in a chapter head and
-faint in a figure — so colour stays with the component. In the classes not yet
-moved, a hyphen means "part of" (`.marquee-track`), never "variant of".
+faint in a figure — so colour stays with the component.
 
 After a styling refactor, `scripts/compare-styles.mjs` compares the new build
 with an old one: computed styles at rest, hovered and focused, and screenshots
@@ -254,24 +258,23 @@ Anything under 24px fails the WCAG 2.2 target minimum.
 
 ### Prose is one column
 
-Chapter prose (`.flow`) is one measured column at 17px, never CSS
+Chapter prose (`.passage-chapters__flow`) is one measured column at 17px, never CSS
 multi-column. Detail pages once flowed prose into columns to avoid scrolling,
 and column balance fills whatever height it is given — so every short case
 study became three-line columns over a third of a screen of blank panel.
 
-Fit is measured, not assumed: every route is checked at thirteen viewports for
+Fit is measured, not assumed: every route is checked at fourteen viewports for
 silently clipped `overflow:hidden` boxes, unreachable fixed panels and
 horizontal overflow.
 
 ### The marquee
 
-`.marquee-track` renders the skill list twice and translates by exactly `-50%`,
+`.skill-marquee__track` renders the skill list twice and translates by exactly `-50%`,
 which is what makes the loop seamless. The duplicate is `aria-hidden`, so a
-screen reader hears the list once. Motion pauses on hover **and** on
-`focus-within`, so a keyboard user can stop it to read. Under
-`prefers-reduced-motion` the animation is removed and the strip becomes an
-ordinary horizontal scroller — the content stays reachable rather than
-disappearing with the motion.
+screen reader hears the list once. Motion pauses on hover. Nothing in the strip
+takes focus, so the keyboard has no way to pause it yet. Under
+`prefers-reduced-motion` nothing moves: the strip wraps to show every skill,
+and the duplicate isn't drawn.
 
 ### Themes
 

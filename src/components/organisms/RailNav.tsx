@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { EASE } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 import type { NavEntry, NavHeading, NavLink } from "@/types/content";
 
@@ -56,26 +55,11 @@ function grouped(entries: NavEntry[]): (NavLink | NavGroup)[] {
 /**
  * One row of the rail, shared by links and by a heading that is also a page.
  *
- * Labels are set in capitals, the voice of every page's hero title. The page
- * you are on is an ink pill: the row is the site's .chip, its label set
- * semibold, and its number reversed with it. Other rows answer the pointer
- * with the overlay fill and ink text, and nothing moves, so the rows hold still
- * from page to page.
- *
- * In the rail, 5px padding on a 20px line is a 30px row: over the 24px WCAG
- * 2.2 target floor, and short enough to fit a 1366x768 window (32px rows put
- * it 11px over). In the phone's sheet the rows are 38px: well over the
- * target floor, and short enough that the whole menu, under its two-line
- * wordmark, fits a 375x800 phone.
- * outline-offset-2 keeps the focus ring off the pill's own ink.
+ * The page you are on is an ink pill: the row is the site's .chip, its label
+ * set semibold, and its number reversed with it (rail-nav.css).
  */
 function rowClass(isCurrent: boolean, isRoomy: boolean) {
-  return cn(
-    "group relative flex items-center gap-2 px-2.5 font-display uppercase leading-5 tracking-[0.06em] no-underline outline-offset-2 transition-colors",
-    EASE,
-    isRoomy ? "py-[9px] text-sm" : "py-[5px] text-xs",
-    isCurrent ? "chip font-semibold" : "font-medium text-rail-muted hover:bg-overlay hover:text-rail-ink",
-  );
+  return cn("fade-colors rail-nav__row", isRoomy && "rail-nav__row--roomy", isCurrent && "chip");
 }
 
 function RailList({ links, isRoomy }: { links: NavEntry[]; isRoomy: boolean }) {
@@ -83,7 +67,7 @@ function RailList({ links, isRoomy }: { links: NavEntry[]; isRoomy: boolean }) {
   const isCurrent = (href: string) => href === pathname;
 
   return (
-    <ul className="space-y-px">
+    <ul className="rail-nav">
       {grouped(links).map((item) => {
         if (item.kind === "link") {
           return <RailLink key={item.href} link={item} isCurrent={isCurrent(item.href)} isRoomy={isRoomy} />;
@@ -91,10 +75,8 @@ function RailList({ links, isRoomy }: { links: NavEntry[]; isRoomy: boolean }) {
 
         const { heading } = item;
         const isHeadingCurrent = heading.href ? isCurrent(heading.href) : false;
-        // my-2 separates a group from its neighbours. The margins collapse,
-        // so the pages after the last group get the same 8px the groups do.
         return (
-          <li key={heading.label} className="my-2">
+          <li key={heading.label} className="rail-nav__group">
             {heading.href ? (
               // A heading that is also a page (AutoTrader.ca) is a row like
               // any link, with a number. One that is not (DriftPilot Studio)
@@ -106,17 +88,15 @@ function RailList({ links, isRoomy }: { links: NavEntry[]; isRoomy: boolean }) {
                 className={rowClass(isHeadingCurrent, isRoomy)}
               >
                 {heading.label}
-                {heading.index ? <Index value={heading.index} isCurrent={isHeadingCurrent} /> : null}
+                {heading.index ? <Index value={heading.index} /> : null}
               </Link>
             ) : (
-              <span className="block px-2.5 pb-1 pt-1.5 font-display text-3xs font-medium uppercase tracking-[0.1em] text-rail-muted">
+              <span className="rail-nav__caption">
                 {heading.label}
               </span>
             )}
 
-            {/* The group's pages are set in under their heading, so the pill
-                on a nested page starts at the indent too. */}
-            <ul className="ml-3 mt-px space-y-px">
+            <ul className="rail-nav__sublist">
               {item.links.map((link) => (
                 <RailLink key={link.href} link={link} isCurrent={isCurrent(link.href)} isRoomy={isRoomy} />
               ))}
@@ -144,8 +124,8 @@ function RailLink({
         aria-current={isCurrent ? "page" : undefined}
         className={rowClass(isCurrent, isRoomy)}
       >
-        <span className="min-w-0 truncate">{link.label}</span>
-        <Index value={link.index} isCurrent={isCurrent} />
+        <span className="rail-nav__label">{link.label}</span>
+        <Index value={link.index} />
       </Link>
     </li>
   );
@@ -158,17 +138,9 @@ function RailLink({
  * recedes until its row is hovered. data-index is what the behaviour check
  * reads to hold it equal to the hero's.
  */
-function Index({ value, isCurrent }: { value: string; isCurrent: boolean }) {
+function Index({ value }: { value: string }) {
   return (
-    <span
-      aria-hidden="true"
-      data-index
-      className={cn(
-        "ml-auto meta leading-none transition-colors",
-        EASE,
-        !isCurrent && "text-rail-muted group-hover:text-rail-ink",
-      )}
-    >
+    <span aria-hidden="true" data-index className="meta fade-colors rail-nav__index">
       {value}
     </span>
   );

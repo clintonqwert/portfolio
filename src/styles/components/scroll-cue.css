@@ -6,7 +6,8 @@
     A hero that fits its viewport reads as a finished page, so this closes the
     hero: at the bottom of the screen when the content fits, after the content
     when it does not (see PageHero). The script only decides when to hide it:
-    once scrolling has started.
+    once scrolling has started, and on the landing, with no sidebar beside it,
+    where it would cover the hero's own text.
 
     Round dots, where everything else here is square: the dot is the motif
     being borrowed, and the palette keeps the few genuinely round things for
@@ -24,11 +25,15 @@
     keeps the sheet's left edge, which a fixed element would have to compute.
   */
   .scroll-cue {
+    --thread: 88px;
+
     position: sticky;
     bottom: max(--spacing(5), env(safe-area-inset-bottom));
     margin-top: auto;
     padding-top: --spacing(10);
     z-index: var(--z-sticky);
+    /* As wide as the page and mostly empty: a click there is for what is under it. */
+    pointer-events: none;
   }
 
   @variant lg {
@@ -58,24 +63,38 @@
 
   /*
     Nor a window of a tablet's width that is shorter than any tablet: under
-    48rem (768px) tall between md and xl. A tablet's hero is fitted to hold
-    its text, facts and the cue (.hero-fit); a shorter window has no room
-    for all three, and the cue, held at the foot of the screen, landed on
-    the facts box (1024x600, 900x560). The shortest tablet the hero is
-    fitted to is 1024x768, an iPad on its side.
+    48rem (768px) tall between md and lg. An upright tablet's hero is fitted to
+    hold its text, facts and the cue (page-hero.css); a shorter window has no
+    room for all three, and the cue landed on the facts box (900x560).
   */
-  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height < 48rem) {
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-lg)) and (height < 48rem) {
     .scroll-cue {
       display: none;
     }
   }
 
   /*
-    A borderless square of paper behind it (owner, 2026-10-31): where the
-    hero runs past the screen and the cue holds over content, it covers that
-    content cleanly instead of tangling with it, and where it rests on empty
-    page it cannot be seen. The padding is taken back with a negative margin,
-    so the dot still sits on the headline's first letter.
+    Beside the sidebar it always shows (owner, 2026-12-25), short of the 30rem
+    above, where it would cover most of the screen: a page there scrolls
+    inside its frame, and can look finished at the fold. On a laptop's window, or
+    an iPad's on its side, it is shorter and sits lower, which is the 40px the
+    overview needs to keep its skills clear of it from 720px tall.
+  */
+  @variant snug {
+    .scroll-cue {
+      --thread: 60px;
+
+      bottom: --spacing(5);
+    }
+  }
+
+  /*
+    A borderless square of paper behind it (owner, 2026-10-31): where a
+    page's hero runs past the screen and the cue holds over content, it covers
+    that content cleanly instead of tangling with it, and where it rests on
+    empty page it cannot be seen. With no sidebar, the landing's cue stays away
+    there instead. The padding is taken back with a negative margin, so the dot
+    still sits on the headline's first letter.
   */
   .scroll-cue__link {
     display: inline-flex;
@@ -86,6 +105,7 @@
     color: var(--color-fg);
     text-decoration-line: none;
     background-color: var(--color-surface);
+    pointer-events: auto;
     transition:
       opacity var(--duration-normal) var(--ease-out-quart),
       transform var(--duration-normal) var(--ease-out-quart);
@@ -110,7 +130,7 @@
   .scroll-cue__thread {
     position: relative;
     width: 11px;
-    height: 88px;
+    height: var(--thread);
     flex-shrink: 0;
   }
 
@@ -147,14 +167,14 @@
     }
   }
 
-  /* Falls the thread's length (88 − 11) and shrinks to 6%, as the reference
-     does: gathering speed, then gone. */
+  /* Falls the thread's length, less the dot's own 11px, and shrinks to 6%, as the
+     reference does: gathering speed, then gone. */
   @keyframes drop {
     from {
       transform: translateY(0) scale(1);
     }
     to {
-      transform: translateY(77px) scale(0.06);
+      transform: translateY(calc(var(--thread) - 11px)) scale(0.06);
     }
   }
 }

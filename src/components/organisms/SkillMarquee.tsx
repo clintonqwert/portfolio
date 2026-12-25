@@ -15,12 +15,11 @@ const symbolId = (skill: string) =>
  *
  * The track is rendered twice and translated by exactly -50%, which is what
  * makes the loop seamless; the duplicate is aria-hidden so a screen reader
- * hears the list once. Motion pauses on hover and on focus-within, so a
- * keyboard user can stop it to read.
+ * hears the list once. Motion pauses on hover. Nothing in the strip takes
+ * focus, so the keyboard has no way to pause it.
  *
- * Under prefers-reduced-motion the animation is removed entirely and the strip
- * becomes an ordinary horizontal scroller — the content stays reachable rather
- * than disappearing with the motion.
+ * Under prefers-reduced-motion nothing moves: the strip wraps to show every
+ * skill, and the duplicate isn't drawn.
  *
  * Marks are defined once in a sprite and referenced with <use>. Inlining each
  * path would ship it twice because the track is duplicated — 54kB of path data
@@ -36,9 +35,9 @@ export function SkillMarquee({ skills }: { skills: string[] }) {
   const marks = skills.filter((skill) => LOGOS[skill]);
 
   return (
-    <section aria-label="Skills" className="marquee shrink-0 overflow-hidden">
+    <section aria-label="Skills" className="skill-marquee">
       {/* The sprite. aria-hidden and zero-sized: it is a definition, not content. */}
-      <svg width="0" height="0" aria-hidden="true" className="absolute">
+      <svg width="0" height="0" aria-hidden="true" className="skill-marquee__sprite">
         <defs>
           {marks.map((skill) => (
             <symbol key={skill} id={symbolId(skill)} viewBox="0 0 24 24">
@@ -48,28 +47,28 @@ export function SkillMarquee({ skills }: { skills: string[] }) {
         </defs>
       </svg>
 
-      <div className="marquee-track flex w-max items-center">
+      <div className="skill-marquee__track">
         {[false, true].map((isClone) => (
           <ul
             key={String(isClone)}
             aria-hidden={isClone || undefined}
-            className="flex w-max items-center"
+            className="skill-marquee__list"
           >
             {skills.map((skill) => (
               <li
                 key={skill}
-                className="relative flex shrink-0 items-center gap-2 whitespace-nowrap pr-7 after:absolute after:right-[14px] after:top-1/2 after:h-[14px] after:w-px after:-translate-y-1/2 after:bg-line after:content-['']"
+                className="skill-marquee__item"
               >
                 {LOGOS[skill] ? (
                   <svg
                     aria-hidden="true"
-                    className="size-4 shrink-0 fill-current text-fg"
+                    className="skill-marquee__logo"
                     viewBox="0 0 24 24"
                   >
                     <use href={`#${symbolId(skill)}`} />
                   </svg>
                 ) : null}
-                <span className="font-mono text-xs text-muted">{skill}</span>
+                <span className="skill-marquee__name">{skill}</span>
               </li>
             ))}
           </ul>

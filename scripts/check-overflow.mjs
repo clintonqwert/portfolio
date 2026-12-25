@@ -67,6 +67,8 @@ const VIEWPORTS = [
   // 1.4.4 asks). The overview's headline ran 39px and 83px off the side.
   { name: "320x693 at 24px", width: 320, height: 693, font: 24 },
   { name: "390x844 at 32px", width: 390, height: 844, font: 32 },
+  // The narrowest phone at 32px: chapter headings ran up to 46px off the side.
+  { name: "320x693 at 32px", width: 320, height: 693, font: 32 },
 ];
 
 const browser = await puppeteer.launch({
@@ -121,8 +123,8 @@ try {
         // content the title block ever cut off would have passed unseen.
         const loses = (v) => v === "hidden" || v === "clip";
         const intentional = (el) =>
-          el.classList.contains("sr-only") ||
-          el.closest(".marquee") !== null ||
+          el.classList.contains("site-shell__skip") ||
+          el.closest(".skill-marquee") !== null ||
           // The scroll cue's dots fall the length of its thread and shrink
           // away — that is the animation. Decorative and aria-hidden.
           el.classList.contains("scroll-cue__thread") ||
@@ -140,7 +142,7 @@ try {
           // render one; only line-clamp does it without `text-overflow`.
           getComputedStyle(el).textOverflow === "ellipsis" ||
           getComputedStyle(el).webkitLineClamp !== "none" ||
-          // sr-only skip links are 1px boxes by construction.
+          // The skip link is a 1px box by construction.
           el.clientWidth <= 1 ||
           el.clientHeight <= 1;
 

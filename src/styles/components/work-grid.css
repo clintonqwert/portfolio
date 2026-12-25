@@ -1,0 +1,10 @@
+@layer components {
+  .work-grid {
+    display: grid;
+    gap: --spacing(6);
+
+    @variant md {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

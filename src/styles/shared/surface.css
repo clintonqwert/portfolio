@@ -67,4 +67,18 @@
     width: 100%;
     height: auto;
   }
+
+  /* A small number in a chip: a page's index, a chapter's number. */
+  .index-chip {
+    padding: --spacing(0.5) --spacing(1.5);
+    line-height: 1;
+  }
+
+  /* The portrait, wherever it appears: each place sets its own size. */
+  .portrait {
+    background-color: var(--color-overlay);
+    object-fit: cover;
+    object-position: top;
+    box-shadow: inset 0 0 0 1px var(--color-rail-line);
+  }
 }

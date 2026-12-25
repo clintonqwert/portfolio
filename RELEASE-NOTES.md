@@ -54,6 +54,35 @@ shipped them, newest first.
   canonical and said "index, follow". `check:behaviour` covers all three.
 - **The browser checks exit once they have a verdict.** Google's updater can
   outlive Chrome holding its output pipes, which left them hanging.
+- **Organisms and routes use named classes, and the conversion is done.** Markup
+  that routes held moves into `MoreLink`, `Note`, `PrincipleList`, `GapsSummary`,
+  `WorkGrid` and `SiteShell`. `article.css` and `recipes.ts` are gone, and
+  `tailwind-merge` with them. Pressing a rail row, a chapter link or a text link
+  now looks like its hover. The pages otherwise look the same.
+- **`check:structure` fails a class in markup** that has no rule in a stylesheet,
+  unless it only places the element inside its parent. It follows a class held in
+  a constant, a map or a function, and fails one it can't follow: an import, a
+  prop other than `className`, a name changed later, or an argument of a function
+  that is handed on rather than called.
+- **Every skill shows under reduced motion.** The skills strip stood still there
+  and was cut off at its width. It wraps now.
+- **The scroll cue always shows beside the sidebar** (owner, 2026-12-25). It was
+  missing in windows 1024 to 1279px wide and under 768px tall, such as an iPad on
+  its side in a browser. Under 896px tall it is shorter and sits lower,
+  and only under 480px is it gone. In the windows it was missing from, a case
+  study's screenshot gives it the room and can be over a third shorter.
+- **The landing's scroll cue keeps off its hero.** It sat on the proof points or
+  the skills in short tablet windows and on small laptops. The hero leaves it
+  room on a laptop from 720px tall, and with no sidebar it stays away where it
+  would cover text. `check:behaviour` holds both, with and without motion.
+- **Links beside the scroll cue answer a click.** The cue's empty box, as wide as
+  the page, lay over them until the reader scrolled: `driftpilot.ca` on its case
+  study, in a laptop's window.
+- **Chapter headings no longer run off a narrow phone** when the reader's default
+  font is large. `check:overflow` gained the narrowest phone at 32px.
+- **The skip link has room around its text** when it takes focus.
+- **`check:behaviour` names the pages whose card shows a screenshot**, so a renamed
+  class can't skip that check. It covers the skills strip and the skip link too.
 
 ## v2.2.0 — 2026-12-13
 

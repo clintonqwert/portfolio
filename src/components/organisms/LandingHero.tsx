@@ -4,7 +4,6 @@ import { SkillMarquee } from "@/components/organisms/SkillMarquee";
 import { ResumeButton } from "@/components/atoms/ResumeButton";
 import { ScrollCue } from "@/components/atoms/ScrollCue";
 import type { ProofPoint } from "@/types/content";
-import { EASE } from "@/components/atoms/recipes";
 
 /**
  * The landing's first screen: who this is, what they do, the proof, and the
@@ -42,24 +41,18 @@ export function LandingHero({
 }) {
   return (
     <section id="top" aria-labelledby="page-title" className="hero">
-      {/* pt-10 with no centring below lg: every page's first line sits 40px
-          under the bar on a phone or a tablet, the overview's portrait and a
-          case study's kicker alike (owner, 2026-12-05). From lg the argument
-          centres in the height it has, as before. */}
-      <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8 lg:short:pb-5 lg:short:pt-5">
-        <div className="flex flex-col lg:my-auto lg:pt-12 lg:short:pt-2">
+      <div className="sheet hero-sheet landing-hero__sheet">
+        <div className="landing-hero__content">
           {/* Below lg: the profile, then the skills strip as its rule (the
               strip is ordered up to it), then the headline. */}
-          {profile ? <div className="order-first lg:hidden">{profile}</div> : null}
+          {profile ? <div className="landing-hero__profile">{profile}</div> : null}
           {/* One span per word, so each can rise a beat after the last. The
               heading is named from the plain text, so assistive tech reads the
               sentence, not a list of words. */}
           <h1
             id="page-title"
             aria-label={headline}
-            // The rem minimum grows with the reader's default font; 11.25vw caps it,
-            // or one long word runs off a phone's side. No cap at 16px from 320px.
-            className="display-hero max-w-[22ch] text-[clamp(min(2.25rem,11.25vw),4.8vw,4.5rem)] uppercase leading-[1.02] text-fg"
+            className="display-hero landing-hero__title"
           >
             {headline.split(" ").map((word, i, words) => (
               <span key={i}>
@@ -75,20 +68,20 @@ export function LandingHero({
             ))}
           </h1>
           <p
-            className="enter mt-6 max-w-[52ch] text-lg lg:short:mt-4 leading-relaxed text-fg lg:text-xl lg:leading-relaxed"
+            className="enter landing-hero__lede"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             {lede}
           </p>
           <p
-            className="enter mt-3 max-w-[64ch] text-base leading-relaxed text-muted"
+            className="enter body-relaxed landing-hero__proof-line"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             {proofLine}
           </p>
 
           <div
-            className="enter mt-8 flex flex-wrap gap-3 lg:short:mt-6"
+            className="enter landing-hero__actions"
             style={{ "--i": 3 } as React.CSSProperties}
           >
             {/* The résumé is the accent, as everywhere on the site (owner,
@@ -101,14 +94,14 @@ export function LandingHero({
               href={resume.href}
               size="large"
               gap="wider"
-              className={profile ? "hidden lg:flex" : undefined}
+              className={profile ? "landing-hero__resume" : undefined}
             >
               Download résumé
               <span>PDF, {resume.size}</span>
             </ResumeButton>
             <a
               href={`#${workId}`}
-              className={`inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-sm text-fg no-underline transition-colors ${EASE} hover:border-fg`}
+              className="fade-colors landing-hero__work-link"
             >
               View selected work
               <span aria-hidden="true">↓</span>
@@ -118,40 +111,40 @@ export function LandingHero({
           {/* The proof strip: one claim per capability, each opening the page
               that owns the fact. */}
           <dl
-            className="titleblock enter mt-12 lg:short:mt-7"
+            className="titleblock enter landing-hero__points"
             style={{ "--i": 4 } as React.CSSProperties}
           >
             {points.map((point) => (
               <div key={point.label}>
-                <dt className="label text-faint">{point.label}</dt>
-                <dd className="mt-2">
+                <dt className="label landing-hero__point-label">{point.label}</dt>
+                <dd className="landing-hero__point-value">
                   {point.href ? (
                     <Link
                       href={point.href}
-                      className="group block text-sm leading-snug text-fg no-underline"
+                      className="landing-hero__point-link"
                     >
                       {point.figure ? (
-                        <span className="figure-value block text-[2rem] text-accent">{point.figure}</span>
+                        <span className="figure-value landing-hero__figure">{point.figure}</span>
                       ) : null}
-                      <span className={`transition-colors ${EASE} group-hover:text-accent`}>
+                      <span className="fade-colors landing-hero__claim">
                         {point.figure ? " " : null}
                         {point.claim}
                       </span>
                       {point.note ? (
-                        <span className="mt-1.5 block meta text-faint">{point.note}</span>
+                        <span className="meta landing-hero__note">{point.note}</span>
                       ) : null}
                     </Link>
                   ) : (
-                    <span className="block text-sm leading-snug text-fg">{point.claim}</span>
+                    <span className="landing-hero__point-text">{point.claim}</span>
                   )}
                   {/* A claim that rests on several things links each one. */}
                   {point.sources ? (
-                    <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 meta">
+                    <ul className="meta landing-hero__sources">
                       {point.sources.map((source) => (
                         <li key={source.href}>
                           <a
                             href={source.href}
-                            className={`inline-block py-1 text-fg underline decoration-1 underline-offset-[3px] transition-colors ${EASE} hover:text-accent`}
+                            className="fade-colors landing-hero__source"
                           >
                             {source.label}
                             <span aria-hidden="true"> ↗</span>
@@ -174,13 +167,13 @@ export function LandingHero({
               ids, and a second copy would duplicate every one. Order changes
               only where it is drawn; it stays last in the reading order. */}
           <div
-            className="enter -order-1 mb-10 mt-7 border-y border-line lg:order-none lg:mb-0 lg:mt-8 lg:short:mt-6"
+            className="enter landing-hero__skills"
             style={{ "--i": 5 } as React.CSSProperties}
           >
             <SkillMarquee skills={skills} />
           </div>
         </div>
-        <ScrollCue target={workId} label="Scroll to the selected work" />
+        <ScrollCue target={workId} label="Scroll to the selected work" shouldAvoidContent />
       </div>
     </section>
   );

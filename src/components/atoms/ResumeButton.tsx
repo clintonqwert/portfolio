@@ -36,7 +36,7 @@ export function ResumeButton({
       href={href}
       download
       className={cn(
-        "resume-button",
+        "fade-colors resume-button",
         `resume-button--${size}`,
         gap !== "default" && `resume-button--gap-${gap}`,
         tone !== "default" && `resume-button--${tone}`,

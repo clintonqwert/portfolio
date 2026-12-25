@@ -1,9 +1,8 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 
-/** Merge Tailwind classes with conflict resolution. */
+/** Join class names, leaving out the empty ones. */
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+  return clsx(inputs);
 }
 
 /** A readable, stable anchor id from a heading: "The 19 MB hero" → "the-19-mb-hero". */

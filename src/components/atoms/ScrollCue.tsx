@@ -1,8 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { media } from "@/lib/design-tokens";
+
+/** Where the page starts on the screen: under the sticky bar on a phone, at the top at desktop. */
+const getPageStart = (sentinel: HTMLElement) =>
+  Math.max(0, Math.round(sentinel.getBoundingClientRect().top + window.scrollY));
+
+/**
+ * Whether the cue would cover the end of the content before it, with the page at
+ * its top. Worked out from where things rest rather than read off the cue, so a
+ * page reloaded halfway down gets the same answer. Sizes and offsets, not the
+ * cue's own position: its entrance and its fade both move that.
+ */
+function isOverContent(cue: HTMLElement, sentinel: HTMLElement): boolean {
+  const content = cue.previousElementSibling;
+  const link = cue.querySelector("a");
+  // On a phone the cue isn't drawn, so there is nothing to work out.
+  if (!content || !link || cue.offsetHeight === 0) return false;
+  const contentEnd =
+    getPageStart(sentinel) + content.getBoundingClientRect().bottom - sentinel.getBoundingClientRect().top;
+  const foot = window.innerHeight - parseFloat(getComputedStyle(cue).bottom);
+  const cueTop = foot - cue.getBoundingClientRect().height + link.offsetTop;
+  // The box's own edge is not its text, and an iPad mini's falls right here.
+  return contentEnd > cueTop + 2;
+}
 
 /**
  * "There is more below", for a hero that fills its viewport and so reads as a
@@ -18,8 +41,23 @@ import { media } from "@/lib/design-tokens";
  * it follows whichever element is doing the scrolling (<main> at desktop, the
  * document below it).
  */
-export function ScrollCue({ target, label }: { target: string; label: string }) {
-  const [isAway, setIsAway] = useState(false);
+export function ScrollCue({
+  target,
+  label,
+  shouldAvoidContent = false,
+}: {
+  target: string;
+  label: string;
+  /**
+   * With no sidebar, stay away where the hero runs past the screen and the cue
+   * would sit on it. Beside the sidebar it always shows (owner, 2026-12-25).
+   */
+  shouldAvoidContent?: boolean;
+}) {
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const [isCovering, setIsCovering] = useState(false);
+  const cueRef = useRef<HTMLDivElement>(null);
+  const isAway = hasScrolled || isCovering;
 
   useEffect(() => {
     const el = document.getElementById("scroll-sentinel");
@@ -27,14 +65,13 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
     let observer: IntersectionObserver | undefined;
     const watch = () => {
       observer?.disconnect();
-      // Where the page starts on the screen: under the sticky bar on a
-      // phone, at the top at desktop. The root's top moves down by that
-      // much, so the sentinel leaves after the same 64px of scrolling either
-      // way rather than 64px plus the bar.
-      const start = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY));
+      // The root's top moves down to where the page starts, so the sentinel
+      // leaves after the same 64px of scrolling either way rather than 64px
+      // plus the bar.
+      const start = getPageStart(el);
       observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry) setIsAway(!entry.isIntersecting);
+          if (entry) setHasScrolled(!entry.isIntersecting);
         },
         { rootMargin: `-${start}px 0px 0px 0px` },
       );
@@ -52,6 +89,23 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
     };
   }, []);
 
+  useEffect(() => {
+    const cue = cueRef.current;
+    const sentinel = document.getElementById("scroll-sentinel");
+    if (!shouldAvoidContent || !cue?.previousElementSibling || !sentinel) return;
+    const stacked = window.matchMedia(media.stacked);
+    const measure = () => setIsCovering(stacked.matches && isOverContent(cue, sentinel));
+    // The content's size covers the fonts, the width and a change of motion
+    // setting, and reports once on its own; the window's height is not in it.
+    const observer = new ResizeObserver(measure);
+    observer.observe(cue.previousElementSibling);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [shouldAvoidContent]);
+
   return (
     <>
       {/* Last in the hero's flow and sticky to the screen's foot (see
@@ -61,6 +115,7 @@ export function ScrollCue({ target, label }: { target: string; label: string }) 
           The entrance runs on this wrapper, not the link: an animation holding
           `transform` and `opacity` would stop the link's own fade-out transition. */}
       <div
+        ref={cueRef}
         aria-hidden={isAway}
         className="enter scroll-cue"
         style={{ "--i": 5 } as React.CSSProperties}

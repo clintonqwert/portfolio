@@ -1,4 +1,4 @@
-/** Every route: the brand icons, unique ids and visible focus inside ink blocks, the /gaps redirect, and the Lighthouse URLs answering 200. */
+/** Every route: the brand icons, unique ids and visible focus inside ink blocks, the skip link, the /gaps redirect, and the Lighthouse URLs answering 200. */
 import { check, open, ORIGIN, ROUTES, visit } from "./harness.mjs";
 
 /** Search results cut a title at about 600px wide, some 60 characters. The longest that is short enough here is 64. */
@@ -87,6 +87,21 @@ export async function run() {
       return out;
     });
     check(hidden.length === 0, `${route} focus is visible inside ink blocks${hidden.length ? ` (invisible on: ${hidden.join("; ")})` : ""}`);
+    await page.close();
+  }
+  // ── the skip link, the first thing Tab reaches ──────────────────────────
+  // The layout is the same on every route, so one is enough.
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const page = await open(ROUTES[0], { width, height });
+    await page.keyboard.press("Tab");
+    const r = await page.evaluate(() => {
+      const el = document.activeElement;
+      const text = document.createRange();
+      text.selectNodeContents(el);
+      const [box, words] = [el.getBoundingClientRect(), text.getBoundingClientRect()];
+      return { href: el.getAttribute("href"), air: Math.round(Math.min(words.left - box.left, words.top - box.top)), isShown: box.width > words.width && box.top >= 0 };
+    });
+    check(r.href === "#main" && r.isShown && r.air >= 4, `the skip link shows on the first Tab at ${width}px, with air around its text (${r.air}px)`);
     await page.close();
   }
   // ── a focus ring nothing cuts off, on every route ───────────────────────

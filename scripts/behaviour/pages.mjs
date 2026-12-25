@@ -1,5 +1,5 @@
-/** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
-import { becomes, check, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
+/** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and beside the sidebar and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
+import { becomes, blockedByCue, check, coveredByCue, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, SIDEBAR_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
@@ -34,14 +34,14 @@ export async function run() {
     check(landed, `Enter on the cue lands #${first} under the chapter bar`);
 
     const bar = await becomes(page, () => {
-      const b = document.querySelector(".chapterbar");
+      const b = document.querySelector(".chapter-bar__panel");
       return b?.dataset.visible === "true" && (b.textContent ?? "").includes("/");
     });
     check(bar, "chapter bar is shown past the hero, naming the chapter");
 
     await scrollTo(page, 0);
     check(
-      await becomes(page, () => document.querySelector(".chapterbar")?.dataset.visible === "false"),
+      await becomes(page, () => document.querySelector(".chapter-bar__panel")?.dataset.visible === "false"),
       "chapter bar leaves again in the hero",
     );
     await page.close();
@@ -51,10 +51,11 @@ export async function run() {
   // and on its side (owner, 2026-12-05), and so is it in a window of a
   // tablet's width that is shorter than any tablet, where the hero has no
   // room to hold it. A tablet keeps it: shown on arrival, on screen, and
-  // gone once scrolling starts.
+  // gone once scrolling starts. Beside the sidebar it always shows.
   const shown = () => {
     const dock = document.querySelector(".scroll-cue");
     if (!dock || getComputedStyle(dock).display === "none") return false;
+    if (dock.querySelector("a").dataset.away === "true") return false;
     const r = dock.getBoundingClientRect();
     return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
   };
@@ -87,6 +88,22 @@ export async function run() {
     await page.close();
   }
 
+  // Beside the sidebar it shows on every page, however short the window.
+  for (const [width, height] of SIDEBAR_WINDOWS) {
+    const page = await open(ROUTES[0], { width, height });
+    const missing = [];
+    const blocked = [];
+    for (const path of ROUTES) {
+      if (path !== ROUTES[0]) await visit(page, path);
+      if (!(await becomes(page, shown, undefined, 1500))) missing.push(path);
+      await settle(page);
+      for (const name of await blockedByCue(page)) blocked.push(`${path} ${name}`);
+    }
+    await page.close();
+    check(blocked.length === 0, `${width}x${height}: the cue's box blocks no link in a hero${blocked.length ? ` — ${blocked.join(", ")}` : ""}`);
+    check(missing.length === 0, `${width}x${height}: the cue shows beside the sidebar on every page${missing.length ? ` — not on ${missing.join(", ")}` : ""}`);
+  }
+
   // ── a tablet's hero fits above the cue, on every page ───────────────────
   // The cue holds at the foot of the screen, so whatever reaches it is
   // covered. On a tablet a hero fits its screen instead: a shot takes the
@@ -94,36 +111,29 @@ export async function run() {
   // the cue overlaps is a failure; one clipped inside its frame is not.
   // A hero shot's frame is never taller than its picture: on a tall tablet
   // upright it once grew past it, and showed empty frame under the shot.
-  for (const [width, height] of [...TABLETS, ...SHORT_WINDOWS]) {
+  // Beside the sidebar the cue shows even in a window too short to hold it, under
+  // 700px tall (owner, 2026-12-25), so only the shots are held there. Two case
+  // studies run past a laptop's window, and their cue holds over the text.
+  for (const [width, height] of [...TABLETS, ...SHORT_WINDOWS, ...SIDEBAR_WINDOWS.filter(([w]) => w < 1280)]) {
+    const hasRoom = width < 1024 || height >= 700;
     const hits = [];
     const gaps = [];
     const page = await open(ROUTES[0], { width, height });
     for (const path of ROUTES) {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
-      const { hit, band } = await page.evaluate(() => {
-        const frame = document.querySelector("#top .hero-media .shot-frame");
+      const hit = hasRoom ? await coveredByCue(page) : null;
+      const band = await page.evaluate(() => {
+        const frame = document.querySelector("#top .page-hero__media .shot-frame");
         const img = frame?.querySelector("img");
         // Inside the frame's hairline: clientHeight leaves the border out.
-        const band = frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
-        const dock = document.querySelector(".scroll-cue");
-        if (!dock || getComputedStyle(dock).display === "none") return { hit: null, band };
-        const d = document.querySelector(".scroll-cue__link").getBoundingClientRect();
-        const seen = (el) => {
-          const b = el.getBoundingClientRect();
-          const clip = el.closest(".shot-frame")?.getBoundingClientRect();
-          const bottom = clip ? Math.min(b.bottom, clip.bottom) : b.bottom;
-          return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
-        };
-        const over = [...document.querySelectorAll("#top h1, #top p, #top img, #top a, #top dt, #top dd, #top li")]
-          .filter((el) => !el.closest(".scroll-cue") && getComputedStyle(el).visibility !== "hidden" && seen(el));
-        return { hit: over.length ? over[0].tagName.toLowerCase() : null, band };
+        return frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
       });
       if (hit) hits.push(`${path} (${hit})`);
       if (band > 1) gaps.push(`${path} (${band}px)`);
     }
     await page.close();
-    check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
+    if (hasRoom) check(hits.length === 0, `${width}x${height}: the cue covers nothing in any hero${hits.length ? ` — ${hits.join(", ")}` : ""}`);
     check(gaps.length === 0, `${width}x${height}: every hero shot fills its frame${gaps.length ? ` — empty frame on ${gaps.join(", ")}` : ""}`);
   }
 
@@ -139,7 +149,7 @@ export async function run() {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
       const m = await page.evaluate(() => {
-        const header = document.querySelector("header:not(.rail)").getBoundingClientRect();
+        const header = document.querySelector("header:not(.site-rail)").getBoundingClientRect();
         const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-height"));
         // The overview's portrait, or a page's kicker line (the chip's own
         // line, which the chip is centred in).

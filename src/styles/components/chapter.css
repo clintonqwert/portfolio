@@ -1,0 +1,103 @@
+/*
+  A chapter: a sticky head on the left, the argument on the right. The head
+  holds its place while the prose scrolls past it, so the reader always has
+  the chapter's name in view — the same job a running head does in print.
+  Sticky only where there are two columns to hold it against.
+*/
+@layer components {
+  /* Clears the 44px chapter bar when a link lands here. Desktop only: the bar
+     is, and on a phone the document's scroll-padding already clears the sticky
+     top bar. Both at once left a 47px dead gap. */
+  .chapter {
+    @variant lg {
+      scroll-margin-top: --spacing(14);
+    }
+  }
+
+  .chapter__frame {
+    padding-block: clamp(3rem, 5.5vw, 5.25rem);
+  }
+
+  .chapter__frame--ruled {
+    border-top-width: 1px;
+    border-color: var(--color-line);
+  }
+
+  /*
+    Head and body get a grid of their own, and a full-width row (a diagram, a
+    table) sits under it rather than in it: a sticky element is held inside
+    its containing block, and when the wide row shared the grid the head rode
+    down over it.
+  */
+  .chapter__body {
+    display: grid;
+    gap: --spacing(6);
+
+    @variant lg {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: --spacing(12);
+    }
+  }
+
+  .chapter__head {
+    @variant lg {
+      position: sticky;
+      /* Clears the 44px chapter bar above it. */
+      top: --spacing(16);
+      align-self: start;
+    }
+  }
+
+  .chapter__number-row {
+    display: flex;
+    align-items: center;
+    gap: --spacing(3);
+  }
+
+  .chapter--ink .chapter__number {
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+  }
+
+  /* The hairline after a chapter's number, drawn in as the chapter arrives. */
+  .chapter__rule {
+    height: var(--surface-border);
+    flex: 1;
+    background-color: currentColor;
+    opacity: 0.35;
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .chapter__rule {
+        animation: draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 80%;
+      }
+    }
+  }
+
+  .chapter__title {
+    max-width: 16ch;
+    margin-top: --spacing(5);
+    color: var(--color-fg);
+    /* The rem minimum grows with the reader's default font; the vw caps it, or one
+       long word runs off a phone's side. No cap at 16px. */
+    font-size: clamp(min(1.6rem, 11.25vw), 2.6vw, 2.4rem);
+    line-height: 1.08;
+  }
+
+  .chapter--ink .chapter__title {
+    color: var(--color-surface);
+  }
+
+  .chapter__content {
+    min-width: 0;
+  }
+
+  .chapter__wide {
+    min-width: 0;
+    margin-top: --spacing(10);
+  }
+}

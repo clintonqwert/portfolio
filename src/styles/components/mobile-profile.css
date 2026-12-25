@@ -1,0 +1,59 @@
+/* Centred on a phone; from md the portrait sits beside the rest, left-aligned. */
+@layer components {
+  .mobile-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    @variant md {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: --spacing(6);
+      text-align: left;
+    }
+  }
+
+  .mobile-profile__portrait {
+    flex-shrink: 0;
+    width: --spacing(28);
+    height: --spacing(28);
+  }
+
+  .mobile-profile__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    @variant md {
+      flex: 1;
+      align-items: flex-start;
+      width: auto;
+    }
+  }
+
+  .mobile-profile__role {
+    margin-top: --spacing(4);
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+
+    @variant md {
+      margin-top: 0;
+    }
+  }
+
+  /* The links, and the résumé under them at exactly their width. */
+  .mobile-profile__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: --spacing(2);
+    width: fit-content;
+    margin-top: --spacing(5);
+
+    @variant md {
+      margin-top: --spacing(4);
+    }
+  }
+}

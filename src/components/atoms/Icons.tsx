@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 /**
  * The interface's stroke icons, drawn once on a 24px grid and square-cornered
  * like the rest of the site (after Lucide, ISC). Decorative by default: the
@@ -59,7 +61,6 @@ export type IconName = keyof typeof PATHS | keyof typeof MARKS;
 
 /** One icon by name: a stroke icon, or a filled mark on its own viewBox. */
 export function Icon({ name, size }: { name: IconName; size?: "sm" | "xs" }) {
-  const sizeClass = size ? ` icon--${size}` : "";
   if (name in MARKS) {
     const mark = MARKS[name as keyof typeof MARKS];
     return (
@@ -67,7 +68,7 @@ export function Icon({ name, size }: { name: IconName; size?: "sm" | "xs" }) {
         aria-hidden="true"
         viewBox={mark.viewBox}
         fill="currentColor"
-        className={`icon icon--mark${sizeClass}`}
+        className={cn("icon icon--mark", size && `icon--${size}`)}
       >
         <path fillRule="evenodd" d={mark.d} />
       </svg>
@@ -82,7 +83,7 @@ export function Icon({ name, size }: { name: IconName; size?: "sm" | "xs" }) {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`icon${sizeClass}`}
+      className={cn("icon", size && `icon--${size}`)}
     >
       {PATHS[name as keyof typeof PATHS]}
     </svg>

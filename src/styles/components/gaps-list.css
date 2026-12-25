@@ -1,0 +1,17 @@
+@layer components {
+  .gaps-list__cell {
+    min-width: 0;
+  }
+
+  .gaps-list__status {
+    margin-bottom: --spacing(1);
+  }
+
+  .gaps-list__closed-name {
+    color: var(--color-faint);
+  }
+
+  .gaps-list__struck {
+    text-decoration-thickness: 1px;
+  }
+}

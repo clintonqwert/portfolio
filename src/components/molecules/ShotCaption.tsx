@@ -36,7 +36,7 @@ export function ShotCaption({
           {shouldLinkSource ? (
             <a
               href={source.href}
-              className="shot-caption__link"
+              className="text-link source-link"
             >
               {source.label}
             </a>

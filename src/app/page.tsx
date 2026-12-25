@@ -1,16 +1,16 @@
-import Link from "next/link";
-
 import { ContactBlock } from "@/components/organisms/ContactBlock";
 import { LandingHero } from "@/components/organisms/LandingHero";
-import { PreviewLoader } from "@/components/atoms/PreviewLoader";
-import { WorkCard } from "@/components/molecules/WorkCard";
+import { MoreLink } from "@/components/atoms/MoreLink";
+import { Note } from "@/components/atoms/Note";
+import { GapsSummary } from "@/components/organisms/GapsSummary";
+import { PrincipleList } from "@/components/organisms/PrincipleList";
+import { WorkGrid } from "@/components/organisms/WorkGrid";
 import { ChapterBar } from "@/components/organisms/ChapterBar";
 import { MobileProfile } from "@/components/organisms/MobileProfile";
 import { DirectionList } from "@/components/organisms/DirectionList";
 import { Chapter, type ChapterRef } from "@/components/organisms/Chapter";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { TrackRecord } from "@/components/organisms/TrackRecord";
-import { EASE } from "@/components/atoms/recipes";
 import { WORK_PREVIEWS } from "@/lib/content/assets";
 import {
   ROADMAP_TEASER,
@@ -92,66 +92,37 @@ export default async function HomePage() {
       <Chapter
         {...workRef}
         wide={
-          <div className="grid gap-6 md:grid-cols-2">
-            {/* Loads each card's whole page on intent; watches this grid. */}
-            <PreviewLoader />
-            {work.map((item) => (
-              <WorkCard
-                key={item.href}
-                work={item}
-                preview={item.preview ? WORK_PREVIEWS[item.preview] : undefined}
-              />
-            ))}
-          </div>
+          <WorkGrid
+            items={work.map((item) => ({
+              work: item,
+              preview: item.preview ? WORK_PREVIEWS[item.preview] : undefined,
+            }))}
+          />
         }
       >
         {null}
       </Chapter>
 
       <Chapter {...practiceRef}>
-        <ul className="grid border-t border-line-strong sm:grid-cols-2 sm:gap-x-10">
-          {principles.map((principle, i) => (
-            <li
-              key={principle.title}
-              className="rise border-b border-line py-5"
-              style={{ "--i": i % 2 } as React.CSSProperties}
-            >
-              <h3 className="display-tight text-xl leading-snug text-fg">{principle.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-muted">{principle.body}</p>
-            </li>
-          ))}
-        </ul>
+        <PrincipleList principles={principles} />
       </Chapter>
 
       <Chapter {...experienceRef}>
         <TrackRecord roles={roles} isCompact />
-        <TextLink href="/history">See the full history</TextLink>
+        <MoreLink href="/history" className="mt-8">
+          See the full history
+        </MoreLink>
       </Chapter>
 
       <Chapter {...nextRef}>
-        <p className="max-w-[60ch] text-lg leading-relaxed text-muted">{ROADMAP_TEASER.text}</p>
+        <Note variant="lead">{ROADMAP_TEASER.text}</Note>
         <div className="mt-8">
           <DirectionList stages={direction} />
         </div>
-        {unfixed.length > 0 ? (
-          <>
-            {/* A heading, not a label: it opens its own list, and a reader
-                moving by headings should land on the gaps (principle 4). */}
-            <h3 className="mt-12 label font-normal text-faint">Gaps and improvements</h3>
-            <ul className="mt-3 border-t border-line-strong">
-              {unfixed.map((gap) => (
-                <li
-                  key={gap.gap}
-                  className="border-b border-line py-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-x-8"
-                >
-                  <p className="font-mono text-sm text-signal">{gap.gap}</p>
-                  <p className="mt-1 text-base leading-relaxed text-muted md:mt-0">{gap.consequence}</p>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-        <TextLink href="/roadmap">See the roadmap</TextLink>
+        {unfixed.length > 0 ? <GapsSummary gaps={unfixed} /> : null}
+        <MoreLink href="/roadmap" className="mt-8">
+          See the roadmap
+        </MoreLink>
       </Chapter>
 
       <Chapter {...contactRef} tone="ink">
@@ -168,23 +139,5 @@ export default async function HomePage() {
         />
       </Chapter>
     </article>
-  );
-}
-
-/** A chapter's way onward, to the page that holds the rest. */
-function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className={`group mt-8 inline-flex items-center gap-2 py-1 font-mono text-sm text-fg no-underline transition-colors ${EASE} hover:text-accent`}
-    >
-      {children}
-      <span
-        aria-hidden="true"
-        className={`inline-block transition-transform ${EASE} group-hover:translate-x-0.5`}
-      >
-        →
-      </span>
-    </Link>
   );
 }

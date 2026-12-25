@@ -1,0 +1,11 @@
+@layer components {
+  .gaps-summary__heading {
+    margin-top: --spacing(12);
+    color: var(--color-faint);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .gaps-summary__list {
+    margin-top: --spacing(3);
+  }
+}

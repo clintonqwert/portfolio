@@ -1,0 +1,22 @@
+@layer components {
+  .stack-grid__row {
+    display: grid;
+    column-gap: --spacing(8);
+    row-gap: --spacing(1);
+    padding-block: --spacing(4);
+
+    @variant sm {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+
+  .stack-grid__name {
+    color: var(--color-fg);
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+  }
+
+  .stack-grid__items {
+    color: var(--color-muted);
+  }
+}

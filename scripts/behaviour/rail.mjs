@@ -21,7 +21,7 @@ export async function run() {
   for (const [width, height] of [[1366, 768], [1440, 790], [1512, 860], [1440, 900], [1920, 1080]]) {
     const page = await open("/", { width, height });
     const over = await page.evaluate(() => {
-      const rail = document.querySelector(".rail");
+      const rail = document.querySelector(".site-rail");
       return rail ? rail.scrollHeight - rail.clientHeight : null;
     });
     check(
@@ -37,7 +37,7 @@ export async function run() {
   for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 1080]]) {
     const page = await open("/", { width, height });
     const box = await page.evaluate(() => {
-      const r = document.querySelector(".rail .profile-card__portrait")?.getBoundingClientRect();
+      const r = document.querySelector(".site-rail .profile-card__portrait")?.getBoundingClientRect();
       return r ? [Math.round(r.width), Math.round(r.height)] : null;
     });
     check(box !== null && box[0] === box[1], `${width}x${height}: the rail's portrait is square (${box?.join("x")})`);
@@ -49,13 +49,13 @@ export async function run() {
   for (const path of ROUTES) {
     const page = await open(path, { width: 1440, height: 900 });
     const r = await page.evaluate(() => {
-      const marked = [...document.querySelectorAll('.rail [aria-current="page"]')];
+      const marked = [...document.querySelectorAll('.site-rail [aria-current="page"]')];
       return {
         count: marked.length,
         rail: marked[0]?.querySelector("[data-index]")?.textContent.trim() ?? null,
         pill: marked[0]?.classList.contains("chip") ?? false,
         hero: document.querySelector("#top .chip")?.textContent.trim() ?? null,
-        rows: document.querySelector('.rail nav[aria-label="Sections"] > ul')?.getBoundingClientRect().height,
+        rows: document.querySelector('.site-rail nav[aria-label="Sections"] > ul')?.getBoundingClientRect().height,
       };
     });
     heights.add(r.rows);
@@ -80,7 +80,7 @@ export async function run() {
     for (const [width, height] of [[375, 800], [1440, 900]]) {
       const page = await open(path, { width, height });
       r[width] = await page.evaluate(() => {
-        const marked = document.querySelector('.rail [aria-current="page"]');
+        const marked = document.querySelector('.site-rail [aria-current="page"]');
         const index = marked?.querySelector("[data-index]")?.textContent ?? "";
         const pageCrumbs = document.querySelector('#top nav[aria-label="Breadcrumb"]');
         const barCrumbs = document.querySelector("header [data-bar-crumbs]");

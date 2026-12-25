@@ -28,11 +28,16 @@
  * values are, so an `#id` selector or `url(#fade)` isn't either, and a named
  * colour such as `black` counts there too.
  *
+ * A class in markup is one a stylesheet defines, or a utility that only places
+ * the element: ./structure/classes.mjs has the rule and what it can't see.
+ *
  * usage: node scripts/check-structure.mjs
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, extname } from "node:path";
+
+import { classProblems, definedClasses } from "./structure/classes.mjs";
 
 /** Files that hold a family of components used together, named after the family. */
 const FAMILIES = new Set(["src/components/atoms/Icons.tsx", "src/components/molecules/Section.tsx"]);
@@ -175,6 +180,12 @@ for (const path of files.filter(isColourChecked)) {
   }
 }
 
+const defined = definedClasses(files.filter((f) => f.endsWith(".css")).map((f) => readFileSync(f, "utf8")));
+/** Share images set their styles inline, where CSS can't reach, so their strings aren't classes. */
+const isShareImage = (f) => f.endsWith("/opengraph-image.tsx") || f === "src/app/_components/share-card.tsx";
+const isMarkup = (f) => /^src\/components\/.*\.tsx?$/.test(f) || (/^src\/app\/.*\.tsx$/.test(f) && !isShareImage(f));
+for (const path of files.filter(isMarkup)) problems.push(...classProblems(path, readFileSync(path, "utf8"), defined));
+
 for (const family of FAMILIES) {
   if (!files.includes(family)) problems.push(`${family}: listed in FAMILIES but missing`);
 }
@@ -186,5 +197,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 const count = files.filter((f) => !f.endsWith("/")).length;
-console.log(`PASS | ${count} files under src/ are named to the standard, with no raw colour in components or stylesheets`);
+console.log(`PASS | ${count} files under src/ are named to the standard, with no raw colour in components or stylesheets, and only named classes and placement utilities in markup`);
 console.log("\nSTRUCTURE MATCHES THE STANDARD");

@@ -1,0 +1,253 @@
+/* The first viewport of every page off the overview. */
+@layer components {
+  /* Desktop only: below lg the bar's second line is the breadcrumb. */
+  .page-hero__crumbs {
+    display: none;
+
+    @variant lg {
+      display: block;
+    }
+  }
+
+  .page-hero__crumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: --spacing(2);
+    row-gap: --spacing(1);
+    color: var(--color-faint);
+  }
+
+  .page-hero__crumb {
+    display: flex;
+    align-items: center;
+    gap: --spacing(2);
+  }
+
+  .page-hero__crumb-text {
+    padding-block: --spacing(1.5);
+  }
+
+  .page-hero__crumb-link {
+    color: var(--color-fg);
+    text-decoration-line: none;
+    text-underline-offset: 3px;
+
+    @variant hover {
+      text-decoration-line: underline;
+    }
+
+    &:active {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* Auto margins centre the argument in whatever height the viewport leaves, so
+     a tall window gets air above and below. */
+  .page-hero__grid {
+    display: grid;
+    column-gap: --spacing(12);
+    row-gap: --spacing(10);
+
+    @variant lg {
+      margin-block: auto;
+      padding-top: --spacing(12);
+    }
+  }
+
+  .page-hero--with-media .page-hero__grid {
+    @variant xl {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+    }
+  }
+
+  .page-hero--with-media .page-hero__intro,
+  .page-hero--with-media .page-hero__media {
+    @variant xl {
+      grid-column: span 6 / span 6;
+    }
+  }
+
+  .page-hero--with-media .page-hero__specs {
+    @variant xl {
+      grid-column: span 12 / span 12;
+    }
+  }
+
+  .page-hero--text-only .page-hero__intro {
+    max-width: 64rem;
+  }
+
+  .page-hero__kicker {
+    display: flex;
+    align-items: center;
+    gap: --spacing(2.5);
+    color: var(--color-fg);
+  }
+
+  .page-hero__kicker-text {
+    letter-spacing: 0.08em;
+  }
+
+  /* The face is .display-hero, shared with the landing's headline, which is set
+     in capitals too (owner, 2026-12-05). */
+  .page-hero__title {
+    margin-top: --spacing(5);
+    color: var(--color-fg);
+    line-height: 1.04;
+    text-transform: uppercase;
+  }
+
+  .page-hero--with-media .page-hero__title {
+    /* The rem minimum grows with the reader's default font; the vw caps it, or one
+       long word runs off a phone's side. No cap at 16px from 320px. */
+    font-size: clamp(min(2rem, 10vw), 3.4vw, 3.4rem);
+
+    @variant tabland {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+    }
+  }
+
+  .page-hero--text-only .page-hero__title {
+    max-width: 24ch;
+    font-size: clamp(min(2.25rem, 11.25vw), 4.4vw, 4.25rem);
+  }
+
+  .page-hero__lede {
+    max-width: 56ch;
+    margin-top: --spacing(6);
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+
+    @variant lg {
+      font-size: var(--text-xl);
+    }
+  }
+
+  /* Beside a shot on a tablet on its side, the lede has half the width, so it
+     steps down too. */
+  .page-hero--with-media .page-hero__lede {
+    @variant tabland {
+      margin-top: --spacing(4);
+      font-size: var(--text-base);
+    }
+  }
+
+  .page-hero__spec-label {
+    color: var(--color-faint);
+  }
+
+  .page-hero__spec-value {
+    margin-top: --spacing(1.5);
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    overflow-wrap: break-word;
+  }
+
+  /*
+    A hero with a shot, on a tablet, fits one screen (owner, 2026-12-05).
+    Between md and xl the shot stacks under the text, and at full width it
+    pushed the hero past the fold, where the scroll cue held over the facts
+    box. Here the hero is exactly the screen, the text, the facts and the
+    cue keep their height, and the shot takes what is left, cropped from its
+    top, where a page's identity is. Under 8rem it is not worth showing, so
+    it goes (a size container query), rather than a sliver.
+  */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height >= 30rem) {
+    .page-hero--with-media {
+      height: calc(100svh - var(--bar-height));
+    }
+
+    /* The grid fills the hero, and only the shot's row takes the height
+       left over: text, shot, facts. */
+    .page-hero--with-media .page-hero__grid {
+      flex: 1 1 auto;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-height: 0;
+    }
+
+    .page-hero__media {
+      min-height: 0;
+      container-type: size;
+    }
+
+    .page-hero__media .shot__drift,
+    .page-hero__media .shot__unveil {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* The frame shrinks to the height left, never grows past its image: a
+       tall tablet upright has more room than a 16:10 shot needs, and a
+       frame that grew into it showed up to 256px of empty frame under the
+       picture. The room left over sits under the caption. */
+    .page-hero__media .shot-frame {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Capped at the frame, cover crops it from the top. */
+    .page-hero__media .shot-frame img {
+      max-height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    @container (height < 8rem) {
+      .page-hero__media .shot__drift {
+        display: none;
+      }
+    }
+  }
+
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (height >= 30rem) {
+    .page-hero--with-media {
+      height: 100dvh;
+    }
+  }
+
+  /*
+    A tablet on its side (lg to xl, wider than tall): the text and the shot
+    side by side, the facts box under both (owner, 2026-12-05), as from xl
+    but with the shot square, cropped from the page's top, so it fits the
+    height the row has. The square is the smaller of its column's width and
+    the row's height less the caption, in the media cell's container units.
+    The media query is the tabland variant's; keep the two together.
+  */
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem) {
+    .page-hero--with-media .page-hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .page-hero__media {
+      align-self: stretch;
+    }
+
+    .page-hero--with-media .page-hero__specs {
+      grid-column: 1 / -1;
+    }
+
+    .page-hero__media .shot__unveil {
+      justify-content: center;
+    }
+
+    .page-hero__media .shot-frame {
+      flex: none;
+      width: min(100cqw, calc(100cqh - 2.25rem));
+      aspect-ratio: 1 / 1;
+    }
+
+    /* min-height fills the square (the image's own auto height would leave a
+       16:9 strip in it); cover crops the page to it from the top. */
+    .page-hero__media .shot-frame img {
+      min-height: 100%;
+    }
+  }
+}

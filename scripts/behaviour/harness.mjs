@@ -34,11 +34,17 @@ export const TABLETS = [
 ];
 
 /**
- * Windows of a tablet's width that are shorter than any tablet: a small
- * laptop's browser, a 7-inch tablet on its side. The hero is not fitted to
- * hold its cue there, so the cue is not drawn (article.css).
+ * Windows without the sidebar that are shorter than any tablet: a small laptop's
+ * browser at half width, a 7-inch tablet on its side. The hero has no room for its
+ * cue there, so the cue is not drawn (scroll-cue.css).
  */
-export const SHORT_WINDOWS = [[1024, 600], [900, 560], [1024, 640]];
+export const SHORT_WINDOWS = [[900, 560], [1000, 700]];
+
+/**
+ * Windows with the sidebar, where the cue always shows (owner, 2026-12-25): the
+ * shortest ones, an iPad on its side less its browser's bars, and laptops.
+ */
+export const SIDEBAR_WINDOWS = [[1024, 600], [1024, 640], [1024, 700], [1180, 720], [1280, 720], [1366, 768], [1440, 900]];
 
 /** The landing's DriftPilot card, and the whole-page image its hover pans. */
 export const DRIFTPILOT_CARD = '.work-card:has(a[href="/work/driftpilot"])';
@@ -133,6 +139,57 @@ export const settle = (page) =>
     for (const a of document.getAnimations()) {
       if (a.timeline === document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime)) a.finish();
     }
+  });
+
+/**
+ * The first thing in the hero the scroll cue covers, or null. The cue holds at
+ * the foot of the screen, so whatever reaches it is covered; one that is away or
+ * not drawn covers nothing, and what a shot's frame clips isn't there to be
+ * covered. The cue decides once the page's script runs, so a hit gets a second
+ * to clear.
+ */
+export async function coveredByCue(page) {
+  const read = () => {
+    const link = document.querySelector(".scroll-cue__link");
+    if (!link?.checkVisibility() || link.dataset.away === "true") return null;
+    const d = link.getBoundingClientRect();
+    const isCovered = (el) => {
+      const b = el.getBoundingClientRect();
+      const clip = el.closest(".shot-frame")?.getBoundingClientRect();
+      const bottom = clip ? Math.min(b.bottom, clip.bottom) : b.bottom;
+      return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
+    };
+    const hit = [...document.querySelectorAll("#top :is(h1, p, img, a, dt, dd, li)")].find(
+      (el) => !el.closest(".scroll-cue") && getComputedStyle(el).visibility !== "hidden" && isCovered(el),
+    );
+    return hit ? `${hit.tagName.toLowerCase()} ${hit.textContent.trim().slice(0, 24)}`.trim() : null;
+  };
+  let hit = await page.evaluate(read);
+  for (let tries = 0; hit && tries < 10; tries += 1) {
+    await new Promise((r) => setTimeout(r, 100));
+    hit = await page.evaluate(read);
+  }
+  return hit;
+}
+
+/**
+ * The hero's links a click can't reach because the scroll cue's box is over them.
+ * The box is as wide as the page and mostly empty, so nobody sees what it blocks.
+ * What the cue itself is drawn on is coveredByCue's business.
+ */
+export const blockedByCue = (page) =>
+  page.evaluate(() => {
+    const cue = document.querySelector(".scroll-cue");
+    if (!cue?.checkVisibility()) return [];
+    const link = cue.querySelector("a");
+    return [...document.querySelectorAll("#top a")]
+      .filter((el) => !cue.contains(el) && el.checkVisibility())
+      .filter((el) => {
+        const b = el.getBoundingClientRect();
+        const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        return top !== null && cue.contains(top) && (link.dataset.away === "true" || !link.contains(top));
+      })
+      .map((el) => el.textContent.trim().slice(0, 24));
   });
 
 /** Whichever element is scrolling: <main> at desktop, the document below it. */

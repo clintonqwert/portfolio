@@ -1,0 +1,150 @@
+@layer components {
+  /*
+    Chapter prose: one measured column at reading size. Not the 15px body: a
+    chapter is read start to finish, and 17px/1.65 is what keeps a long paragraph
+    from feeling like a wall. Never flowed into multi-column: balance fills
+    whatever height it is given, which once turned every short case study into
+    three-line columns above a third of a screen of blank panel.
+  */
+  .passage-chapters__flow {
+    max-width: 64ch;
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: 1.65;
+
+    & > * + * {
+      margin-top: 1.1em;
+    }
+
+    & > .passage-chapters__terms {
+      margin-top: --spacing(8);
+    }
+  }
+
+  .passage-chapters__figure {
+    margin-top: --spacing(10);
+  }
+
+  .passage-chapters__term {
+    display: grid;
+    column-gap: --spacing(6);
+    row-gap: --spacing(0.5);
+    padding-block: --spacing(3);
+
+    @variant sm {
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    }
+  }
+
+  .passage-chapters__term-name {
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  .passage-chapters__term-detail {
+    color: var(--color-muted);
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+
+  .passage-chapters__diagram {
+    padding-top: --spacing(8);
+    border-top-width: 1px;
+    border-color: var(--color-line);
+  }
+
+  /*
+    A flow diagram: real steps of a real mechanism, boxed and joined by
+    arrows. Across at md and up, down below it. The arrow is each step's own
+    ::after so the list stays a plain <ol>: a connector element would be
+    announced as a list item.
+  */
+  .passage-chapters__flowchart {
+    display: grid;
+    gap: --spacing(8);
+    color: var(--color-fg);
+    counter-reset: step;
+
+    @variant md {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: --spacing(10);
+    }
+  }
+
+  .passage-chapters__step {
+    position: relative;
+    padding: --spacing(4);
+    border: var(--surface-border) solid var(--color-line);
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+    font-weight: var(--font-weight-medium);
+    counter-increment: step;
+
+    &::before {
+      content: counter(step, decimal-leading-zero);
+      display: block;
+      margin-bottom: --spacing(3);
+      font-family: var(--font-mono);
+      font-size: var(--text-3xs);
+      letter-spacing: 0.1em;
+      color: var(--color-faint);
+    }
+
+    /* Downward arrow between stacked steps. */
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: --spacing(4);
+      top: 100%;
+      width: var(--surface-border);
+      height: --spacing(8);
+      background:
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+      color: var(--color-line-strong);
+      transform-origin: top;
+    }
+  }
+
+  @variant md {
+    /* Rightward arrow across the gap between steps, with a drawn head. */
+    .passage-chapters__step:not(:last-child)::after {
+      left: 100%;
+      top: 50%;
+      width: --spacing(10);
+      height: 9px;
+      translate: 0 -50%;
+      background:
+        linear-gradient(currentColor, currentColor) left center / calc(100% - 1px) 1px no-repeat,
+        conic-gradient(from 225deg at 100% 50%, currentColor 90deg, transparent 0) right center / 5px 9px no-repeat;
+      transform-origin: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .passage-chapters__step:not(:last-child)::after {
+        animation: draw-down linear both;
+        animation-timeline: view();
+        animation-range: entry calc(30% + var(--i, 0) * 8%) entry calc(70% + var(--i, 0) * 8%);
+      }
+
+      @variant md {
+        .passage-chapters__step:not(:last-child)::after {
+          animation-name: draw;
+        }
+      }
+    }
+  }
+
+  @keyframes draw-down {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}

@@ -16,7 +16,7 @@ const readCard = async (route) => {
   };
   const og = url('meta[property="og:image"]');
   const isSame = og === url('meta[name="twitter:image"]');
-  const hasShot = served.querySelector(".hero-media img") !== null;
+  const hasShot = served.querySelector(".page-hero__media img") !== null;
   if (!og) return { og, isSame, hasShot };
   const res = await fetch(og);
   const answer = `${res.status} ${res.headers.get("content-type")}`;
@@ -32,6 +32,12 @@ const readCard = async (route) => {
   return { og, isSame, hasShot, answer, size: `${width}x${height}`, colours: colours.size };
 };
 
+/**
+ * The pages whose hero, and so whose card, shows a screenshot. Written out, so a
+ * renamed class can't leave the card's screenshot unchecked without a failure.
+ */
+const SHOT_ROUTES = ["/autotrader", "/work/driftpilot", "/work/riflessi", "/work/tadvantage", "/work/mygarage"];
+
 /** A drawn screenshot has thousands of colours; paper and a hairline have a few. */
 const DRAWN = 200;
 
@@ -43,7 +49,9 @@ export async function run() {
       card.isSame && card.answer === "200 image/png" && card.size === "1200x630",
       `${route} shares with a picture (${card.og ? `${card.answer}, ${card.size ?? "no size"}` : "no og:image"}${card.isSame ? "" : ", twitter:image differs"})`,
     );
-    if (card.hasShot) check(card.colours > DRAWN, `${route} share card shows its screenshot (${card.colours ?? 0} colours there)`);
+    const isListed = SHOT_ROUTES.includes(route);
+    if (isListed) check(card.colours > DRAWN, `${route} share card shows its screenshot (${card.colours ?? 0} colours there)`);
+    if (card.hasShot !== isListed) check(false, `${route} ${card.hasShot ? "has a hero screenshot; add it to" : "has no hero screenshot, or its class changed; it is in"} SHOT_ROUTES`);
   }
   await page.close();
 }

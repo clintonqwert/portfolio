@@ -1,0 +1,29 @@
+@layer components {
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: --spacing(2);
+    padding-block: --spacing(1);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    text-decoration-line: none;
+
+    @variant hover {
+      color: var(--color-accent);
+
+      .more-link__arrow {
+        translate: --spacing(0.5);
+      }
+    }
+
+    &:active {
+      color: var(--color-accent);
+
+      .more-link__arrow {
+        translate: --spacing(0.5);
+      }
+    }
+  }
+}
