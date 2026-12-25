@@ -138,9 +138,9 @@ export const settle = (page) =>
 /**
  * The first thing in the hero the scroll cue covers, or null. The cue holds at
  * the foot of the screen, so whatever reaches it is covered; one that is away or
- * not drawn covers nothing. What a shot's frame clips, or the skills strip's
- * second copy, isn't there to be covered. The cue decides once the page's script
- * runs, so a hit gets a second to clear.
+ * not drawn covers nothing, and what a shot's frame clips isn't there to be
+ * covered. The cue decides once the page's script runs, so a hit gets a second
+ * to clear.
  */
 export async function coveredByCue(page) {
   const read = () => {
@@ -154,7 +154,7 @@ export async function coveredByCue(page) {
       return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
     };
     const hit = [...document.querySelectorAll("#top :is(h1, p, img, a, dt, dd, li)")].find(
-      (el) => !el.closest(".scroll-cue, [aria-hidden='true']") && getComputedStyle(el).visibility !== "hidden" && isCovered(el),
+      (el) => !el.closest(".scroll-cue") && getComputedStyle(el).visibility !== "hidden" && isCovered(el),
     );
     return hit ? `${hit.tagName.toLowerCase()} ${hit.textContent.trim().slice(0, 24)}`.trim() : null;
   };
