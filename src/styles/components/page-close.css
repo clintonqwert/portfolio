@@ -167,12 +167,6 @@
     }
   }
 
-  .page-close__back-arrow {
-    transition-property: transform, translate, scale, rotate;
-    transition-duration: var(--duration-fast);
-    transition-timing-function: var(--ease-out-quart);
-  }
-
   .page-close__prev-index {
     color: var(--color-faint);
   }

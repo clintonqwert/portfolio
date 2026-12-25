@@ -17,7 +17,7 @@ export function DirectionList({ stages }: { stages: DirectionStage[] }) {
           <h3 className="display-tight direction-list__name">{stage.name}</h3>
           <StatusMark isFilled={stage.done} label={stage.statusLabel} className="mt-2" />
           <p className="body-relaxed direction-list__summary">{stage.summary}</p>
-          <p className="direction-list__source">
+          <p className="fine-print">
             <a href={stage.source.href} className="text-link source-link">
               {stage.source.label}
             </a>

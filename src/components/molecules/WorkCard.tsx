@@ -45,7 +45,7 @@ export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: Work
           className="fade-colors work-card__cta"
         >
           {work.cta}
-          <span aria-hidden="true" className="work-card__arrow">
+          <span aria-hidden="true" className="fast-move work-card__arrow">
             →
           </span>
         </Link>

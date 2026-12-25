@@ -15,8 +15,8 @@ export function GapsSummary({ gaps }: { gaps: GapView[] }) {
       <ul className="ruled-list gaps-summary__list">
         {gaps.map((gap) => (
           <li key={gap.gap} className="ruled-row split-row">
-            <p className="gaps-summary__name">{gap.gap}</p>
-            <p className="body-relaxed gaps-summary__consequence">{gap.consequence}</p>
+            <p className="gap-name">{gap.gap}</p>
+            <p className="body-relaxed gap-consequence">{gap.consequence}</p>
           </li>
         ))}
       </ul>

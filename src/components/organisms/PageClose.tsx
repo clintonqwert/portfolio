@@ -71,7 +71,7 @@ export function PageClose({
                 >
                   <span
                     aria-hidden="true"
-                    className="page-close__back-arrow"
+                    className="fast-move page-close__back-arrow"
                   >
                     ←
                   </span>
@@ -109,7 +109,7 @@ export function PageClose({
           <Link href="/" className="label page-close__home">
             <span
               aria-hidden="true"
-              className="page-close__back-arrow"
+              className="fast-move page-close__back-arrow"
             >
               ←
             </span>

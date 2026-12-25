@@ -85,13 +85,6 @@
     }
   }
 
-  .work-card__arrow {
-    display: inline-block;
-    transition-property: transform, translate, scale, rotate;
-    transition-duration: var(--duration-fast);
-    transition-timing-function: var(--ease-out-quart);
-  }
-
   .work-card {
     @variant hover {
       .work-card__cta {

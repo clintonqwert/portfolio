@@ -214,9 +214,10 @@ its parent, and `check:structure` fails anything else.
 src/app/globals.css        Tailwind, the tokens and the base layer
 src/styles/shared/         Classes that two or more components use
   type.css                 .label .meta .display-hero .display-tight .figure-value .body-relaxed .role-label
-  motion.css               .rise .enter .hero-word .shot-reveal .fade-colors, and the shared keyframes
+  motion.css               .rise .enter .hero-word .shot-reveal .fade-colors .fast-move, and the shared keyframes
   surface.css              .chip .ring-control .shot-frame .shot-frame__media .index-chip .portrait
   layout.css               .sheet .hero .hero-sheet .titleblock .ruled-list .ruled-row .split-row
+                           .gap-name .gap-consequence .fine-print
   link.css                 .text-link .source-link
 src/styles/components/     One file per component, listed in index.css in level order
 ```

@@ -123,4 +123,30 @@
       column-gap: --spacing(8);
     }
   }
+
+  /* A gap's two halves, on the landing's short list and on /roadmap's full one:
+     its name, then what it costs, which sits beside it from md. */
+  .gap-name {
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  .gap-consequence {
+    margin-top: --spacing(1);
+    color: var(--color-muted);
+
+    @variant md {
+      margin-top: 0;
+    }
+  }
+
+  /* The small line under an item: where it comes from, or what it means. */
+  .fine-print {
+    margin-top: --spacing(1);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
 }

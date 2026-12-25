@@ -10,13 +10,6 @@
     line-height: var(--text-2xl--line-height);
   }
 
-  .roadmap-list__meaning {
-    margin-top: --spacing(1);
-    color: var(--color-muted);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
-
   .roadmap-list__items {
     margin-top: --spacing(4);
   }
@@ -50,12 +43,5 @@
     @variant md {
       margin-top: 0;
     }
-  }
-
-  .roadmap-list__sources {
-    margin-top: --spacing(1);
-    color: var(--color-muted);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
   }
 }

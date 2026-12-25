@@ -16,7 +16,7 @@ export function MoreLink({
   return (
     <Link href={href} className={cn("fade-colors more-link", className)}>
       {children}
-      <span aria-hidden="true" className="more-link__arrow">
+      <span aria-hidden="true" className="fast-move more-link__arrow">
         →
       </span>
     </Link>

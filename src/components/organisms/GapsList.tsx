@@ -38,15 +38,15 @@ export function GapsList({ gaps }: { gaps: GapView[] }) {
             {gap.state === "closed" ? (
               <StatusMark isFilled label={`Closed ${formatDay(gap.closedOn)}`} className="gaps-list__status" />
             ) : null}
-            <p className={cn("gaps-list__name", gap.state === "closed" && "gaps-list__name--closed")}>
+            <p className={cn("gap-name", gap.state === "closed" && "gaps-list__closed-name")}>
               {gap.state === "closed" ? <s className="gaps-list__struck">{gap.gap}</s> : gap.gap}
             </p>
           </div>
           <div className="gaps-list__cell">
-            <p className="body-relaxed gaps-list__consequence">
+            <p className="body-relaxed gap-consequence">
               {gap.state === "closed" ? <s className="gaps-list__struck">{gap.consequence}</s> : gap.consequence}
             </p>
-            <p className="gaps-list__action">
+            <p className="fine-print">
               {gap.state === "closed" ? (
                 <>
                   Closed by <Links links={gap.closedBy} />

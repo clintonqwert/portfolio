@@ -18,7 +18,7 @@ export function RoadmapList({ groups }: { groups: RoadmapGroup[] }) {
           <h3 id={`horizon-${group.horizon}`} className="display-tight roadmap-list__title">
             {group.title}
           </h3>
-          <p className="roadmap-list__meaning">{group.meaning}</p>
+          <p className="fine-print">{group.meaning}</p>
           <ul className="ruled-list roadmap-list__items">
             {group.items.map((item) => (
               <li
@@ -35,7 +35,7 @@ export function RoadmapList({ groups }: { groups: RoadmapGroup[] }) {
                 </div>
                 <div className="roadmap-list__cell">
                   <p className="body-relaxed roadmap-list__detail">{item.detail}</p>
-                  <p className="roadmap-list__sources">
+                  <p className="fine-print">
                     {item.sources.map((source, i) => (
                       <Fragment key={source.href + source.label}>
                         {i > 0 ? " · " : null}

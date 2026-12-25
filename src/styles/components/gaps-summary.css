@@ -8,20 +8,4 @@
   .gaps-summary__list {
     margin-top: --spacing(3);
   }
-
-  .gaps-summary__name {
-    color: var(--color-signal);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-  }
-
-  .gaps-summary__consequence {
-    margin-top: --spacing(1);
-    color: var(--color-muted);
-
-    @variant md {
-      margin-top: 0;
-    }
-  }
 }

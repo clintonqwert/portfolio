@@ -145,4 +145,11 @@
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-out-quart);
   }
+
+  /* The site's standard small move: a link's arrow answering the pointer. */
+  .fast-move {
+    transition-property: transform, translate, scale, rotate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
+  }
 }
