@@ -62,8 +62,13 @@ shipped them, newest first.
 - **`check:structure` fails a class in markup** that has no rule in a stylesheet,
   unless it only places the element inside its parent. It follows a class held in
   a constant, a map or a function, and fails one it can't follow.
+- **Every skill shows under reduced motion.** The skills strip stood still there
+  and was cut off at its width. It wraps now.
+- **Chapter headings no longer run off a narrow phone** when the reader's default
+  font is large. `check:overflow` gained the narrowest phone at 32px.
+- **The skip link has room around its text** when it takes focus.
 - **`check:behaviour` names the pages whose card shows a screenshot**, so a renamed
-  class can't skip that check.
+  class can't skip that check. It covers the skills strip and the skip link too.
 
 ## v2.2.0 — 2026-12-13
 

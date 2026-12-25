@@ -29,7 +29,7 @@ npm run dev
 | `npm run check:structure` | File and folder names follow the standard, and no component or stylesheet holds a raw colour outside the token blocks, and a class in markup has a rule or only places the element; runs inside `build` |
 | `npm run check:tokens` | The palette and breakpoints match in the CSS and `design-tokens.ts`; runs inside `build` |
 | `npm run check:contrast` | WCAG 2.2 AA on both palettes, and no see-through text colour in components or CSS |
-| `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, thirteen viewports (three at a 20px default font, three phones at 24px or 32px); needs a server |
+| `npm run check:overflow` | Silent clipping, unreachable fixed panels and sideways scroll, fourteen viewports (three at a 20px default font, four phones at 24px or 32px); needs a server |
 | `npm run check:behaviour` | What the pages promise, one module per surface in `scripts/behaviour/`: the landing and its work cards, the rail (it fits a 768px-tall window), the reading order, the phone menu, recordings that fetch nothing until seen, roadmap links, brand icons, share images, the `/gaps` redirect, landmarks, search titles, the 404's tags, focus and reduced motion; needs a server |
 | `npm run check:logos` | Skill logos match the generator and the skill list |
 | `npm run gen:logos` | Regenerate `src/lib/logos.ts` from simple-icons |
@@ -259,7 +259,7 @@ multi-column. Detail pages once flowed prose into columns to avoid scrolling,
 and column balance fills whatever height it is given — so every short case
 study became three-line columns over a third of a screen of blank panel.
 
-Fit is measured, not assumed: every route is checked at thirteen viewports for
+Fit is measured, not assumed: every route is checked at fourteen viewports for
 silently clipped `overflow:hidden` boxes, unreachable fixed panels and
 horizontal overflow.
 
@@ -269,7 +269,8 @@ horizontal overflow.
 which is what makes the loop seamless. The duplicate is `aria-hidden`, so a
 screen reader hears the list once. Motion pauses on hover **and** on
 `focus-within`, so a keyboard user can stop it to read. Under
-`prefers-reduced-motion` the animation is removed.
+`prefers-reduced-motion` nothing moves: the strip wraps to show every skill,
+and the duplicate isn't drawn.
 
 ### Themes
 

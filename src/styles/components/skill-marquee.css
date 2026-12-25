@@ -65,16 +65,6 @@
     }
   }
 
-  /* Reduced motion: drop the animation rather than slowing it. Known gap, kept
-     by the styling conversion: the strip is then static and clipped, so skills
-     past its width can't be reached. It was meant to scroll, but the overflow
-     rule that would have done it always lost to a utility. */
-  @media (prefers-reduced-motion: reduce) {
-    .skill-marquee__track {
-      animation: none;
-    }
-  }
-
   .skill-marquee__list {
     display: flex;
     align-items: center;
@@ -116,5 +106,57 @@
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     line-height: var(--text-xs--line-height);
+  }
+
+  /*
+    Reduced motion: the strip stands still, so it wraps to show every skill at
+    once. A strip cut off at its width would hide the rest, and one that scrolls
+    sideways needs a control to scroll it. The second list only feeds the loop.
+  */
+  @media (prefers-reduced-motion: reduce) {
+    .skill-marquee {
+      height: auto;
+      padding-block: --spacing(3);
+      -webkit-mask-image: none;
+      mask-image: none;
+
+      /* Three rows on a tablet on its side, which has to fit them above the cue. */
+      @variant lg {
+        @variant short {
+          padding-block: --spacing(1.5);
+        }
+      }
+    }
+
+    .skill-marquee__track {
+      width: 100%;
+      animation: none;
+      will-change: auto;
+    }
+
+    .skill-marquee__list {
+      flex-wrap: wrap;
+      gap: --spacing(2) --spacing(5);
+      width: 100%;
+
+      @variant lg {
+        @variant short {
+          row-gap: --spacing(1);
+        }
+      }
+
+      &[aria-hidden="true"] {
+        display: none;
+      }
+    }
+
+    .skill-marquee__item {
+      padding-right: 0;
+
+      /* A hairline between two skills would end every line with a stray one. */
+      &::after {
+        content: none;
+      }
+    }
   }
 }

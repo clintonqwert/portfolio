@@ -88,11 +88,36 @@ export async function run() {
     check(loaded, "hovering a work card fetches its whole-page preview and shows it once it arrives");
     await page.close();
   }
+  // ── the skills strip under reduced motion ───────────────────────────────
+  // It stands still there, so it has to show every skill at once. It was cut
+  // off at its width instead, and 12 of 21 skills could not be seen at 1280px.
+  // Wrapped, it is taller, so the cue at the foot of the screen must miss it.
+  for (const [width, height] of [[390, 844], [820, 1180], [1024, 768], [1180, 820], [1366, 768], [1440, 900]]) {
+    const page = await open("/", { width, height, reduced: true });
+    const r = await page.evaluate(() => {
+      const strip = document.querySelector('section[aria-label="Skills"]');
+      const box = strip.getBoundingClientRect();
+      const skills = [...strip.querySelectorAll("li")].filter((el) => el.checkVisibility() && !el.closest("[aria-hidden='true']"));
+      const cue = document.querySelector(".scroll-cue__link");
+      const over = cue?.checkVisibility() ? cue.getBoundingClientRect() : null;
+      const cut = skills.filter((el) => {
+        const b = el.getBoundingClientRect();
+        const isCovered = over && b.left < over.right && b.right > over.left && b.top < over.bottom && b.bottom > over.top;
+        return isCovered || b.left < box.left - 1 || b.right > box.right + 1 || b.top < box.top - 1 || b.bottom > box.bottom + 1;
+      });
+      return { count: skills.length, cut: cut.length, isFaded: getComputedStyle(strip).maskImage !== "none" };
+    });
+    check(
+      r.count > 0 && r.cut === 0 && !r.isFaded,
+      `reduced motion shows every skill at ${width}x${height} (${r.count - r.cut} of ${r.count}${r.isFaded ? ", ends faded out" : ""})`,
+    );
+    await page.close();
+  }
   // ── the overview stacked: profile, and playing screenshots ─────────────
   // A phone, and the edge of the stacked layout from both sides of its
   // breakpoint: 1023px, and 1100px at a 20px default font, where the rem
   // breakpoint (64rem = 1280px there) still stacks the cards. The layout
-  // comes from the lg: utilities, the pan from work-shot.css and the loader
+  // comes from the lg rules, the pan from work-shot.css and the loader
   // from PreviewLoader; all three have to agree on where "stacked" ends.
   for (const { width, height, font, reduced = false, saveData = false } of [
     { width: 390, height: 844 },

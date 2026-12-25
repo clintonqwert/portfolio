@@ -67,6 +67,8 @@ const VIEWPORTS = [
   // 1.4.4 asks). The overview's headline ran 39px and 83px off the side.
   { name: "320x693 at 24px", width: 320, height: 693, font: 24 },
   { name: "390x844 at 32px", width: 390, height: 844, font: 32 },
+  // The narrowest phone at 32px: chapter headings ran up to 46px off the side.
+  { name: "320x693 at 32px", width: 320, height: 693, font: 32 },
 ];
 
 const browser = await puppeteer.launch({

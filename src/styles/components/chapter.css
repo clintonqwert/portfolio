@@ -82,7 +82,9 @@
     max-width: 16ch;
     margin-top: --spacing(5);
     color: var(--color-fg);
-    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    /* The rem minimum grows with the reader's default font; the vw caps it, or one
+       long word runs off a phone's side. No cap at 16px. */
+    font-size: clamp(min(1.6rem, 11.25vw), 2.6vw, 2.4rem);
     line-height: 1.08;
   }
 

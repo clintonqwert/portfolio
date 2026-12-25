@@ -18,7 +18,8 @@ const symbolId = (skill: string) =>
  * hears the list once. Motion pauses on hover and on focus-within, so a
  * keyboard user can stop it to read.
  *
- * Under prefers-reduced-motion the animation is removed entirely.
+ * Under prefers-reduced-motion nothing moves: the strip wraps to show every
+ * skill, and the duplicate isn't drawn.
  *
  * Marks are defined once in a sprite and referenced with <use>. Inlining each
  * path would ship it twice because the track is duplicated — 54kB of path data

@@ -33,7 +33,8 @@
  *  - A case study's screen recording fetches nothing until seen, plays in view,
  *    keeps a reader's pause, and never starts itself under reduced motion or
  *    Save-Data.
- *  - Under prefers-reduced-motion nothing loops or reveals.
+ *  - Under prefers-reduced-motion nothing loops or reveals, and the skills
+ *    strip, standing still, shows every skill.
  *  - The rail fits its window without scrolling from 768px tall, marks one
  *    page on every route with the number its hero carries, and holds its rows
  *    still from page to page. On a phone the bar names the current page and
@@ -42,7 +43,8 @@
  *    accent is ink, so inside a chip it once drew ink on ink — identical
  *    colours, invisible focus — and neither Lighthouse nor check:contrast can
  *    see a computed outline against its computed surface. This can.
- *    Nor is a ring cut off by an ancestor that hides its overflow.
+ *    Nor is a ring cut off by an ancestor that hides its overflow. The skip
+ *    link shows on the first Tab, with air around its text.
  *  - Every page shares with a picture, and a card with a screenshot shows it:
  *    the pages that have one are listed, so a renamed class can't skip them.
  *  - Every link and button sits inside a landmark, every title fits a search
