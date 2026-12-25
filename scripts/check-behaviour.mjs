@@ -43,6 +43,10 @@
  *    colours, invisible focus — and neither Lighthouse nor check:contrast can
  *    see a computed outline against its computed surface. This can.
  *    Nor is a ring cut off by an ancestor that hides its overflow.
+ *  - Every page shares with a picture, and a card with a screenshot shows it:
+ *    the pages that have one are listed, so a renamed class can't skip them.
+ *  - Every link and button sits inside a landmark, every title fits a search
+ *    result, and a page that isn't there is not indexed.
  *
  * One module per surface, in ./behaviour/, sharing harness.mjs (the browser,
  * the tally and the helpers); this file runs them in order. Split from one
@@ -55,9 +59,6 @@
  * than waiting for them, and walks the routes in one page per screen size.
  *
  * usage: node scripts/check-behaviour.mjs [origin]
- *  - Every page shares with a picture, and a card with a screenshot shows it.
- *  - Every link and button sits inside a landmark, every title fits a search
- *    result, and a page that isn't there is not indexed.
  */
 import { browser, failures } from "./behaviour/harness.mjs";
 import * as landing from "./behaviour/landing.mjs";

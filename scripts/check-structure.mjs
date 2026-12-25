@@ -28,19 +28,16 @@
  * values are, so an `#id` selector or `url(#fade)` isn't either, and a named
  * colour such as `black` counts there too.
  *
- * A class in markup is defined in a stylesheet, or it is a utility that places
- * the element inside its parent (ProjectOS 02-Architecture/styling.md, "Utilities
- * that stay"). Anything else about how a component looks goes in its CSS file. A
- * class built from a value is tested up to the value, and only as a modifier or
- * element, so `note--${variant}` needs a class starting `note--`. Any string
- * shaped like a utility fails too, wherever it is held. What it can't see: a class
- * assembled from parts in another file, so check a rendered page if in doubt.
+ * A class in markup is one a stylesheet defines, or a utility that only places
+ * the element: ./structure/classes.mjs has the rule and what it can't see.
  *
  * usage: node scripts/check-structure.mjs
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, extname } from "node:path";
+
+import { classProblems, definedClasses } from "./structure/classes.mjs";
 
 /** Files that hold a family of components used together, named after the family. */
 const FAMILIES = new Set(["src/components/atoms/Icons.tsx", "src/components/molecules/Section.tsx"]);
@@ -86,128 +83,6 @@ const NAMED = new RegExp(
 const TAKES_COLOUR = /^(?:--|(?:-webkit-)?(?:.*color$|background|border|outline|box-shadow|text-|fill$|stroke$|mask|filter|backdrop-filter|column-rule))/;
 /** The contents of a quoted or template string on one line. */
 const STRING = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
-
-/**
- * Utilities that place an element inside its parent, at a breakpoint if need be:
- * margin, grid or flex position, order, and the offsets that pin a control to a
- * corner of the media it sits over. A state can't lead: `hover:mt-2` is a look.
- */
-const PLACEMENT =
-  /^(?:(?:sm|md|lg|xl|2xl|short|tabland):)*-?(?:m[trblxy]?-[\w./-]+|(?:top|right|bottom|left)-[\w./-]+|inset(?:-[xy])?-(?!shadow|ring)[\w./-]+|z-[\w-]+|absolute|self-[a-z]+|justify-self-[a-z]+|place-self-[a-z]+|col-[\w-]+|row-[\w-]+|order-[\w-]+|shrink(?:-\d+)?|grow(?:-\d+)?|basis-[\w./-]+)$/;
-
-/** Shaped like a utility, wherever it is written: a constant, a map, a nested template. */
-const UTILITY_SHAPED =
-  /^(?:[a-z0-9-]+:)*-?(?:flex|grid|hidden|block|inline|inline-flex|inline-block|contents|truncate|uppercase|lowercase|italic|underline|no-underline|sr-only|fixed|sticky|static|relative|antialiased|(?:flex|grid|text|bg|border|font|leading|tracking|p[trblxyse]?|gap|space|divide|w|h|size|min-[wh]|max-[wh]|rounded|shadow|ring|opacity|transition|duration|ease|items|justify|content|overflow|whitespace|decoration|underline-offset|object|aspect|fill|stroke|outline|translate|scale|rotate|animate|cursor|pointer-events|select|inset-shadow|inset-ring)-[\w./[\]()%,:-]+)$/;
-
-/** Every class a stylesheet under src/ defines. */
-function definedClasses(files) {
-  const names = new Set();
-  for (const path of files.filter((f) => f.endsWith(".css"))) {
-    const code = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, " ");
-    for (const [, name] of code.matchAll(/\.(-?[_a-zA-Z][\w-]*)(?=[^;{}]*[{,])/g)) names.add(name);
-  }
-  return names;
-}
-
-/** The source text of a balanced (...) or {...} opening at `start`, quotes respected; null if it never closes. */
-function balanced(source, start) {
-  const close = { "(": ")", "{": "}" }[source[start]];
-  let depth = 0;
-  let quote = null;
-  for (let i = start; i < source.length; i += 1) {
-    const c = source[i];
-    if (quote) {
-      if (c === "\\") i += 1;
-      else if (c === quote) quote = null;
-    } else if (c === '"' || c === "'" || c === "`") quote = c;
-    else if (c === source[start]) depth += 1;
-    else if (c === close && --depth === 0) return source.slice(start, i + 1);
-  }
-  return null;
-}
-
-/**
- * The tokens of a literal. A `${...}` joined to a name is one token, `note--${}`.
- * One standing alone is read for the strings inside it.
- */
-function tokensIn(literal) {
-  return literal
-    .slice(1, -1)
-    .replace(/([\w-]*)\$\{([^}]*)\}([\w-]*)/g, (_, before, inner, after) =>
-      before || after
-        ? ` ${before}\${}${after} `
-        : ` ${(inner.match(STRING) ?? []).map((s) => s.slice(1, -1)).join(" ")} `,
-    )
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-/** Why a class attribute or cn() call can't be read, or what classes it names. */
-function readClassSpots(code) {
-  const names = [];
-  const problems = [];
-  for (const m of code.matchAll(/\b\w*[cC]lassName=|\b(?:cn|clsx)\(/g)) {
-    const at = m.index + m[0].length;
-    const isCall = m[0].endsWith("(");
-    const spot = isCall
-      ? balanced(code, at - 1)
-      : code[at] === "{"
-        ? balanced(code, at)
-        : (code.slice(at).match(STRING)?.[0] ?? "");
-    if (spot === null) {
-      problems.push("a class expression this check can't read");
-      continue;
-    }
-    // A comparison, a map's key or a call's argument holds a value, never a class.
-    const values = spot
-      .replace(/[=!]==\s*(?:"[^"]*"|'[^']*')/g, " ")
-      .replace(/(?:"[^"]*"|'[^']*')\s*[=!]==/g, " ")
-      .replace(/\[\s*(?:"[^"]*"|'[^']*')\s*\]/g, " ")
-      .replace(/\.\w+\(\s*(?:"[^"]*"|'[^']*')\s*\)/g, " ");
-    if (isCall) for (const [, key] of values.matchAll(/[{,]\s*([a-zA-Z][\w-]*)\s*:/g)) names.push(key);
-    for (const literal of values.match(STRING) ?? []) {
-      // Only a font's variable may fill a whole class from outside the file.
-      for (const [hole, inner] of literal.matchAll(/\$\{([^}]*)\}/g)) {
-        const isWhole = new RegExp(`(?:^.|\\s)${hole.replace(/[$.*+?^(){}|[\]\\]/g, "\\$&")}(?:\\s|.$)`).test(literal);
-        if (isWhole && !/\.variable$/.test(inner.trim())) problems.push(`the class ${hole} can't be read`);
-      }
-      names.push(...tokensIn(literal.replace(/(^|[\s`])\$\{[\w.]+\.variable\}/g, "$1")));
-    }
-  }
-  return { names, problems };
-}
-
-/** Whether a class in markup is one the standard allows. */
-function isAllowedClass(name, defined) {
-  if (name.includes("${}")) {
-    // A modifier's value, never the front of a utility: `text-${c}-500`.
-    const [stem, after] = name.split("${}");
-    return !after && /--|__/.test(stem) && [...defined].some((d) => d.startsWith(stem));
-  }
-  return defined.has(name) || PLACEMENT.test(name);
-}
-
-/** Comments out, keeping line numbers out of it: they may name old classes, or hold an apostrophe. */
-const stripComments = (source) =>
-  source.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
-
-/** What breaks the class standard in one file of markup. */
-function classProblems(path, defined) {
-  const code = stripComments(readFileSync(path, "utf8"));
-  const { names, problems } = readClassSpots(code);
-  const why = problems.map((p) => `${path}: ${p}; write its classes out`);
-  for (const name of new Set(names)) {
-    if (!isAllowedClass(name, defined)) why.push(`${path}: class "${name}" is neither in a stylesheet nor a placement utility`);
-  }
-  // A utility held in a constant or a map never reaches a className= as text.
-  const literals = code.split("\n").flatMap((line) => line.match(STRING) ?? []);
-  for (const name of new Set(literals.flatMap(tokensIn))) {
-    if (UTILITY_SHAPED.test(name) && !defined.has(name) && !PLACEMENT.test(name)) {
-      why.push(`${path}: "${name}" looks like a utility; a look goes in the component's stylesheet`);
-    }
-  }
-  return [...new Set(why)];
-}
 
 /** The files git would commit under src/, plus each folder that holds them. */
 function listSource() {
@@ -305,11 +180,11 @@ for (const path of files.filter(isColourChecked)) {
   }
 }
 
-const defined = definedClasses(files);
+const defined = definedClasses(files.filter((f) => f.endsWith(".css")).map((f) => readFileSync(f, "utf8")));
 /** Share images set their styles inline, where CSS can't reach, so their strings aren't classes. */
 const isShareImage = (f) => f.endsWith("/opengraph-image.tsx") || f === "src/app/_components/share-card.tsx";
 const isMarkup = (f) => /^src\/components\/.*\.tsx?$/.test(f) || (/^src\/app\/.*\.tsx$/.test(f) && !isShareImage(f));
-for (const path of files.filter(isMarkup)) problems.push(...classProblems(path, defined));
+for (const path of files.filter(isMarkup)) problems.push(...classProblems(path, readFileSync(path, "utf8"), defined));
 
 for (const family of FAMILIES) {
   if (!files.includes(family)) problems.push(`${family}: listed in FAMILIES but missing`);

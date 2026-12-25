@@ -59,8 +59,11 @@ shipped them, newest first.
   `WorkGrid` and `SiteShell`. `article.css` and `recipes.ts` are gone, and
   `tailwind-merge` with them. Pressing a rail row, a chapter link or a text link
   now looks like its hover. The pages otherwise look the same.
-- **`check:structure` fails a utility in markup** unless it only places the
-  element inside its parent, and any string shaped like one, wherever it is held.
+- **`check:structure` fails a class in markup** that has no rule in a stylesheet,
+  unless it only places the element inside its parent. It follows a class held in
+  a constant, a map or a function, and fails one it can't follow.
+- **`check:behaviour` names the pages whose card shows a screenshot**, so a renamed
+  class can't skip that check.
 
 ## v2.2.0 — 2026-12-13
 
