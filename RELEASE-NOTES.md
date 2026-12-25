@@ -64,6 +64,9 @@ shipped them, newest first.
   a constant, a map or a function, and fails one it can't follow.
 - **Every skill shows under reduced motion.** The skills strip stood still there
   and was cut off at its width. It wraps now.
+- **The landing's scroll cue never covers its hero.** On a short tablet window or
+  a small laptop it sat on the proof points or the skills. It stays away there,
+  and `check:behaviour` holds that with and without reduced motion.
 - **Chapter headings no longer run off a narrow phone** when the reader's default
   font is large. `check:overflow` gained the narrowest phone at 32px.
 - **The skip link has room around its text** when it takes focus.

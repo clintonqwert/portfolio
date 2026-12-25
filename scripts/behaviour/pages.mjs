@@ -1,5 +1,5 @@
 /** A secondary page's chrome: the scroll cue and chapter bar at desktop, the cue on tablets and not on phones or short windows, a tablet hero that fits, the phone bar's height, the tall capture's window, and reduced motion stopping every loop and reveal. */
-import { becomes, check, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
+import { becomes, check, coveredByCue, open, PHONES, ROUTES, scrollTo, settle, SHORT_WINDOWS, STUDY, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the scroll cue and chapter bar, desktop ─────────────────────────────
@@ -101,23 +101,12 @@ export async function run() {
     for (const path of ROUTES) {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
-      const { hit, band } = await page.evaluate(() => {
+      const hit = await coveredByCue(page);
+      const band = await page.evaluate(() => {
         const frame = document.querySelector("#top .page-hero__media .shot-frame");
         const img = frame?.querySelector("img");
         // Inside the frame's hairline: clientHeight leaves the border out.
-        const band = frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
-        const dock = document.querySelector(".scroll-cue");
-        if (!dock || getComputedStyle(dock).display === "none") return { hit: null, band };
-        const d = document.querySelector(".scroll-cue__link").getBoundingClientRect();
-        const seen = (el) => {
-          const b = el.getBoundingClientRect();
-          const clip = el.closest(".shot-frame")?.getBoundingClientRect();
-          const bottom = clip ? Math.min(b.bottom, clip.bottom) : b.bottom;
-          return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
-        };
-        const over = [...document.querySelectorAll("#top h1, #top p, #top img, #top a, #top dt, #top dd, #top li")]
-          .filter((el) => !el.closest(".scroll-cue") && getComputedStyle(el).visibility !== "hidden" && seen(el));
-        return { hit: over.length ? over[0].tagName.toLowerCase() : null, band };
+        return frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
       });
       if (hit) hits.push(`${path} (${hit})`);
       if (band > 1) gaps.push(`${path} (${band}px)`);

@@ -135,6 +135,37 @@ export const settle = (page) =>
     }
   });
 
+/**
+ * The first thing in the hero the scroll cue covers, or null. The cue holds at
+ * the foot of the screen, so whatever reaches it is covered; one that is away or
+ * not drawn covers nothing. What a shot's frame clips, or the skills strip's
+ * second copy, isn't there to be covered. The cue decides once the page's script
+ * runs, so a hit gets a second to clear.
+ */
+export async function coveredByCue(page) {
+  const read = () => {
+    const link = document.querySelector(".scroll-cue__link");
+    if (!link?.checkVisibility() || link.dataset.away === "true") return null;
+    const d = link.getBoundingClientRect();
+    const isCovered = (el) => {
+      const b = el.getBoundingClientRect();
+      const clip = el.closest(".shot-frame")?.getBoundingClientRect();
+      const bottom = clip ? Math.min(b.bottom, clip.bottom) : b.bottom;
+      return b.width > 0 && bottom > d.top && b.top < d.bottom && b.right > d.left && b.left < d.right;
+    };
+    const hit = [...document.querySelectorAll("#top :is(h1, p, img, a, dt, dd, li)")].find(
+      (el) => !el.closest(".scroll-cue, [aria-hidden='true']") && getComputedStyle(el).visibility !== "hidden" && isCovered(el),
+    );
+    return hit ? `${hit.tagName.toLowerCase()} ${hit.textContent.trim().slice(0, 24)}`.trim() : null;
+  };
+  let hit = await page.evaluate(read);
+  for (let tries = 0; hit && tries < 10; tries += 1) {
+    await new Promise((r) => setTimeout(r, 100));
+    hit = await page.evaluate(read);
+  }
+  return hit;
+}
+
 /** Whichever element is scrolling: <main> at desktop, the document below it. */
 export const scrollTo = (page, y) =>
   page.evaluate((y) => {

@@ -1,5 +1,5 @@
 /** The landing page: its first screen, the work cards, their pan on hover and playing on a phone (with Pause), and reduced motion. */
-import { becomes, check, DRIFTPILOT_CARD, DRIFTPILOT_PAGE, open } from "./harness.mjs";
+import { becomes, check, coveredByCue, DRIFTPILOT_CARD, DRIFTPILOT_PAGE, open, settle, TABLETS, visit } from "./harness.mjs";
 
 export async function run() {
   // ── the landing's first screen ──────────────────────────────────────────
@@ -91,19 +91,15 @@ export async function run() {
   // ── the skills strip under reduced motion ───────────────────────────────
   // It stands still there, so it has to show every skill at once. It was cut
   // off at its width instead, and 12 of 21 skills could not be seen at 1280px.
-  // Wrapped, it is taller, so the cue at the foot of the screen must miss it.
   for (const [width, height] of [[390, 844], [820, 1180], [1024, 768], [1180, 820], [1366, 768], [1440, 900]]) {
     const page = await open("/", { width, height, reduced: true });
     const r = await page.evaluate(() => {
       const strip = document.querySelector('section[aria-label="Skills"]');
       const box = strip.getBoundingClientRect();
       const skills = [...strip.querySelectorAll("li")].filter((el) => el.checkVisibility() && !el.closest("[aria-hidden='true']"));
-      const cue = document.querySelector(".scroll-cue__link");
-      const over = cue?.checkVisibility() ? cue.getBoundingClientRect() : null;
       const cut = skills.filter((el) => {
         const b = el.getBoundingClientRect();
-        const isCovered = over && b.left < over.right && b.right > over.left && b.top < over.bottom && b.bottom > over.top;
-        return isCovered || b.left < box.left - 1 || b.right > box.right + 1 || b.top < box.top - 1 || b.bottom > box.bottom + 1;
+        return b.left < box.left - 1 || b.right > box.right + 1 || b.top < box.top - 1 || b.bottom > box.bottom + 1;
       });
       return { count: skills.length, cut: cut.length, isFaded: getComputedStyle(strip).maskImage !== "none" };
     });
@@ -111,6 +107,25 @@ export async function run() {
       r.count > 0 && r.cut === 0 && !r.isFaded,
       `reduced motion shows every skill at ${width}x${height} (${r.count - r.cut} of ${r.count}${r.isFaded ? ", ends faded out" : ""})`,
     );
+    await page.close();
+  }
+  // ── the cue covers nothing on the landing, with and without motion ──────
+  // Where the hero runs past the screen, the cue stays away rather than sit on
+  // it. Reduced motion is its own case: the strip wraps there and is taller.
+  // Beyond the tablets: a tablet's screen less its browser's bars, half a
+  // desktop screen, the smallest laptops, and just above the `short` variant.
+  for (const reduced of [false, true]) {
+    const page = await open("/", { width: 1440, height: 900, reduced });
+    for (const [width, height] of [...TABLETS, [768, 950], [960, 900], [1024, 860], [1180, 853], [1280, 720], [1366, 768], [1440, 900]]) {
+      await page.setViewport({ width, height });
+      await visit(page, "/");
+      await settle(page);
+      const hit = await coveredByCue(page);
+      check(!hit, `the cue covers nothing on / at ${width}x${height}${reduced ? " with reduced motion" : ""}${hit ? ` (${hit})` : ""}`);
+    }
+    // The last window has room for it, so staying away everywhere is no way to pass.
+    const isShown = await page.evaluate(() => document.querySelector(".scroll-cue__link")?.dataset.away === "false");
+    check(isShown, `the cue shows on / at 1440x900${reduced ? " with reduced motion" : ""}`);
     await page.close();
   }
   // ── the overview stacked: profile, and playing screenshots ─────────────

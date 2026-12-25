@@ -173,7 +173,7 @@ export function LandingHero({
             <SkillMarquee skills={skills} />
           </div>
         </div>
-        <ScrollCue target={workId} label="Scroll to the selected work" />
+        <ScrollCue target={workId} label="Scroll to the selected work" shouldAvoidContent />
       </div>
     </section>
   );

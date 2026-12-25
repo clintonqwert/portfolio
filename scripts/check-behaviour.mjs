@@ -19,6 +19,7 @@
  *    bar, with the hash updated. It is drawn on tablets and not on phones or
  *    short windows, and on a tablet it covers nothing in any hero, whose
  *    shot fills its frame.
+ *    On the landing it covers nothing in the hero, with or without motion.
  *  - The chapter bar appears once the hero has gone and names the chapter.
  *  - On a phone the overview carries the rail's profile — portrait, role and
  *    every contact link — and each work card's screenshot loads as it nears

@@ -197,9 +197,10 @@ The hero headline is set in capitals at a medium weight, its words rising
 in turn. A hero that fits its viewport reads as a finished page, so a
 **scroll cue** — a thread with dots dropping down it, both after
 architech-template.webflow.io — sits at the fold until the reader starts
-scrolling. At ≥1024px a **chapter
-bar** slides in once the hero has gone, naming the current chapter with a
-scroll-timeline progress line. Both are small IntersectionObserver clients;
+scrolling. On `/` it stays away where it would cover the hero's own text.
+At ≥1024px a **chapter bar** slides in once the hero has gone, naming the
+current chapter with a scroll-timeline progress line. Both are small
+IntersectionObserver clients;
 every other motion is CSS — scroll-driven where it tracks reading, off under
 `prefers-reduced-motion`, and never gating content that is otherwise
 visible.

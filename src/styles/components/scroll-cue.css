@@ -6,7 +6,8 @@
     A hero that fits its viewport reads as a finished page, so this closes the
     hero: at the bottom of the screen when the content fits, after the content
     when it does not (see PageHero). The script only decides when to hide it:
-    once scrolling has started.
+    once scrolling has started, and on the landing where it would cover the
+    hero's own text.
 
     Round dots, where everything else here is square: the dot is the motif
     being borrowed, and the palette keeps the few genuinely round things for
@@ -71,11 +72,12 @@
   }
 
   /*
-    A borderless square of paper behind it (owner, 2026-10-31): where the
-    hero runs past the screen and the cue holds over content, it covers that
-    content cleanly instead of tangling with it, and where it rests on empty
-    page it cannot be seen. The padding is taken back with a negative margin,
-    so the dot still sits on the headline's first letter.
+    A borderless square of paper behind it (owner, 2026-10-31): where a
+    page's hero runs past the screen and the cue holds over content, it covers
+    that content cleanly instead of tangling with it, and where it rests on
+    empty page it cannot be seen. The landing's cue stays away there instead.
+    The padding is taken back with a negative margin, so the dot still sits on
+    the headline's first letter.
   */
   .scroll-cue__link {
     display: inline-flex;
