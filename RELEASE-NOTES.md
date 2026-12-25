@@ -54,6 +54,13 @@ shipped them, newest first.
   canonical and said "index, follow". `check:behaviour` covers all three.
 - **The browser checks exit once they have a verdict.** Google's updater can
   outlive Chrome holding its output pipes, which left them hanging.
+- **Organisms and routes use named classes, and the conversion is done.** Markup
+  that routes held moves into `MoreLink`, `Note`, `PrincipleList`, `GapsSummary`,
+  `WorkGrid` and `SiteShell`. `article.css` and `recipes.ts` are gone, and
+  `tailwind-merge` with them. Pressing a rail row, a chapter link or a text link
+  now looks like its hover. The pages otherwise look the same.
+- **`check:structure` fails a utility in markup** unless it only places the
+  element inside its parent, and any string shaped like one, wherever it is held.
 
 ## v2.2.0 — 2026-12-13
 

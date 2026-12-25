@@ -2,8 +2,7 @@ import type { Assertion } from "@/types/content";
 
 /**
  * Tables carry a min-width so their columns stay legible, and scroll inside
- * this wrapper rather than widening the page. The `.spec > * { min-width: 0 }`
- * rule in globals.css is what makes that containment work.
+ * this wrapper rather than widening the page.
  */
 function TableFrame({
   caption,
@@ -18,9 +17,9 @@ function TableFrame({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="my-6 overflow-x-auto border border-line bg-raised">
-      <table className="w-full border-collapse" style={{ minWidth }}>
-        <caption className="border-b border-line bg-overlay px-4 py-3 text-left label text-2xs text-faint">
+    <div className="assertion-table">
+      <table className="assertion-table__table" style={{ minWidth }}>
+        <caption className="label assertion-table__caption">
           {caption}
         </caption>
         {children}
@@ -29,10 +28,6 @@ function TableFrame({
     </div>
   );
 }
-
-const TH =
-  "border-b border-line px-4 py-2 text-left font-mono text-2xs uppercase tracking-[0.09em] text-faint font-normal";
-const TD = "border-b border-line px-4 py-3 align-top text-base";
 
 /**
  * Budgets and their result, kept apart: the Budget column is what the gate
@@ -54,10 +49,10 @@ export function AssertionTable({
       minWidth="520px"
       footer={
         evidence ? (
-          <p className="px-4 py-3 meta text-2xs text-faint">
+          <p className="meta assertion-table__evidence">
             <a
               href={evidence.href}
-              className="py-2 text-muted underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2"
+              className="text-link source-link assertion-table__evidence-link"
             >
               {evidence.label}
             </a>
@@ -67,13 +62,13 @@ export function AssertionTable({
     >
       <thead>
         <tr>
-          <th scope="col" className={TH}>
+          <th scope="col" className="assertion-table__heading">
             Assertion
           </th>
-          <th scope="col" className={TH}>
+          <th scope="col" className="assertion-table__heading">
             Budget
           </th>
-          <th scope="col" className={TH}>
+          <th scope="col" className="assertion-table__heading">
             Result
           </th>
         </tr>
@@ -81,14 +76,12 @@ export function AssertionTable({
       <tbody>
         {rows.map((row) => (
           <tr key={row.name}>
-            <td className={`${TD} font-mono text-sm text-fg`}>{row.name}</td>
-            <td className={`${TD} font-mono text-sm text-muted`}>
+            <td className="assertion-table__cell assertion-table__cell--name">{row.name}</td>
+            <td className="assertion-table__cell assertion-table__cell--budget">
               {row.threshold}
             </td>
             <td
-              className={`${TD} font-mono text-sm ${
-                row.measured ? "text-signal" : "text-pass"
-              }`}
+              className={`assertion-table__cell assertion-table__cell--${row.measured ? "measured" : "held"}`}
             >
               {row.state}
             </td>

@@ -36,7 +36,7 @@ export const TABLETS = [
 /**
  * Windows of a tablet's width that are shorter than any tablet: a small
  * laptop's browser, a 7-inch tablet on its side. The hero is not fitted to
- * hold its cue there, so the cue is not drawn (article.css).
+ * hold its cue there, so the cue is not drawn (scroll-cue.css).
  */
 export const SHORT_WINDOWS = [[1024, 600], [900, 560], [1024, 640]];
 

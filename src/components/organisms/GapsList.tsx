@@ -2,17 +2,15 @@ import { Fragment } from "react";
 
 import { StatusMark } from "@/components/atoms/StatusMark";
 import { formatDay } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 import type { GapView, Source } from "@/types/content";
-
-const LINK =
-  "py-2 underline decoration-1 underline-offset-[3px] hover:text-fg hover:decoration-2";
 
 /** Links separated by middots: in-page fixes, or a closed gap's pull requests. */
 function Links({ links, isFixList }: { links: readonly Source[]; isFixList?: boolean }) {
   return links.map((link, i) => (
     <Fragment key={link.href}>
       {i > 0 ? " · " : null}
-      <a href={link.href} className={LINK} {...(isFixList && { "data-fix": "" })}>
+      <a href={link.href} className="text-link source-link" {...(isFixList && { "data-fix": "" })}>
         {link.label}
       </a>
     </Fragment>
@@ -30,25 +28,25 @@ function Links({ links, isFixList }: { links: readonly Source[]; isFixList?: boo
  */
 export function GapsList({ gaps }: { gaps: GapView[] }) {
   return (
-    <ul className="border-t border-line-strong">
+    <ul className="ruled-list">
       {gaps.map((gap) => (
         <li
           key={gap.gap}
-          className="border-b border-line py-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-x-8"
+          className="ruled-row split-row"
         >
-          <div className="min-w-0">
+          <div className="gaps-list__cell">
             {gap.state === "closed" ? (
-              <StatusMark isFilled label={`Closed ${formatDay(gap.closedOn)}`} className="mb-1" />
+              <StatusMark isFilled label={`Closed ${formatDay(gap.closedOn)}`} className="gaps-list__status" />
             ) : null}
-            <p className={`font-mono text-sm ${gap.state === "closed" ? "text-faint" : "text-signal"}`}>
-              {gap.state === "closed" ? <s className="decoration-1">{gap.gap}</s> : gap.gap}
+            <p className={cn("gaps-list__name", gap.state === "closed" && "gaps-list__name--closed")}>
+              {gap.state === "closed" ? <s className="gaps-list__struck">{gap.gap}</s> : gap.gap}
             </p>
           </div>
-          <div className="min-w-0">
-            <p className="mt-1 text-base leading-relaxed text-muted md:mt-0">
-              {gap.state === "closed" ? <s className="decoration-1">{gap.consequence}</s> : gap.consequence}
+          <div className="gaps-list__cell">
+            <p className="body-relaxed gaps-list__consequence">
+              {gap.state === "closed" ? <s className="gaps-list__struck">{gap.consequence}</s> : gap.consequence}
             </p>
-            <p className="mt-1 text-sm text-muted">
+            <p className="gaps-list__action">
               {gap.state === "closed" ? (
                 <>
                   Closed by <Links links={gap.closedBy} />

@@ -1,0 +1,74 @@
+@layer components {
+  /* Tables carry a min-width so their columns stay legible, and scroll inside
+     this frame rather than widening the page. */
+  .assertion-table {
+    margin-block: --spacing(6);
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-raised);
+  }
+
+  .assertion-table__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .assertion-table__caption {
+    padding: --spacing(3) --spacing(4);
+    border-bottom-width: 1px;
+    border-color: var(--color-line);
+    background-color: var(--color-overlay);
+    color: var(--color-faint);
+    font-size: var(--text-2xs);
+    text-align: left;
+  }
+
+  .assertion-table__heading {
+    padding: --spacing(2) --spacing(4);
+    border-bottom-width: 1px;
+    border-color: var(--color-line);
+    color: var(--color-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-normal);
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+  }
+
+  .assertion-table__cell {
+    padding: --spacing(3) --spacing(4);
+    border-bottom-width: 1px;
+    border-color: var(--color-line);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    vertical-align: top;
+  }
+
+  .assertion-table__cell--name {
+    color: var(--color-fg);
+  }
+
+  .assertion-table__cell--budget {
+    color: var(--color-muted);
+  }
+
+  .assertion-table__cell--measured {
+    color: var(--color-signal);
+  }
+
+  .assertion-table__cell--held {
+    color: var(--color-pass);
+  }
+
+  .assertion-table__evidence {
+    padding: --spacing(3) --spacing(4);
+    color: var(--color-faint);
+    font-size: var(--text-2xs);
+  }
+
+  .assertion-table__evidence-link {
+    color: var(--color-muted);
+  }
+}

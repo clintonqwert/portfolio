@@ -1,5 +1,4 @@
 import { ResumeButton } from "@/components/atoms/ResumeButton";
-import { EASE } from "@/components/atoms/recipes";
 
 /**
  * The landing's last screen: what the reader needs to start a conversation.
@@ -23,16 +22,16 @@ export function ContactBlock({
 }) {
   return (
     <div>
-      <p className="max-w-[40ch] text-xl leading-snug text-surface lg:text-2xl">{availability}.</p>
-      <ul className="mt-4 space-y-1 font-mono text-sm text-surface">
+      <p className="contact-block__availability">{availability}.</p>
+      <ul className="contact-block__facts">
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>
         ))}
       </ul>
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="contact-block__actions">
         <a
           href={email.href}
-          className={`inline-flex items-center gap-2 bg-surface px-5 py-3 font-mono text-sm text-fg no-underline transition-opacity ${EASE} hover:opacity-85`}
+          className="contact-block__email"
         >
           {email.label}
         </a>
@@ -46,12 +45,12 @@ export function ContactBlock({
           Download résumé
         </ResumeButton>
       </div>
-      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+      <ul className="contact-block__links">
         {links.map((link) => (
           <li key={link.href}>
             <a
               href={link.href}
-              className="inline-block py-1 text-surface underline decoration-1 underline-offset-[3px] hover:decoration-2"
+              className="text-link contact-block__link"
             >
               {link.label}
               <span aria-hidden="true"> ↗</span>

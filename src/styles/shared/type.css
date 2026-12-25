@@ -6,7 +6,7 @@
 @layer components {
   /*
     The page heroes' face: the width axis at 112 and a medium weight, after
-    architech-template. The secondary-page hero (.hero-title in article.css)
+    architech-template. The secondary-page hero (.page-hero__title)
     sets it in capitals; the landing's headline shares it (the old deck's
     did, by the owner's decision on 2026-09-26), so the overview and the
     pages it leads to speak in one voice. A page's kicker (hero and chapter
@@ -64,5 +64,20 @@
     line-height: 1;
     letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Running text at reading size, with room between its lines. */
+  .body-relaxed {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* The job title under a portrait: the rail, its sheet and the phone profile. */
+  .role-label {
+    font-family: var(--font-display);
+    line-height: var(--leading-snug);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 }

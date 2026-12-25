@@ -17,7 +17,7 @@ export async function run() {
 
     const page = await open("/", { width: 1440, height: 900 });
     const rail = await page.evaluate(() =>
-      [...document.querySelectorAll('.rail nav[aria-label="Sections"] a[href]')]
+      [...document.querySelectorAll('.site-rail nav[aria-label="Sections"] a[href]')]
         .map((a) => a.getAttribute("href"))
         .filter((href) => href !== "/"),
     );

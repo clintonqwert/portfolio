@@ -1,0 +1,29 @@
+@layer components {
+  .stack-list {
+    display: grid;
+
+    @variant sm {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: --spacing(10);
+    }
+  }
+
+  .stack-list__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: --spacing(4);
+    padding-block: --spacing(3.5);
+  }
+
+  .stack-list__name {
+    color: var(--color-fg);
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    line-height: var(--leading-tight);
+  }
+
+  .stack-list__number {
+    flex-shrink: 0;
+    color: var(--color-faint);
+  }
+}

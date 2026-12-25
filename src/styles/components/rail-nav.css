@@ -1,0 +1,108 @@
+/*
+  One list in two places: the rail, and the taller rows of the phone's sheet.
+  Labels are set in capitals, the voice of every page's hero title. The page you
+  are on is an ink pill (the row is the site's .chip). Other rows answer the
+  pointer with the overlay fill and ink text, and nothing moves, so the rows hold
+  still from page to page.
+*/
+@layer components {
+  .rail-nav {
+    & > :not(:last-child) {
+      margin-bottom: 1px;
+    }
+  }
+
+  /* The margin separates a group from its neighbours. The margins collapse, so the
+     pages after the last group get the same 8px the groups do. */
+  .rail-nav > .rail-nav__group {
+    margin-block: --spacing(2);
+  }
+
+  .rail-nav__caption {
+    display: block;
+    padding: --spacing(1.5) --spacing(2.5) --spacing(1);
+    color: var(--color-rail-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-3xs);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* The group's pages are set in under their heading, so the pill on a nested
+     page starts at the indent too. */
+  .rail-nav__sublist {
+    margin-top: 1px;
+    margin-left: --spacing(3);
+
+    & > :not(:last-child) {
+      margin-bottom: 1px;
+    }
+  }
+
+  /* A 26px row as measured: over the 24px WCAG 2.2 target floor, and short enough
+     to fit a 1366x768 window. */
+  .rail-nav__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: --spacing(2);
+    padding: 5px --spacing(2.5);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: var(--font-weight-semibold);
+    text-decoration-line: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    /* Keeps the focus ring off the pill's own ink. */
+    outline-offset: 2px;
+  }
+
+  /* About 37px as measured: well over the target floor, and short enough that the
+     whole menu, under its two-line wordmark, fits a 375x800 phone. */
+  .rail-nav__row--roomy {
+    padding-block: 9px;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  .rail-nav__row:not([aria-current="page"]) {
+    color: var(--color-rail-muted);
+    font-weight: var(--font-weight-medium);
+
+    @variant hover {
+      background-color: var(--color-overlay);
+      color: var(--color-rail-ink);
+
+      .rail-nav__index {
+        color: var(--color-rail-ink);
+      }
+    }
+
+    &:active {
+      background-color: var(--color-overlay);
+      color: var(--color-rail-ink);
+
+      .rail-nav__index {
+        color: var(--color-rail-ink);
+      }
+    }
+
+    .rail-nav__index {
+      color: var(--color-rail-muted);
+    }
+  }
+
+  .rail-nav__label {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rail-nav__index {
+    margin-left: auto;
+    line-height: 1;
+  }
+}

@@ -14,9 +14,6 @@
     background-color: var(--color-accent);
     /* Keeps the focus ring clear of the fill. */
     outline-offset: 2px;
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
-    transition-duration: var(--duration-fast);
-    transition-timing-function: var(--ease-out-quart);
 
     @variant hover {
       background-color: var(--color-accent-hover);

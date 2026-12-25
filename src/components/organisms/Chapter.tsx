@@ -43,44 +43,28 @@ export function Chapter({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn(
-        // Clears the 44px chapter bar when a link lands here. Desktop only:
-        // the bar is, and on a phone the document's scroll-padding already
-        // clears the sticky top bar — both at once left a 47px dead gap.
-        "lg:scroll-mt-14",
-        isInk ? "chip" : "",
-      )}
+      className={cn("chapter", isInk && "chip chapter--ink")}
     >
       <div className="sheet">
-        <div className={cn("chapter", isInk ? "" : "border-t border-line")}>
-          <div className="chapter-body">
-            <header className="chapter-head">
-              <div className="flex items-center gap-3">
-                <span
-                  className={cn(
-                    "meta px-1.5 py-0.5 leading-none",
-                    isInk ? "bg-surface text-fg" : "chip",
-                  )}
-                >
-                  {number}
-                </span>
-                <span aria-hidden="true" className="chapter-rule" />
+        <div className={cn("chapter__frame", !isInk && "chapter__frame--ruled")}>
+          <div className="chapter__body">
+            <header className="chapter__head">
+              <div className="chapter__number-row">
+                <span className={cn("meta index-chip chapter__number", !isInk && "chip")}>{number}</span>
+                <span aria-hidden="true" className="chapter__rule" />
               </div>
               <h2
                 id={`${id}-title`}
-                className={cn(
-                  "display-tight mt-5 max-w-[16ch] text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.08]",
-                  isInk ? "text-surface" : "text-fg",
-                )}
+                className="display-tight chapter__title"
               >
                 {title}
               </h2>
             </header>
 
-            <div className="min-w-0">{children}</div>
+            <div className="chapter__content">{children}</div>
           </div>
 
-          {wide ? <div className="chapter-wide min-w-0">{wide}</div> : null}
+          {wide ? <div className="chapter__wide">{wide}</div> : null}
         </div>
       </div>
     </section>

@@ -7,13 +7,8 @@ import { BarCrumbs } from "@/components/molecules/BarCrumbs";
 import { RailNav } from "@/components/organisms/RailNav";
 import { Wordmark } from "@/components/molecules/Wordmark";
 import { Icon } from "@/components/atoms/Icons";
-import { CONTROL_LABEL } from "@/components/atoms/recipes";
 import { media } from "@/lib/design-tokens";
-import { cn } from "@/lib/utils";
 import type { NavEntry } from "@/types/content";
-
-/** Menu, and Close in the same place on the sheet: one look for both. */
-const BAR_BUTTON = cn("ring-control", CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5");
 
 /**
  * The phone's navigation: a bar that says where you are, and a labelled Menu
@@ -74,7 +69,7 @@ export function MobileMenu({
           as the headline under it. The bar's height is --bar-height, set on
           the header, and the sheet's own bar takes the same height with the
           same wordmark and breadcrumb, so Close lands exactly where Menu was. */}
-      <div className="sheet flex h-full items-center justify-between gap-3">
+      <div className="sheet mobile-menu__bar">
         <Wordmark name={name} size="bar" below={<BarCrumbs links={links} />} />
         <button
           type="button"
@@ -85,7 +80,7 @@ export function MobileMenu({
             sheet.current?.showModal();
             setIsOpen(true);
           }}
-          className={BAR_BUTTON}
+          className="ring-control mobile-menu__button"
         >
           <Icon name="menu" size="sm" />
           Menu
@@ -102,15 +97,15 @@ export function MobileMenu({
         onClick={(e) => {
           if ((e.target as Element).closest("a")) close();
         }}
-        className="menu-sheet m-0 h-dvh max-h-none w-full max-w-none bg-rail p-0 text-rail-ink lg:hidden"
+        className="mobile-menu__dialog"
       >
-        <div className="flex min-h-full flex-col">
-          <div className="sheet sticky top-0 z-10 flex h-[var(--bar-height)] shrink-0 items-center justify-between gap-3 border-b border-rail-line bg-rail">
+        <div className="mobile-menu__panel">
+          <div className="sheet mobile-menu__panel-bar">
             <Wordmark name={name} size="bar" below={<BarCrumbs links={links} />} />
             <button
               type="button"
               onClick={close}
-              className={BAR_BUTTON}
+              className="ring-control mobile-menu__button"
             >
               <Icon name="close" size="sm" />
               Close
@@ -119,14 +114,14 @@ export function MobileMenu({
 
           {profile}
 
-          <nav aria-label="Sections" className="sheet mt-4">
-            <div className="border-t border-rail-line pt-2">
+          <nav aria-label="Sections" className="sheet mobile-menu__nav">
+            <div className="mobile-menu__nav-rule">
               <RailNav links={links} variant="sheet" />
             </div>
           </nav>
 
-          <div className="sheet mt-auto pb-4">
-            <div className="border-t border-rail-line pt-3">{footer}</div>
+          <div className="sheet mobile-menu__footer">
+            <div className="mobile-menu__footer-rule">{footer}</div>
           </div>
         </div>
       </dialog>

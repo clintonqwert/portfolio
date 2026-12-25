@@ -25,39 +25,39 @@ export function Figures({
 }) {
   return (
     <div>
-      <dl className="grid grid-cols-2 border-t border-surface">
+      <dl className="figures__grid">
         {stats.map((stat, i) => (
           <div
             key={stat.label}
-            className="rise flex min-w-0 flex-col-reverse justify-end gap-3 border-b border-surface/25 py-6 pr-4 [container-type:inline-size] odd:not-last:border-r odd:not-last:border-r-surface/25 even:pl-5"
+            className="rise figures__cell"
             style={{ "--i": i % 2 } as React.CSSProperties}
           >
             {/* Term before value in the markup, which is the order a screen
-                reader wants; flex-col-reverse shows the value first without
+                reader wants; column-reverse shows the value first without
                 changing what is read. */}
             <dt>
-              <span className="figure-label block">{stat.label}</span>
+              <span className="figures__label">{stat.label}</span>
               {stat.detail ? (
-                <span className="mt-1 block text-sm leading-snug">{stat.detail}</span>
+                <span className="figures__detail">{stat.detail}</span>
               ) : null}
             </dt>
-            <dd className="figure-value text-[clamp(1.5rem,15cqi,3.25rem)]">{stat.value}</dd>
+            <dd className="figure-value figures__value">{stat.value}</dd>
           </div>
         ))}
       </dl>
 
       {note ? (
-        <p className="mt-6 max-w-[60ch] font-mono text-xs leading-relaxed">{note}</p>
+        <p className="figures__note">{note}</p>
       ) : null}
 
       {verify.length > 0 ? (
-        <p className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 meta">
+        <p className="meta figures__verify">
           <span className="label">Check these against</span>
           {verify.map((v) => (
             <a
               key={v.href}
               href={v.href}
-              className="py-1 text-xs underline decoration-1 underline-offset-[3px] hover:decoration-2"
+              className="text-link figures__verify-link"
             >
               {v.label}
               <span aria-hidden="true"> ↗</span>

@@ -25,7 +25,14 @@ const ICON: Record<ContactLink["kind"], IconName> = {
  * The desktop rail, the phone menu and the overview's phone profile all pass
  * the links of the same ProfileSummary, so they can never list different ones.
  */
-export function ContactLinks({ links, className }: { links: ContactLink[]; className?: string }) {
+export function ContactLinks({
+  links,
+  className,
+}: {
+  links: ContactLink[];
+  /** Placement only, such as `mt-2`. */
+  className?: string;
+}) {
   return (
     <ul className={cn("contact-links", className)}>
       {links.map(({ kind, href, address, label }) => (

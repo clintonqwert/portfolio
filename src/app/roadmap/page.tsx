@@ -6,6 +6,7 @@ import { PageClose } from "@/components/organisms/PageClose";
 import { JsonLd } from "@/components/atoms/JsonLd";
 import { PageHero } from "@/components/organisms/PageHero";
 import { DirectionList } from "@/components/organisms/DirectionList";
+import { Note } from "@/components/atoms/Note";
 import { GapsList } from "@/components/organisms/GapsList";
 import { RoadmapList } from "@/components/organisms/RoadmapList";
 import { getPagePosition } from "@/lib/content/navigation";
@@ -67,10 +68,10 @@ export default async function RoadmapPage() {
 
       <Chapter {...gapsChapter}>
         <GapsList gaps={gaps} />
-        <p className="mt-8 max-w-[62ch] text-lg italic leading-relaxed text-muted">
+        <Note variant="aside" className="mt-8">
           Both sites are my own studio&rsquo;s work. I am looking for a senior role on a team
           where the standards are shared rather than self-imposed.
-        </p>
+        </Note>
       </Chapter>
 
       {/* Last on the reading path, so there is no next. */}

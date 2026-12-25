@@ -1,0 +1,95 @@
+@layer components {
+  /*
+    At desktop widths the document itself does not scroll: <main> takes the
+    scroll instead, so the rail stays put beside every page. Below lg the page
+    scrolls normally. Without <main>'s scroll a case study on a 1280px laptop had
+    nowhere to go but sideways, 307px past the edge of the page.
+  */
+  .site-shell {
+    min-height: 100dvh;
+    background-color: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @variant lg {
+      height: 100dvh;
+      overflow: hidden;
+    }
+  }
+
+  /* Visually hidden until it takes keyboard focus. */
+  .site-shell__skip {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: --spacing(2) --spacing(4);
+    overflow: hidden;
+    border-width: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-fg);
+    color: var(--color-surface);
+    white-space: nowrap;
+    clip-path: inset(50%);
+
+    &:focus {
+      position: fixed;
+      top: --spacing(4);
+      left: --spacing(4);
+      z-index: var(--z-skip);
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      white-space: normal;
+      clip-path: none;
+    }
+  }
+
+  /*
+    A full-height rule at the page's outer edge, fixed so it holds its
+    position under scroll and runs behind the mobile header bar and the rail
+    alike rather than stopping at either. The rail's own border already
+    does this job on the left; this is its mirror on the right, so the whole
+    viewport reads as one ruled page rather than a rail bolted onto an
+    unframed content area. Decorative.
+  */
+  .site-shell__frame-line {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    display: none;
+    width: 1px;
+    background-color: var(--color-rail-line);
+    pointer-events: none;
+
+    @variant lg {
+      display: block;
+    }
+  }
+
+  /* Clears the 236px rail. */
+  .site-shell__content {
+    @variant lg {
+      height: 100dvh;
+      padding-left: 236px;
+    }
+  }
+
+  .site-shell__main {
+    @variant lg {
+      height: 100%;
+      overflow-y: auto;
+    }
+  }
+
+  .site-shell__sentinel {
+    display: block;
+    height: --spacing(16);
+    margin-bottom: --spacing(-16);
+    pointer-events: none;
+  }
+}

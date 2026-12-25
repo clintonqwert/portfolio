@@ -154,7 +154,7 @@ function installHelpers() {
         root.contains(el) && el.matches("a[href], button, summary") && el.checkVisibility() ? [i] : [],
       );
     },
-    /** A control and what it sits in, since a .chip or .rail around it changes its ring. */
+    /** A control and what it sits in, since a .chip or .site-rail around it changes its ring. */
     key: (i) => {
       const el = nodes()[i];
       const around = [];

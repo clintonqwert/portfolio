@@ -1,0 +1,30 @@
+/* Links set in running text. Each sets its own colour where it needs one. */
+@layer components {
+  /* The underline thickens under the pointer, so the link's colour can stay. */
+  .text-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    @variant hover {
+      text-decoration-thickness: 2px;
+    }
+
+    &:active {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* A source named under a claim: a taller target, and it firms to ink. */
+  .source-link {
+    padding-block: --spacing(2);
+
+    @variant hover {
+      color: var(--color-fg);
+    }
+
+    &:active {
+      color: var(--color-fg);
+    }
+  }
+}

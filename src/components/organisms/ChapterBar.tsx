@@ -60,22 +60,22 @@ export function ChapterBar({
   const chapter = current >= 0 ? chapters[current] : undefined;
 
   return (
-    <div aria-hidden="true" className="sticky top-0 z-[var(--z-sticky)] hidden h-0 lg:block">
-      <div className="chapterbar" data-visible={chapter ? "true" : "false"}>
-        <div className="sheet flex h-11 items-center gap-4">
-          <span className="flex min-w-0 items-center gap-2.5 label text-fg">
+    <div aria-hidden="true" className="chapter-bar">
+      <div className="chapter-bar__panel" data-visible={chapter ? "true" : "false"}>
+        <div className="sheet chapter-bar__row">
+          <span className="label chapter-bar__kicker">
             {index ? (
-              <span className="chip meta px-1.5 py-0.5 leading-none">{index}</span>
+              <span className="chip meta index-chip">{index}</span>
             ) : null}
-            <span className="display-hero truncate tracking-[0.08em]">{kicker}</span>
+            <span className="display-hero chapter-bar__kicker-text">{kicker}</span>
           </span>
 
           {chapter ? (
-            <span className="ml-auto flex min-w-0 items-baseline gap-3">
-              <span key={chapter.number} className="tick meta shrink-0 text-faint">
+            <span className="chapter-bar__current">
+              <span key={chapter.number} className="meta chapter-bar__tick chapter-bar__count">
                 {chapter.number} / {String(chapters.length).padStart(2, "0")}
               </span>
-              <span key={chapter.id} className="tick truncate text-sm text-fg">
+              <span key={chapter.id} className="chapter-bar__tick chapter-bar__title">
                 {chapter.title}
               </span>
             </span>
@@ -88,12 +88,12 @@ export function ChapterBar({
           <a
             href="#top"
             tabIndex={-1}
-            className="shrink-0 meta text-faint no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:text-fg"
+            className="meta fade-colors chapter-bar__top"
           >
             Top ↑
           </a>
         </div>
-        <div className="chapterbar-progress" />
+        <div className="chapter-bar__progress" />
       </div>
     </div>
   );

@@ -48,27 +48,24 @@ export function PageHero({
   cueLabel: string;
 }) {
   return (
-    <section id="top" aria-labelledby="page-title" className={cn("hero", media ? "hero-fit" : "")}>
-      {/* pt-10 with no centring below lg: every page's first line sits 40px
-          under the bar on a phone or a tablet, the same on every page
-          (owner, 2026-12-05). From lg the argument centres, as before. */}
-      <div className="sheet flex flex-1 flex-col pb-6 pt-10 lg:pb-8 lg:pt-8">
+    <section id="top" aria-labelledby="page-title" className={cn("hero", media ? "page-hero--with-media" : "page-hero--text-only")}>
+      <div className="sheet hero-sheet">
         {/* Desktop only: below lg the bar's second line is the breadcrumb. */}
-        <nav aria-label="Breadcrumb" className="enter hidden lg:block">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 label text-faint">
+        <nav aria-label="Breadcrumb" className="enter page-hero__crumbs">
+          <ol className="label page-hero__crumb-list">
             {trail.map((crumb, i) => {
               const isLast = i === trail.length - 1;
               return (
-                <li key={crumb.label} className="flex items-center gap-2">
+                <li key={crumb.label} className="page-hero__crumb">
                   {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
-                      className="py-1.5 text-fg no-underline underline-offset-[3px] hover:underline"
+                      className="page-hero__crumb-text page-hero__crumb-link"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span aria-current={isLast ? "page" : undefined} className="py-1.5">
+                    <span aria-current={isLast ? "page" : undefined} className="page-hero__crumb-text">
                       {crumb.label}
                     </span>
                   )}
@@ -79,24 +76,16 @@ export function PageHero({
           </ol>
         </nav>
 
-        {/* my-auto centres the argument in whatever height the viewport
-            leaves, so a tall window gets air above and below rather than a
-            headline pinned to the top and a gap at the bottom. */}
-        <div
-          className={cn(
-            "hero-grid grid gap-x-12 gap-y-10 lg:my-auto lg:pt-12",
-            media ? "xl:grid-cols-12 xl:items-center" : "",
-          )}
-        >
-          <div className={media ? "xl:col-span-6" : "max-w-[64rem]"}>
+        <div className="page-hero__grid">
+          <div className="page-hero__intro">
             <p
-              className="enter flex items-center gap-2.5 label text-fg"
+              className="enter label page-hero__kicker"
               style={{ "--i": 1 } as React.CSSProperties}
             >
               {index ? (
-                <span className="chip meta px-1.5 py-0.5 leading-none">{index}</span>
+                <span className="chip meta index-chip">{index}</span>
               ) : null}
-              <span className="display-hero tracking-[0.08em]">{kicker}</span>
+              <span className="display-hero page-hero__kicker-text">{kicker}</span>
             </p>
 
             {/* One span per word, so each can rise a beat after the last
@@ -110,14 +99,7 @@ export function PageHero({
             <h1
               id="page-title"
               aria-label={title}
-              // The rem minimum grows with the reader's default font; the vw caps it,
-              // or one long word runs off a phone's side. No cap at 16px from 320px.
-              className={cn(
-                "display-hero hero-title mt-5 text-fg",
-                media
-                  ? "text-[clamp(min(2rem,10vw),3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
-                  : "max-w-[24ch] text-[clamp(min(2.25rem,11.25vw),4.4vw,4.25rem)]",
-              )}
+              className="display-hero page-hero__title"
             >
               {withFullStop(title).split(" ").map((word, i, words) => (
                 <span key={i}>
@@ -135,12 +117,7 @@ export function PageHero({
 
             {lede ? (
               <p
-                className={cn(
-                  "enter mt-6 max-w-[56ch] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed",
-                  // Beside a shot on a tablet on its side, the lede has half
-                  // the width (.hero-fit, article.css), so it steps down too.
-                  media ? "tabland:mt-4 tabland:text-base" : "",
-                )}
+                className="enter page-hero__lede"
                 style={{ "--i": 2 } as React.CSSProperties}
               >
                 {lede}
@@ -148,23 +125,23 @@ export function PageHero({
             ) : null}
           </div>
 
-          {/* .hero-media: on a tablet the hero is one screen tall and the
-              shot takes the height that is left (article.css, .hero-fit). */}
-          {media ? <div className="hero-media xl:col-span-6">{media}</div> : null}
+          {/* On a tablet the hero is one screen tall and the shot takes the
+              height that is left (page-hero.css). */}
+          {media ? <div className="page-hero__media">{media}</div> : null}
 
           {specs.length > 0 ? (
             <dl
-              className={cn("titleblock enter", media ? "xl:col-span-12" : "")}
+              className="titleblock enter page-hero__specs"
               style={{ "--i": 3 } as React.CSSProperties}
             >
               {specs.map((spec) => (
                 <div key={spec.label}>
-                  <dt className="label text-faint">{spec.label}</dt>
-                  <dd className="mt-1.5 text-sm leading-snug text-fg [overflow-wrap:break-word]">
+                  <dt className="label page-hero__spec-label">{spec.label}</dt>
+                  <dd className="page-hero__spec-value">
                     {spec.href ? (
                       <a
                         href={spec.href}
-                        className="underline decoration-1 underline-offset-[3px] hover:decoration-2"
+                        className="text-link"
                       >
                         <Breakable text={spec.value} />
                         <span aria-hidden="true">&nbsp;↗</span>

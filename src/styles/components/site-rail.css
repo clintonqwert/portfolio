@@ -1,0 +1,94 @@
+@layer components {
+  /*
+    overflow-y: auto is the guarantee, not the polish. The rail is fixed, so
+    anything past the fold cannot be scrolled to. At a 700px viewport that
+    silently hid two of the five contact links, and at 660px three of them. The
+    portrait steps cut how often a scrollbar appears; this is what makes it
+    impossible to lose the links at any height.
+  */
+  .site-rail {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    z-index: var(--z-rail);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 236px;
+    min-height: 0;
+    padding: --spacing(4);
+    overflow-y: auto;
+    border-right-width: 1px;
+    border-color: var(--color-rail-line);
+    background-color: var(--color-rail);
+    /* The rail is dark chrome in both themes, so its scrollbar reads against rail
+       tokens rather than the line colour used everywhere else. */
+    scrollbar-color: var(--color-rail-line) transparent;
+
+    @variant lg {
+      display: flex;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--color-rail-line);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-rail-ink);
+    }
+
+    :focus-visible {
+      outline-color: var(--color-rail-ink);
+    }
+  }
+
+  .site-rail__nav {
+    margin-top: --spacing(4);
+    padding-top: --spacing(3);
+    border-top-width: 1px;
+    border-color: var(--color-rail-line);
+  }
+
+  .site-rail__footer {
+    padding-top: --spacing(3);
+    border-top-width: 1px;
+    border-color: var(--color-rail-line);
+  }
+
+  .site-rail__bar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-rail);
+    height: var(--bar-height);
+    border-bottom-width: 1px;
+    border-color: var(--color-rail-line);
+    background-color: var(--color-rail);
+
+    @variant lg {
+      display: none;
+    }
+  }
+
+  .site-rail__sheet-profile {
+    display: flex;
+    align-items: center;
+    gap: --spacing(4);
+    padding-top: --spacing(4);
+  }
+
+  .site-rail__sheet-portrait {
+    flex-shrink: 0;
+    width: --spacing(18);
+    height: --spacing(18);
+  }
+
+  .site-rail__sheet-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .site-rail__sheet-role {
+    color: var(--color-rail-ink);
+    font-size: var(--text-xs);
+  }
+}

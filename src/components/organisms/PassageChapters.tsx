@@ -50,14 +50,14 @@ export function PassageChapters({
             title={ref.title}
             wide={passage.diagram ? <FlowDiagram steps={passage.diagram} /> : undefined}
           >
-            <div className="flow text-muted">
+            <div className="passage-chapters__flow">
               {passage.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
               {passage.list ? <TermList rows={passage.list} /> : null}
             </div>
             {passage.figure ? (
-              <div className="mt-10">
+              <div className="passage-chapters__figure">
                 {passage.figure.video ? (
                   <ShotVideo
                     video={passage.figure.video}
@@ -127,15 +127,15 @@ export function passageRefs(passages: Passage[], start = 1): ChapterRef[] {
  */
 function TermList({ rows }: { rows: NonNullable<Passage["list"]> }) {
   return (
-    <dl className="!mt-8 border-t border-line-strong">
+    <dl className="ruled-list passage-chapters__terms">
       {rows.map((row, i) => (
         <div
           key={row.term}
-          className="rise grid gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"
+          className="rise ruled-row passage-chapters__term"
           style={{ "--i": i } as React.CSSProperties}
         >
-          <dt className="font-mono text-sm text-fg">{row.term}</dt>
-          <dd className="text-base leading-snug text-muted">{row.detail}</dd>
+          <dt className="passage-chapters__term-name">{row.term}</dt>
+          <dd className="passage-chapters__term-detail">{row.detail}</dd>
         </div>
       ))}
     </dl>
@@ -150,12 +150,12 @@ function FlowDiagram({ steps }: { steps: string[] }) {
   return (
     // An ordered list is already the accessible form of a sequence; the
     // boxes and arrows are how it looks, not a second thing to announce.
-    <div className="border-t border-line pt-8">
-      <ol className="flowchart text-fg">
+    <div className="passage-chapters__diagram">
+      <ol className="passage-chapters__flowchart">
         {steps.map((step, i) => (
           <li
             key={step}
-            className="rise text-base font-medium leading-snug"
+            className="rise passage-chapters__step"
             style={{ "--i": i } as React.CSSProperties}
           >
             {step}

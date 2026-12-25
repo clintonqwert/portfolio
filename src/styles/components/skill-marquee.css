@@ -1,0 +1,120 @@
+/*
+  Marquee. The track holds two identical lists and translates by exactly -50%,
+  so the loop is seamless with no jump. Duration scales with content rather than
+  being a fixed number: a longer list at the same duration reads as a blur.
+*/
+@layer components {
+  .skill-marquee {
+    /*
+      A stated height rather than one derived from the type inside it, so the
+      strip's height is a number the hero can be laid out against, not a side
+      effect of a font-size change. (It was set for the old deck, which had to
+      fit the viewport exactly.)
+    */
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 40px;
+    overflow: hidden;
+
+    /* Fade the ends so items read as passing behind the frame rather than
+       being cut off by it. 48px was not enough travel: a word entering the
+       frame was still at full opacity while half of it was still outside, so
+       it read as clipped text rather than as motion. A mask reads only how
+       opaque a colour is, so any solid token does. */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      var(--color-fg) 112px,
+      var(--color-fg) calc(100% - 112px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      var(--color-fg) 112px,
+      var(--color-fg) calc(100% - 112px),
+      transparent
+    );
+  }
+
+  .skill-marquee__sprite {
+    position: absolute;
+  }
+
+  .skill-marquee__track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marquee 46s linear infinite;
+    will-change: transform;
+  }
+
+  /* Pause on hover and on keyboard focus, so the strip can be read either way. */
+  .skill-marquee:hover .skill-marquee__track,
+  .skill-marquee:focus-within .skill-marquee__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Reduced motion: drop the animation rather than slowing it. Known gap, kept
+     by the styling conversion: the strip is then static and clipped, so skills
+     past its width can't be reached. It was meant to scroll, but the overflow
+     rule that would have done it always lost to a utility. */
+  @media (prefers-reduced-motion: reduce) {
+    .skill-marquee__track {
+      animation: none;
+    }
+  }
+
+  .skill-marquee__list {
+    display: flex;
+    align-items: center;
+    width: max-content;
+  }
+
+  /* The hairline between two skills is the item's own ::after. */
+  .skill-marquee__item {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: --spacing(2);
+    padding-right: --spacing(7);
+    white-space: nowrap;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 1px;
+      height: 14px;
+      background-color: var(--color-line);
+      translate: 0 -50%;
+    }
+  }
+
+  .skill-marquee__logo {
+    flex-shrink: 0;
+    width: --spacing(4);
+    height: --spacing(4);
+    color: var(--color-fg);
+    fill: currentColor;
+  }
+
+  .skill-marquee__name {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+}

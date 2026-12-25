@@ -34,14 +34,14 @@ export async function run() {
     check(landed, `Enter on the cue lands #${first} under the chapter bar`);
 
     const bar = await becomes(page, () => {
-      const b = document.querySelector(".chapterbar");
+      const b = document.querySelector(".chapter-bar__panel");
       return b?.dataset.visible === "true" && (b.textContent ?? "").includes("/");
     });
     check(bar, "chapter bar is shown past the hero, naming the chapter");
 
     await scrollTo(page, 0);
     check(
-      await becomes(page, () => document.querySelector(".chapterbar")?.dataset.visible === "false"),
+      await becomes(page, () => document.querySelector(".chapter-bar__panel")?.dataset.visible === "false"),
       "chapter bar leaves again in the hero",
     );
     await page.close();
@@ -102,7 +102,7 @@ export async function run() {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
       const { hit, band } = await page.evaluate(() => {
-        const frame = document.querySelector("#top .hero-media .shot-frame");
+        const frame = document.querySelector("#top .page-hero__media .shot-frame");
         const img = frame?.querySelector("img");
         // Inside the frame's hairline: clientHeight leaves the border out.
         const band = frame && img ? Math.round(frame.clientHeight - img.getBoundingClientRect().height) : 0;
@@ -139,7 +139,7 @@ export async function run() {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
       const m = await page.evaluate(() => {
-        const header = document.querySelector("header:not(.rail)").getBoundingClientRect();
+        const header = document.querySelector("header:not(.site-rail)").getBoundingClientRect();
         const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-height"));
         // The overview's portrait, or a page's kicker line (the chip's own
         // line, which the chip is centred in).

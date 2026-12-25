@@ -27,36 +27,33 @@ export function PageClose({
   resume: { href: string };
 }) {
   return (
-    <footer className="border-t border-line-strong">
-      {/* Below lg the last row is the end of the page, so it gets the same
-          air beneath it as the rule leaves above it (pt-6): 64px there was
-          blank page a phone could scroll into past the Résumé button. */}
-      <div className="sheet pt-16 pb-6 lg:py-24">
+    <footer className="page-close">
+      <div className="sheet page-close__sheet">
         <nav aria-label="Keep reading">
           {next ? (
             <Link
               href={next.href}
-              className="group rise block border border-line p-6 no-underline transition-[border-color] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] hover:border-line-strong focus-visible:border-line-strong sm:p-8 lg:p-10"
+              className="rise page-close__next"
             >
-              <span className="flex items-center gap-2.5 label text-faint">
+              <span className="label page-close__next-meta">
                 Next
-                <span className="chip meta px-1.5 py-0.5 leading-none">{next.index}</span>
+                <span className="chip meta index-chip">{next.index}</span>
                 {next.group ? <span>{next.group.label}</span> : null}
               </span>
-              <span className="mt-5 flex items-end justify-between gap-6">
-                <span className="min-w-0">
-                  <span className="display block text-[clamp(2rem,5.5vw,4.5rem)] leading-[0.98] text-fg transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out-quart)] group-hover:translate-x-1">
+              <span className="page-close__next-body">
+                <span className="page-close__next-text">
+                  <span className="page-close__next-label">
                     {next.label}
                   </span>
                   {next.summary ? (
-                    <span className="mt-4 block max-w-[48ch] text-lg leading-snug text-muted">
+                    <span className="page-close__next-summary">
                       {next.summary}
                     </span>
                   ) : null}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 font-display text-[clamp(1.75rem,3.5vw,3rem)] leading-none text-fg transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out-quart)] group-hover:translate-x-2"
+                  className="page-close__next-arrow"
                 >
                   →
                 </span>
@@ -64,25 +61,22 @@ export function PageClose({
             </Link>
           ) : null}
 
-          {/* Spaced from the next-page block above it — and only then: on the
-              last page of the reading path there is none, and the margin
-              was a gap above nothing. */}
-          <div className={cn("grid gap-10 md:grid-cols-2", next ? "mt-10" : "")}>
+          <div className={cn("page-close__more", next && "page-close__more--after-next")}>
             {prev ? (
               <div>
-                <p className="label text-faint">Previous</p>
+                <p className="label page-close__label">Previous</p>
                 <Link
                   href={prev.href}
-                  className="group mt-3 flex items-baseline gap-3 py-1 text-fg no-underline"
+                  className="page-close__prev"
                 >
                   <span
                     aria-hidden="true"
-                    className="transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] group-hover:-translate-x-1"
+                    className="page-close__back-arrow"
                   >
                     ←
                   </span>
-                  <span className="meta text-faint">{prev.index}</span>
-                  <span className="display-tight text-xl underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-[var(--duration-fast)] group-hover:decoration-current">
+                  <span className="meta page-close__prev-index">{prev.index}</span>
+                  <span className="display-tight page-close__prev-label">
                     {prev.label}
                   </span>
                 </Link>
@@ -93,13 +87,13 @@ export function PageClose({
 
             {related && related.length > 0 ? (
               <div>
-                <p className="label text-faint">Read alongside</p>
-                <ul className="mt-3 space-y-1">
+                <p className="label page-close__label">Read alongside</p>
+                <ul className="page-close__related">
                   {related.map((r) => (
                     <li key={r.href}>
                       <Link
                         href={r.href}
-                        className="inline-block py-1 text-base leading-snug text-fg underline decoration-1 underline-offset-[3px] hover:decoration-2"
+                        className="text-link page-close__related-link"
                       >
                         {r.label}
                       </Link>
@@ -111,11 +105,11 @@ export function PageClose({
           </div>
         </nav>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
-          <Link href="/" className="group flex items-center gap-2 py-1 label text-fg no-underline">
+        <div className="page-close__actions">
+          <Link href="/" className="label page-close__home">
             <span
               aria-hidden="true"
-              className="transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] group-hover:-translate-x-1"
+              className="page-close__back-arrow"
             >
               ←
             </span>
@@ -123,7 +117,7 @@ export function PageClose({
           </Link>
           <a
             href={email.href}
-            className="py-1 font-mono text-xs text-muted underline decoration-1 underline-offset-[3px] hover:text-fg"
+            className="page-close__email"
           >
             {email.label}
           </a>

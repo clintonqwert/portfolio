@@ -1,0 +1,210 @@
+/*
+  The landing's first screen. Below lg it opens with the profile, then the skills
+  strip as its rule (ordered up to it), then the headline. From lg the argument
+  centres in the height it has.
+*/
+@layer components {
+  .landing-hero__sheet {
+    @variant lg {
+      @variant short {
+        padding-top: --spacing(5);
+        padding-bottom: --spacing(5);
+      }
+    }
+  }
+
+  .landing-hero__content {
+    display: flex;
+    flex-direction: column;
+
+    @variant lg {
+      margin-block: auto;
+      padding-top: --spacing(12);
+
+      @variant short {
+        padding-top: --spacing(2);
+      }
+    }
+  }
+
+  .landing-hero__profile {
+    order: -9999;
+
+    @variant lg {
+      display: none;
+    }
+  }
+
+  .landing-hero__title {
+    max-width: 22ch;
+    color: var(--color-fg);
+    /* The rem minimum grows with the reader's default font; the vw caps it, or one
+       long word runs off a phone's side. No cap at 16px from 320px. */
+    font-size: clamp(min(2.25rem, 11.25vw), 4.8vw, 4.5rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+  }
+
+  .landing-hero__lede {
+    max-width: 52ch;
+    margin-top: --spacing(6);
+    color: var(--color-fg);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+
+    @variant lg {
+      font-size: var(--text-xl);
+
+      @variant short {
+        margin-top: --spacing(4);
+      }
+    }
+  }
+
+  .landing-hero__proof-line {
+    max-width: 64ch;
+    margin-top: --spacing(3);
+    color: var(--color-muted);
+  }
+
+  .landing-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: --spacing(3);
+    margin-top: --spacing(8);
+
+    @variant lg {
+      @variant short {
+        margin-top: --spacing(6);
+      }
+    }
+  }
+
+  /* Below lg the profile carries the résumé, so the page offers it once. */
+  .landing-hero__resume {
+    display: none;
+
+    @variant lg {
+      display: flex;
+    }
+  }
+
+  /* The way to the work is outlined: the two actions never both shout. */
+  .landing-hero__work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: --spacing(2);
+    padding: --spacing(3) --spacing(5);
+    border: 1px solid var(--color-line);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    text-decoration-line: none;
+
+    @variant hover {
+      border-color: var(--color-fg);
+    }
+
+    &:active {
+      border-color: var(--color-fg);
+    }
+  }
+
+  .landing-hero__points {
+    margin-top: --spacing(12);
+
+    @variant lg {
+      @variant short {
+        margin-top: --spacing(7);
+      }
+    }
+  }
+
+  .landing-hero__point-label {
+    color: var(--color-faint);
+  }
+
+  .landing-hero__point-value {
+    margin-top: --spacing(2);
+  }
+
+  .landing-hero__point-link,
+  .landing-hero__point-text {
+    display: block;
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .landing-hero__point-link {
+    text-decoration-line: none;
+
+    @variant hover {
+      .landing-hero__claim {
+        color: var(--color-accent);
+      }
+    }
+
+    &:active .landing-hero__claim {
+      color: var(--color-accent);
+    }
+  }
+
+  .landing-hero__figure {
+    display: block;
+    color: var(--color-accent);
+    font-size: 2rem;
+  }
+
+  .landing-hero__note {
+    display: block;
+    margin-top: --spacing(1.5);
+    color: var(--color-faint);
+  }
+
+  .landing-hero__sources {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: --spacing(3);
+    row-gap: --spacing(1);
+    margin-top: --spacing(1.5);
+  }
+
+  .landing-hero__source {
+    display: inline-block;
+    padding-block: --spacing(1);
+    color: var(--color-fg);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    @variant hover {
+      color: var(--color-accent);
+    }
+
+    &:active {
+      color: var(--color-accent);
+    }
+  }
+
+  /* Below lg it is ordered up to sit under the profile, as the rule between the
+     profile and the headline (owner, 2026-12-05). */
+  .landing-hero__skills {
+    order: -1;
+    margin-top: --spacing(7);
+    margin-bottom: --spacing(10);
+    border-block-width: 1px;
+    border-color: var(--color-line);
+
+    @variant lg {
+      order: 0;
+      margin-top: --spacing(8);
+      margin-bottom: 0;
+
+      @variant short {
+        margin-top: --spacing(6);
+      }
+    }
+  }
+}

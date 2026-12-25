@@ -1,0 +1,40 @@
+@layer components {
+  .track-record__role {
+    display: grid;
+    column-gap: --spacing(8);
+    row-gap: --spacing(1.5);
+    padding-block: --spacing(5);
+
+    @variant sm {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+
+  .track-record__period {
+    padding-top: --spacing(1);
+    color: var(--color-faint);
+    font-size: var(--text-2xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .track-record__title {
+    color: var(--color-fg);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .track-record__org {
+    margin-top: --spacing(0.5);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+
+  .track-record__summary {
+    max-width: 64ch;
+    margin-top: --spacing(2);
+    color: var(--color-muted);
+  }
+}

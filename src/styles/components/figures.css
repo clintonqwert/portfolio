@@ -1,0 +1,79 @@
+/*
+  The measured figures, set as a ruled sheet inside an ink chapter, so every line
+  is surface. Value size follows the cell, not the viewport (cqi): "205k → 96k"
+  has to fit a 160px cell at 1024 as well as a 300px one at 1440.
+*/
+@layer components {
+  .figures__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top-width: 1px;
+    border-color: var(--color-surface);
+  }
+
+  /* column-reverse shows the value first while the term stays first in the
+     markup, which is the order a screen reader wants. */
+  .figures__cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: --spacing(3);
+    min-width: 0;
+    padding-block: --spacing(6);
+    padding-right: --spacing(4);
+    border-bottom-width: 1px;
+    border-color: color-mix(in oklab, var(--color-surface) 25%, transparent);
+    container-type: inline-size;
+
+    &:nth-child(odd):not(:last-child) {
+      border-right-width: 1px;
+    }
+
+    &:nth-child(even) {
+      padding-left: --spacing(5);
+    }
+  }
+
+  .figures__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-3xs);
+    text-transform: uppercase;
+    line-height: 1.25;
+    letter-spacing: 0.07em;
+  }
+
+  .figures__detail {
+    display: block;
+    margin-top: --spacing(1);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .figures__value {
+    font-size: clamp(1.5rem, 15cqi, 3.25rem);
+  }
+
+  .figures__note {
+    max-width: 60ch;
+    margin-top: --spacing(6);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-relaxed);
+  }
+
+  .figures__verify {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: --spacing(5);
+    row-gap: --spacing(2);
+    margin-top: --spacing(6);
+  }
+
+  .figures__verify-link {
+    padding-block: --spacing(1);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+}

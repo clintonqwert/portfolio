@@ -41,23 +41,6 @@
     }
   }
 
-  .shot-caption__link {
-    padding-block: --spacing(2);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-
-    @variant hover {
-      color: var(--color-fg);
-      text-decoration-thickness: 2px;
-    }
-
-    &:active {
-      color: var(--color-fg);
-      text-decoration-thickness: 2px;
-    }
-  }
-
   .shot-caption__pending {
     flex-shrink: 0;
   }

@@ -18,7 +18,7 @@ import type { AgentRole, WorkPreview, FeaturedWork } from "@/types/content";
  */
 export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: WorkPreview }) {
   return (
-    <article className="work-card">
+    <article className="fade-colors work-card">
       {work.video ? (
         <div className="work-card__media">
           <ShotVideo video={work.video} />
@@ -42,7 +42,7 @@ export function WorkCard({ work, preview }: { work: FeaturedWork; preview?: Work
         </ul>
         <Link
           href={work.href}
-          className="work-card__cta"
+          className="fade-colors work-card__cta"
         >
           {work.cta}
           <span aria-hidden="true" className="work-card__arrow">
@@ -68,7 +68,7 @@ function RolesPanel({ roles }: { roles: AgentRole[] }) {
             <dt className="work-card__role-term">
               {role.term}
               {role.writes ? (
-                <span className="chip meta work-card__role-writes">writes</span>
+                <span className="chip meta index-chip">writes</span>
               ) : null}
             </dt>
             <dd className="meta work-card__role-returns">{role.returns}</dd>

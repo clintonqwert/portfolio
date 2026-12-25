@@ -3,26 +3,25 @@
 /*
   A desktop window that is short for its width (1024x768, an iPad on its
   side at 1180x820): the overview's hero tightens its spacing so it fits
-  above the scroll cue (owner, 2026-12-05). Used as lg:short:*.
+  above the scroll cue (owner, 2026-12-05). Used through @variant short.
 */
 @custom-variant short (@media (height < 52rem));
 
 /*
   A tablet on its side, or any window of that shape: lg to xl wide, wider
   than tall. A case study's hero sets its text beside its shot there, so the
-  text steps down to fit a half-width column (article.css). Used as tabland:*.
+  text steps down to fit a half-width column (page-hero.css). Used through @variant tabland.
 */
 @custom-variant tabland (@media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) and (orientation: landscape) and (height >= 30rem));
 /*
-  Pages — the hero, chapters, chapter bar and figures every
-  route is built from, the landing page included — live in their own file. The tokens
-  they draw on stay here, where check:tokens and check:contrast read them.
+  Components live in their own files. The tokens they draw on stay here, where
+  check:tokens and check:contrast read them.
 */
 @import "../styles/shared/type.css";
 @import "../styles/shared/motion.css";
 @import "../styles/shared/surface.css";
 @import "../styles/shared/layout.css";
-@import "./article.css";
+@import "../styles/shared/link.css";
 @import "../styles/components/index.css";
 
 /*
@@ -37,20 +36,16 @@
   has the reasoning.
 
   ── CLASS NAMING ──────────────────────────────────────────────────────
-  Components are moving from utilities to named classes, one CSS file each
-  (stage 2, owner 2026-12-13). The standard is ProjectOS
-  02-Architecture/styling.md.
+  Components use named classes, one CSS file each (stage 2, owner 2026-12-13).
+  The standard is ProjectOS 02-Architecture/styling.md.
 
     shared      src/styles/shared/: type roles, motion, surfaces and page
                 layout that two or more components use. A type role never
                 sets a colour.
-    component   BEM, named after the component, in its own file. The classes
-                below and in article.css are waiting for theirs, and keep
-                their old names until then.
+    component   BEM, named after the component, in its own file.
 
-  Until a component converts, its arbitrary values (p-[7px]) are only for
-  genuine one-offs — optical alignment, a width that must match another
-  element — and carry a comment saying which.
+  Utilities in markup only place a component inside its parent: margin, grid or
+  flex position, span, order. check:structure fails anything else.
 */
 @theme {
   /*
@@ -313,10 +308,6 @@
     border-radius: var(--radius-sm);
   }
 
-  .rail :focus-visible {
-    outline-color: var(--color-rail-ink);
-  }
-
   /*
     The same problem inside an ink block: the ring is accent, accent is ink,
     and on the inverted Measured chapter it drew ink on ink — measured as the
@@ -368,162 +359,5 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background-color: var(--color-line-strong);
-  }
-
-  /* The rail is dark chrome in both themes, so its scrollbar reads against
-     rail tokens rather than the canvas line colour used everywhere else. */
-  .rail {
-    scrollbar-color: var(--color-rail-line) transparent;
-  }
-
-  .rail::-webkit-scrollbar-thumb {
-    background-color: var(--color-rail-line);
-  }
-
-  .rail::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-rail-ink);
-  }
-}
-
-@layer components {
-  /*
-    A full-height rule at the page's outer edge, fixed so it holds its
-    position under scroll and runs behind the mobile header bar and the rail
-    alike rather than stopping at either. The rail's own border-r already
-    does this job on the left; this is its mirror on the right, so the whole
-    viewport reads as one ruled page rather than a rail bolted onto an
-    unframed content area. Decorative — aria-hidden at the call site.
-  */
-  .frame-line {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 1px;
-    background-color: var(--color-rail-line);
-    z-index: var(--z-sticky);
-    pointer-events: none;
-  }
-
-  /*
-    The display face. Archivo's width axis pushed wide, tracked tight and set
-    heavy — square bowls and flat terminals, which is what the reference
-    headline type does. Applied by class rather than to h1 globally, because
-    prose headings inside a case study want the normal width.
-  */
-  .display {
-    font-family: var(--font-display);
-    font-variation-settings: "wdth" 118;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .figure-label {
-    font-family: var(--font-mono);
-    font-size: var(--text-3xs);
-    text-transform: uppercase;
-    line-height: 1.25;
-    letter-spacing: 0.07em;
-  }
-
-}
-
-@layer components {
-  /*
-    Marquee. The track holds two identical lists and translates by exactly -50%,
-    so the loop is seamless with no jump. Duration scales with content rather
-    than being a fixed number — a longer list at the same duration reads as a
-    blur.
-  */
-  .marquee {
-    /*
-      A stated height rather than one derived from the type inside it, so the
-      strip's height is a number the hero can be laid out against, not a side
-      effect of a font-size change. (It was set for the old deck, which had to
-      fit the viewport exactly.)
-    */
-    display: flex;
-    align-items: center;
-    height: 40px;
-
-    /* Fade the ends so items read as passing behind the frame rather than
-       being cut off by it. 48px was not enough travel: a word entering the
-       frame was still at full opacity while half of it was still outside, so
-       it read as clipped text rather than as motion. A mask reads only how
-       opaque a colour is, so any solid token does. */
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      var(--color-fg) 112px,
-      var(--color-fg) calc(100% - 112px),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      var(--color-fg) 112px,
-      var(--color-fg) calc(100% - 112px),
-      transparent
-    );
-  }
-
-  .marquee-track {
-    animation: marquee 46s linear infinite;
-    will-change: transform;
-  }
-
-  /* Pause on hover and on keyboard focus, so the strip can be read either way. */
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /*
-    Reduced motion: drop the animation rather than slowing it, and make the strip
-    an ordinary scroller so the content is still reachable.
-  */
-  @media (prefers-reduced-motion: reduce) {
-    .marquee {
-      overflow-x: auto;
-    }
-    .marquee-track {
-      animation: none;
-    }
-  }
-
-  /*
-    The phone's menu sheet (MobileMenu), a modal <dialog> over the whole
-    screen. The page under it stops scrolling while it is open, so a swipe
-    past the end of the list doesn't carry on into the page. It fades in,
-    the one motion and the answer to a tap, and not at all under reduced
-    motion.
-  */
-  html:has(dialog.menu-sheet[open]) {
-    overflow: hidden;
-  }
-
-  .menu-sheet::backdrop {
-    background-color: var(--color-rail);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .menu-sheet[open] {
-      animation: sheet-in var(--duration-fast) var(--ease-out-quart);
-    }
-  }
-
-  @keyframes sheet-in {
-    from {
-      opacity: 0;
-    }
   }
 }

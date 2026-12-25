@@ -20,7 +20,7 @@ export const HERO_SIZES = `${media.xl} 560px, ${media.lg} calc(100vw - 332px), 1
  * Height over width past which a capture is a page to pan through rather
  * than a view to show whole: the AutoSync inventory and the Tadvantage SEO
  * page are. Never a hero's: the tablet hero sizes its frame itself
- * (.hero-fit), and a pan window inside it would fight that.
+ * (page-hero.css), and a pan window inside it would fight that.
  */
 const TALL = 0.8;
 

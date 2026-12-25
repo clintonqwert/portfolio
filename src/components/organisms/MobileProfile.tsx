@@ -29,7 +29,7 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
   return (
     <section
       aria-label="Profile"
-      className="flex flex-col items-center text-center md:flex-row md:items-start md:gap-6 md:text-left"
+      className="mobile-profile"
     >
       <Image
         src={profile.portrait.src}
@@ -40,10 +40,10 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
         // Lazy on purpose: on a desktop this card is display:none, and a
         // lazy image that is never shown is never fetched. On a phone it
         // is at the top of the page, so it loads at once anyway.
-        className="size-28 shrink-0 bg-overlay object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="portrait mobile-profile__portrait"
       />
-      <div className="flex w-full flex-col items-center md:w-auto md:flex-1 md:items-start">
-        <p className="mt-4 font-display text-sm font-semibold uppercase leading-snug tracking-[0.06em] text-fg md:mt-0">
+      <div className="mobile-profile__body">
+        <p className="role-label mobile-profile__role">
           {profile.role}
         </p>
 
@@ -55,9 +55,9 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
         />
 
         {/* The links, and the résumé under them at exactly their width:
-            w-fit sizes the column to the row of icons, and the button
+            fit-content sizes the column to the row of icons, and the button
             stretches to it (owner, 2026-12-05). */}
-        <div className="mt-5 flex w-fit flex-col items-stretch gap-2 md:mt-4">
+        <div className="mobile-profile__actions">
           <ContactLinks links={profile.contacts} />
           <ResumeButton href={profile.resumeHref} size="touch" />
         </div>

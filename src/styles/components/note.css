@@ -1,0 +1,30 @@
+@layer components {
+  .note {
+    color: var(--color-muted);
+  }
+
+  .note--lead,
+  .note--aside {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .note--lead {
+    max-width: 60ch;
+  }
+
+  .note--aside {
+    max-width: 62ch;
+    font-style: italic;
+  }
+
+  .note--message {
+    max-width: 52ch;
+  }
+
+  .note--message a {
+    color: var(--color-fg);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+}

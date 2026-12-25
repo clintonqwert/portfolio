@@ -1,0 +1,122 @@
+/*
+  The chapter bar: which chapter you are in, and how far down the page.
+  It lives in a zero-height sticky slot so it takes no room in the flow,
+  and slides in only once the hero has gone.
+*/
+@layer components {
+  .chapter-bar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: none;
+    height: 0;
+
+    @variant lg {
+      display: block;
+    }
+  }
+
+  .chapter-bar__panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    background-color: var(--color-surface);
+    border-bottom: var(--surface-border) solid var(--color-line);
+    transform: translateY(-100%);
+    transition: transform var(--duration-normal) var(--ease-out-quart);
+
+    &[data-visible="true"] {
+      transform: none;
+    }
+  }
+
+  .chapter-bar__row {
+    display: flex;
+    align-items: center;
+    gap: --spacing(4);
+    height: --spacing(11);
+  }
+
+  .chapter-bar__kicker {
+    display: flex;
+    align-items: center;
+    gap: --spacing(2.5);
+    min-width: 0;
+    color: var(--color-fg);
+  }
+
+  .chapter-bar__kicker-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .chapter-bar__current {
+    display: flex;
+    align-items: baseline;
+    gap: --spacing(3);
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .chapter-bar__count {
+    flex-shrink: 0;
+    color: var(--color-faint);
+  }
+
+  .chapter-bar__title {
+    overflow: hidden;
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The chapter number ticks over when it changes, rather than swapping. */
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter-bar__tick {
+      animation: tick var(--duration-fast) var(--ease-out-quart) both;
+    }
+  }
+
+  @keyframes tick {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  .chapter-bar__top {
+    flex-shrink: 0;
+    color: var(--color-faint);
+    text-decoration-line: none;
+
+    @variant hover {
+      color: var(--color-fg);
+    }
+
+    &:active {
+      color: var(--color-fg);
+    }
+  }
+
+  .chapter-bar__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--surface-border) * -1);
+    height: var(--surface-border);
+    background-color: var(--color-line-strong);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .chapter-bar__progress {
+      animation: draw linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+}

@@ -16,7 +16,7 @@ const readCard = async (route) => {
   };
   const og = url('meta[property="og:image"]');
   const isSame = og === url('meta[name="twitter:image"]');
-  const hasShot = served.querySelector(".hero-media img") !== null;
+  const hasShot = served.querySelector(".page-hero__media img") !== null;
   if (!og) return { og, isSame, hasShot };
   const res = await fetch(og);
   const answer = `${res.status} ${res.headers.get("content-type")}`;

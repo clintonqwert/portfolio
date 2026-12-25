@@ -1,0 +1,40 @@
+@layer components {
+  .direction-list {
+    display: grid;
+
+    @variant lg {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: --spacing(10);
+    }
+  }
+
+  .direction-list__stage {
+    min-width: 0;
+    padding-block: --spacing(5);
+  }
+
+  .direction-list__project {
+    color: var(--color-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  .direction-list__name {
+    margin-top: --spacing(1);
+    color: var(--color-fg);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .direction-list__summary {
+    margin-top: --spacing(2);
+    color: var(--color-muted);
+  }
+
+  .direction-list__source {
+    margin-top: --spacing(1);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+}

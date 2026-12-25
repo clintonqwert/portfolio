@@ -1,0 +1,107 @@
+@layer components {
+  /* The page's own gutter, so the mark starts on the same line as the headline. */
+  .mobile-menu__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: --spacing(3);
+    height: 100%;
+  }
+
+  /* Menu, and Close in the same place on the sheet: one look for both. */
+  .mobile-menu__button {
+    flex-shrink: 0;
+    gap: --spacing(2);
+    padding: --spacing(1.5) --spacing(2.5);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    line-height: --spacing(4);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /*
+    The sheet, a modal <dialog> over the whole screen. The page under it stops
+    scrolling while it is open, so a swipe past the end of the list doesn't
+    carry on into the page. It fades in, the one motion and the answer to a tap,
+    and not at all under reduced motion.
+  */
+  .mobile-menu__dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-rail);
+    color: var(--color-rail-ink);
+
+    @variant lg {
+      display: none;
+    }
+
+    &::backdrop {
+      background-color: var(--color-rail);
+    }
+  }
+
+  html:has(.mobile-menu__dialog[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu__dialog[open] {
+      animation: sheet-in var(--duration-fast) var(--ease-out-quart);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .mobile-menu__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  /* The same height and content as the page's bar, so Close lands where Menu was. */
+  .mobile-menu__panel-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: --spacing(3);
+    height: var(--bar-height);
+    border-bottom-width: 1px;
+    border-color: var(--color-rail-line);
+    background-color: var(--color-rail);
+  }
+
+  .mobile-menu__nav {
+    margin-top: --spacing(4);
+  }
+
+  .mobile-menu__nav-rule {
+    padding-top: --spacing(2);
+    border-top-width: 1px;
+    border-color: var(--color-rail-line);
+  }
+
+  .mobile-menu__footer {
+    margin-top: auto;
+    padding-bottom: --spacing(4);
+  }
+
+  .mobile-menu__footer-rule {
+    padding-top: --spacing(3);
+    border-top-width: 1px;
+    border-color: var(--color-rail-line);
+  }
+}
