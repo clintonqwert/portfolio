@@ -62,7 +62,8 @@ shipped them, newest first.
 - **`check:structure` fails a class in markup** that has no rule in a stylesheet,
   unless it only places the element inside its parent. It follows a class held in
   a constant, a map or a function, and fails one it can't follow: an import, a
-  prop other than `className`, or a name changed later.
+  prop other than `className`, a name changed later, or an argument of a function
+  that is handed on rather than called.
 - **Every skill shows under reduced motion.** The skills strip stood still there
   and was cut off at its width. It wraps now.
 - **The scroll cue always shows beside the sidebar** (owner, 2026-12-25). It was

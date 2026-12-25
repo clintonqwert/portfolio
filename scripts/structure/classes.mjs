@@ -9,15 +9,20 @@
  * in a constant, a map or a function of the same file is followed there. A value
  * it can't follow fails, because it would hide what it holds: an import, a prop,
  * or a name changed later by more than a plain `=`. The one value let through is
- * a prop named className, renamed or not, which is read where it is passed.
+ * a className that is read where it is passed: a component's prop, renamed or not,
+ * or a parameter of that name in a function this file only calls. A helper that
+ * takes an object of props has to be a component.
  *
- * What it can't see: whether a prop's value has a rule, since `note--${variant}`
- * only needs some class starting `note--`; and a map or list changed through a
- * second name for it.
+ * What it can't see:
+ * - whether a prop's value has a rule, since `note--${variant}` only needs some
+ *   class starting `note--`;
+ * - a map, a list or an element's classList changed through a second name for it;
+ * - classes in a string of HTML, such as dangerouslySetInnerHTML takes, or in an
+ *   imported object spread into JSX.
  */
 import ts from "typescript";
 
-import { CLASS_NAME, isAssignment, readNames, unwrap } from "./names.mjs";
+import { CLASS_NAME, isAssignment, memberName, readNames, unwrap } from "./names.mjs";
 
 /**
  * Utilities that place an element inside its parent, at a breakpoint if need be:
@@ -25,7 +30,7 @@ import { CLASS_NAME, isAssignment, readNames, unwrap } from "./names.mjs";
  * corner of the media it sits over. A state can't lead: `hover:mt-2` is a look.
  */
 const PLACEMENT =
-  /^(?:(?:sm|md|lg|xl|2xl|short|tabland):)*-?(?:m[trblxy]?-[\w./-]+|(?:top|right|bottom|left)-[\w./-]+|inset(?:-[xy])?-(?!shadow|ring)[\w./-]+|z-[\w-]+|absolute|self-[a-z]+|justify-self-[a-z]+|place-self-[a-z]+|col-[\w-]+|row-[\w-]+|order-[\w-]+|shrink(?:-\d+)?|grow(?:-\d+)?|basis-[\w./-]+)$/;
+  /^(?:(?:sm|md|lg|xl|2xl|short|snug|tabland):)*-?(?:m[trblxy]?-[\w./-]+|(?:top|right|bottom|left)-[\w./-]+|inset(?:-[xy])?-(?!shadow|ring)[\w./-]+|z-[\w-]+|absolute|self-[a-z]+|justify-self-[a-z]+|place-self-[a-z]+|col-[\w-]+|row-[\w-]+|order-[\w-]+|shrink(?:-\d+)?|grow(?:-\d+)?|basis-[\w./-]+)$/;
 
 /** Where a value that isn't known here sits inside a class: `note--${variant}`. */
 const HOLE = "${}";
@@ -164,7 +169,7 @@ class ClassReader {
     if (!ts.isIdentifier(node.expression)) return this.unread.push(node);
     const member = ts.isPropertyAccessExpression(node) ? node.name.text : "";
     const holder = this.names.get(node.expression.text);
-    if (holder?.isProps && CLASS_NAME.test(member)) return;
+    if (holder?.isProps && holder.values.length === 0 && CLASS_NAME.test(member)) return;
     // next/font's class for a font's CSS variable.
     if (member === "variable" && holder?.values.every(ts.isCallExpression)) return;
     this.#follow(node.expression, (map) => {
@@ -198,18 +203,22 @@ function calledValues(node) {
   const { expression: holder, name: method } = node.expression;
   const [first, second] = node.arguments;
   if (method.text === "setAttribute") return first?.text === "class" && second ? [second] : [];
-  if (!/\bclassList$/.test(holder.getText())) return [];
+  if (memberName(holder) !== "classList" && holder.text !== "classList") return [];
   // toggle's second argument is a condition.
   if (method.text === "toggle") return node.arguments.slice(0, 1);
   return /^(add|remove|replace)$/.test(method.text) ? [...node.arguments] : [];
 }
 
+/** Whether an assignment to this sets classes: `el.className`, `el.classList` or `el.classList.value`. */
+function isClassMember(target) {
+  const name = memberName(target);
+  return CLASS_NAME.test(name) || name === "classList" || (name === "value" && memberName(target.expression) === "classList");
+}
+
 /** The values a node hands to an element as classes. */
 function classValues(node) {
   if (ts.isCallExpression(node)) return calledValues(node);
-  if (isAssignment(node)) {
-    return ts.isPropertyAccessExpression(node.left) && CLASS_NAME.test(node.left.name.text) ? [node.right] : [];
-  }
+  if (isAssignment(node)) return isClassMember(node.left) ? [node.right] : [];
   if (ts.isShorthandPropertyAssignment(node)) return CLASS_NAME.test(node.name.text) ? [node.name] : [];
   const isHolder = ts.isJsxAttribute(node) || ts.isPropertyAssignment(node) || ts.isBindingElement(node);
   if (!isHolder || !node.initializer || !CLASS_NAME.test((node.propertyName ?? node.name).text)) return [];
