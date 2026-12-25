@@ -16,8 +16,8 @@ const HALF = 0.5;
  * driven by the reader's scroll, which moved the page under the reader's
  * thumb whether they wanted it or not, with no way to hold a frame.
  *
- * The motion is CSS (work-shot-pan in globals.css, on a card's
- * .work-shot-image or a tall capture's .shot-window img). This wraps its
+ * The motion is CSS (work-shot-pan in shared/motion.css, on a card's
+ * .work-shot__image or a tall capture's image in .shot__window). This wraps its
  * child in a relative box with the button, and sets data-pan on it:
  * "running" or "paused" while a pan is possible, "off" where it is not.
  * The reader's last word outranks every automatic play, so scrolling away
@@ -86,8 +86,8 @@ export function ShotPan({ children }: { children: React.ReactNode }) {
 
   return (
     // data-pan="off" un-windows a tall capture where no pan is possible
-    // (.shot-window in globals.css).
-    <div ref={ref} className="relative">
+    // (.shot__window in shot.css).
+    <div ref={ref} className="shot-pan">
       {children}
       {/* Above the card's stretched link (z-10): a button inside the link
           would be invalid, and would swallow the click either way. */}

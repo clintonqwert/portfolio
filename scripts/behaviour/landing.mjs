@@ -23,10 +23,10 @@ export async function run() {
 
     await new Promise((r) => setTimeout(r, 500));
     const rest = await page.evaluate(() => ({
-      pages: [...document.querySelectorAll("img.work-shot-image")].filter((i) => i.getAttribute("src")).length,
+      pages: [...document.querySelectorAll("img.work-shot__image")].filter((i) => i.getAttribute("src")).length,
       // A sized image with no source draws a broken-image icon; at rest the
       // page image must draw nothing at all over its window.
-      drawn: [...document.querySelectorAll("img.work-shot-image")].filter((i) => getComputedStyle(i).visibility !== "hidden").length,
+      drawn: [...document.querySelectorAll("img.work-shot__image")].filter((i) => getComputedStyle(i).visibility !== "hidden").length,
       video: performance.getEntriesByType("resource").some((e) => e.name.endsWith(".mp4")),
     }));
     check(rest.pages === 0, `landing ${width}x${height} fetches no whole-page preview at rest (${rest.pages} loaded)`);
@@ -92,7 +92,7 @@ export async function run() {
   // A phone, and the edge of the stacked layout from both sides of its
   // breakpoint: 1023px, and 1100px at a 20px default font, where the rem
   // breakpoint (64rem = 1280px there) still stacks the cards. The layout
-  // comes from the lg: utilities, the pan from globals.css and the loader
+  // comes from the lg: utilities, the pan from work-shot.css and the loader
   // from PreviewLoader; all three have to agree on where "stacked" ends.
   for (const { width, height, font, reduced = false, saveData = false } of [
     { width: 390, height: 844 },
@@ -125,7 +125,7 @@ export async function run() {
         `stacked overview (${at}) shows the profile: portrait, ${profile.links} contact links${profile.resume ? " and the résumé" : ", no résumé"}, links ${profile.widths[0]}px and résumé ${profile.widths[1]}px wide`,
       );
       const shots = await page.evaluate(() => ({
-        windows: [...document.querySelectorAll("img.work-shot-window")].filter((i) => i.offsetParent !== null).length,
+        windows: [...document.querySelectorAll("img.work-shot__window")].filter((i) => i.offsetParent !== null).length,
         recording: document.querySelector(".work-card video") !== null,
       }));
       check(
@@ -136,13 +136,13 @@ export async function run() {
 
     // Bring the first shot up the screen and see whether its page loads and pans.
     await page.evaluate(() => {
-      const frame = document.querySelector("figure.work-shot-frame");
+      const frame = document.querySelector("figure.work-shot");
       window.scrollTo(0, window.scrollY + frame.getBoundingClientRect().top - 300);
     });
     const state = () =>
       page.evaluate(() => {
-        const img = document.querySelector("figure.work-shot-frame img.work-shot-image");
-        const top = document.querySelector("figure.work-shot-frame img.work-shot-window");
+        const img = document.querySelector("figure.work-shot img.work-shot__image");
+        const top = document.querySelector("figure.work-shot img.work-shot__window");
         return {
           loaded: Boolean(img.getAttribute("src")) && img.complete && img.naturalWidth > 0,
           y: Math.round(new DOMMatrix(getComputedStyle(img).transform).m42),
@@ -152,7 +152,7 @@ export async function run() {
       });
     if (!reduced && !saveData) {
       const panned = await becomes(page, () => {
-        const img = document.querySelector("figure.work-shot-frame img.work-shot-image");
+        const img = document.querySelector("figure.work-shot img.work-shot__image");
         return (
           img.complete && img.naturalWidth > 0 && getComputedStyle(img).visibility === "visible" &&
           new DOMMatrix(getComputedStyle(img).transform).m42 < -20
@@ -165,7 +165,7 @@ export async function run() {
       // picks it up again.
       const y = () =>
         page.evaluate(() =>
-          Math.round(new DOMMatrix(getComputedStyle(document.querySelector("figure.work-shot-frame img.work-shot-image")).transform).m42),
+          Math.round(new DOMMatrix(getComputedStyle(document.querySelector("figure.work-shot img.work-shot__image")).transform).m42),
         );
       const pause = 'button[aria-label="Pause the scroll"]';
       const hasPause = (await page.$(pause)) !== null;
@@ -181,7 +181,7 @@ export async function run() {
       const hasPlay = (await page.$(play)) !== null;
       if (hasPlay) await page.click(play);
       const resumed = hasPlay && await becomes(page, (from) => {
-        const img = document.querySelector("figure.work-shot-frame img.work-shot-image");
+        const img = document.querySelector("figure.work-shot img.work-shot__image");
         return Math.round(new DOMMatrix(getComputedStyle(img).transform).m42) !== from;
       }, held[1]);
       check(resumed, `stacked (${at}): Play picks the pan up again${hasPlay ? "" : " (no Play button)"}`);
@@ -212,7 +212,7 @@ export async function run() {
     const after = await page.evaluate((sel) => ({
       moved: new DOMMatrix(getComputedStyle(document.querySelector(sel)).transform).m42,
       hover: matchMedia("(hover: hover)").matches,
-      pages: [...document.querySelectorAll("img.work-shot-image")].filter((i) => i.getAttribute("src")).length,
+      pages: [...document.querySelectorAll("img.work-shot__image")].filter((i) => i.getAttribute("src")).length,
     }), DRIFTPILOT_PAGE);
     // Only meaningful with hover available — otherwise "no pan" proves nothing.
     check(

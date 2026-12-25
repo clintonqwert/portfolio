@@ -1,0 +1,40 @@
+/* The Section family: a workspace section and its heading. */
+@layer components {
+  /* Vertical padding is fluid rather than stepped, so the rhythm breathes on
+     wide viewports without a breakpoint for every size. */
+  .section {
+    padding: clamp(3rem, 6vw, 5rem) --spacing(6);
+
+    @variant sm {
+      padding-inline: --spacing(10);
+    }
+
+    @variant lg {
+      padding-inline: --spacing(14);
+    }
+  }
+
+  .section--divided {
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .section__inner {
+    max-width: 1080px;
+  }
+
+  .section-heading {
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    line-height: 1.12;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.022em;
+  }
+
+  .section-heading--h3 {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.008em;
+  }
+}

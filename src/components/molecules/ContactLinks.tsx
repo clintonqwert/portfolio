@@ -1,5 +1,4 @@
 import { Icon, type IconName } from "@/components/atoms/Icons";
-import { RING_CONTROL } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 import type { ContactLink } from "@/types/content";
 
@@ -28,17 +27,14 @@ const ICON: Record<ContactLink["kind"], IconName> = {
  */
 export function ContactLinks({ links, className }: { links: ContactLink[]; className?: string }) {
   return (
-    <ul className={cn("flex flex-wrap items-center justify-center gap-2", className)}>
+    <ul className={cn("contact-links", className)}>
       {links.map(({ kind, href, address, label }) => (
         <li key={href}>
           <a
             href={href}
             aria-label={`${label} ${address}`}
             title={address}
-            className={cn(
-              RING_CONTROL,
-              "size-10 no-underline hover:text-accent hover:shadow-[inset_0_0_0_1px_var(--color-accent)]",
-            )}
+            className="ring-control contact-links__link"
           >
             <Icon name={ICON[kind]} />
           </a>

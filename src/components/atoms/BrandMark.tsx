@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-
 /**
  * The CR mark: the site's logo, the negative-space CR from the brand sheet
  * (public/brand/cr-mark.png, also on the social card).
@@ -9,10 +7,10 @@ import { cn } from "@/lib/utils";
  * through a mask derived from the PNG (cr-mark-mask.png). So it is ink on
  * paper in the light theme and paper on ink in the dark one, the pair
  * check:contrast already holds, and it follows the palette if that changes.
- * The shape lives in .brand-mark (globals.css); a height sets its size.
+ * Its size matches the two lines of the name beside it (Wordmark).
  *
  * Decorative: whatever holds it names the destination.
  */
-export function BrandMark({ className }: { className?: string }) {
-  return <span aria-hidden="true" className={cn("brand-mark h-7", className)} />;
+export function BrandMark({ size }: { size: "bar" | "rail" }) {
+  return <span aria-hidden="true" className={`brand-mark brand-mark--${size}`} />;
 }

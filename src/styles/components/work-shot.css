@@ -1,0 +1,66 @@
+/*
+  A work card's screenshot: a window onto the top of a live page, at 16:9, the
+  shape of the Riflessi recording beside it, so the four cards' frames line up.
+  The window crops are 1200×780, so the frame shows each page's top and trims
+  the bottom of its first screen. The AI card's roles panel takes the same frame.
+*/
+@layer components {
+  /* Size containment makes the frame a query container, so the pan can stop the
+     page's bottom edge exactly at the window's bottom (100cqh). The outline is
+     inset over the image: a hairline drawn on top, where an inset shadow would
+     sit hidden underneath it. */
+  .work-shot {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    /* clip, not hidden: hidden would make the frame a scroll container,
+       which a view timeline would bind to instead of the page. */
+    overflow: clip;
+    container-type: size;
+    background-color: var(--color-overlay);
+    outline: var(--surface-border) solid var(--color-line);
+    outline-offset: calc(var(--surface-border) * -1);
+  }
+
+  .work-shot__window {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The whole page, laid exactly over the window (the window is a crop of
+     its top) and empty until PreviewLoader gives it a source. */
+  .work-shot__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Leaving: back to the top briskly, like letting go of a scroll. */
+    transition: transform var(--duration-slow) var(--ease-out-quart);
+  }
+
+  /* Hidden until its fetch has arrived: a sized image with no source draws
+     the browser's broken-image icon. */
+  .work-shot__image:not([data-loaded]) {
+    visibility: hidden;
+  }
+
+  /*
+    Phones and tablets: no hover to hold, so the pan plays on its own, down
+    the page and back, with a beat at each end, while ShotPan says the card
+    is on screen and the reader has not paused it (data-pan="running"). Until
+    the script says so it holds at the top. PreviewLoader loads the pages on
+    the same breakpoint (media.stacked), which check:tokens holds to Tailwind's.
+  */
+  @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
+    .work-shot__image[data-loaded] {
+      animation: work-shot-pan calc(var(--pan, 4s) * 2.6) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    [data-pan="running"] .work-shot__image[data-loaded] {
+      animation-play-state: running;
+    }
+  }
+}

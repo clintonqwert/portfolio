@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * A workspace section. Padding is fluid rather than stepped so the rhythm
- * breathes on wide viewports without a breakpoint for every size.
+ * A workspace section, with a divider above it by default.
  */
 export function Section({
   children,
@@ -10,18 +9,15 @@ export function Section({
   hasDivider = true,
 }: {
   children: React.ReactNode;
+  /** Placement only. */
   className?: string;
   hasDivider?: boolean;
 }) {
   return (
     <section
-      className={cn(
-        "px-6 sm:px-10 lg:px-14 py-[clamp(3rem,6vw,5rem)]",
-        hasDivider && "border-t border-line-strong",
-        className,
-      )}
+      className={cn("section", hasDivider && "section--divided", className)}
     >
-      <div className="max-w-[1080px]">{children}</div>
+      <div className="section__inner">{children}</div>
     </section>
   );
 }
@@ -34,17 +30,12 @@ export function SectionHeading({
 }: {
   children: React.ReactNode;
   as?: "h1" | "h2" | "h3";
+  /** Placement only. */
   className?: string;
 }) {
   return (
     <Tag
-      className={cn(
-        "font-display text-fg",
-        Tag === "h3"
-          ? "text-lg font-semibold leading-snug tracking-[-0.008em]"
-          : "text-[clamp(1.6rem,3vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.022em]",
-        className,
-      )}
+      className={cn("section-heading", Tag === "h3" && "section-heading--h3", className)}
     >
       {children}
     </Tag>

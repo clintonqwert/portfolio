@@ -39,7 +39,7 @@ const TALL = 0.8;
  *
  * A tall capture, on a phone or tablet, shows through a 16:10 window and
  * pans down the page on its own with a Pause button, the same as the
- * overview's work cards (ShotPan, .shot-window). From lg it shows whole.
+ * overview's work cards (ShotPan, .shot__window). From lg it shows whole.
  */
 export function Shot({
   image,
@@ -67,7 +67,7 @@ export function Shot({
       sizes={sizes}
       loading={isHero ? "eager" : "lazy"}
       fetchPriority={isHero ? "high" : undefined}
-      className="block h-auto w-full"
+      className="shot-frame__media"
     />
   );
 
@@ -76,7 +76,7 @@ export function Shot({
   // view: below lg it shows through a window and pans down it, like a work
   // card.
   const isTall = !isHero && image.height / image.width > TALL;
-  const frameClass = cn("shot-frame", isTall && "shot-window");
+  const frameClass = cn("shot-frame", isTall && "shot__window");
   const frameStyle = isTall
     ? ({ "--pan": panDuration(image.width, image.height) } as React.CSSProperties)
     : undefined;
@@ -96,8 +96,8 @@ export function Shot({
   );
 
   return (
-    <div className={isHero ? "shot-drift" : undefined}>
-      <figure className={isHero ? "shot" : "shot-reveal"}>
+    <div className={isHero ? "shot__drift" : undefined}>
+      <figure className={isHero ? "shot__unveil" : "shot-reveal"}>
         {isTall ? <ShotPan>{frame}</ShotPan> : frame}
         <ShotCaption
           figure={figure}

@@ -1,0 +1,61 @@
+/* A screenshot on a secondary page. The frame and the reveal are shared with
+   the recording (shared/surface.css, shared/motion.css). */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hero's shot unveils once on load. */
+    .shot__unveil {
+      animation: unveil var(--duration-slow) var(--ease-out-quart) 120ms both;
+    }
+
+    /* It drifts a little slower than the page as the hero leaves, which is the
+       whole of the parallax: a few dozen pixels, on the frame rather than the
+       image, so nothing is ever cropped to make room for it. */
+    @supports (animation-timeline: view()) {
+      .shot__drift {
+        animation: drift linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateY(-40px);
+    }
+  }
+
+  /*
+    A tall capture (Shot, when a page rather than a view), below lg with motion
+    allowed: a 16:10 window onto its top, which the pan runs down. It is set
+    here, in the first paint, not when the script arrives: drawn whole and then
+    windowed, the capture shrank by about 200px on a phone and moved everything
+    under it. ShotPan sets data-pan="off" where a pan is not possible after all
+    (Save-Data), and there it shows whole. Under reduced motion it is never
+    windowed. The window is a size container, so the pan's 100cqh is its own
+    height.
+  */
+  @media (width < theme(--breakpoint-lg)) and (prefers-reduced-motion: no-preference) {
+    .shot__window .shot-frame__media {
+      animation: work-shot-pan calc(var(--pan, 4s) * 2.6) ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    [data-pan="running"] .shot__window .shot-frame__media {
+      animation-play-state: running;
+    }
+
+    :not([data-pan="off"]) > .shot__window {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: clip;
+      container-type: size;
+    }
+
+    :not([data-pan="off"]) > .shot__window .shot-frame__media {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+}

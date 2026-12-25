@@ -7,13 +7,13 @@ import { BarCrumbs } from "@/components/molecules/BarCrumbs";
 import { RailNav } from "@/components/organisms/RailNav";
 import { Wordmark } from "@/components/molecules/Wordmark";
 import { Icon } from "@/components/atoms/Icons";
-import { CONTROL_LABEL, RING_CONTROL } from "@/components/atoms/recipes";
+import { CONTROL_LABEL } from "@/components/atoms/recipes";
 import { media } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
 import type { NavEntry } from "@/types/content";
 
 /** Menu, and Close in the same place on the sheet: one look for both. */
-const BAR_BUTTON = cn(RING_CONTROL, CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5");
+const BAR_BUTTON = cn("ring-control", CONTROL_LABEL, "shrink-0 gap-2 px-2.5 py-1.5");
 
 /**
  * The phone's navigation: a bar that says where you are, and a labelled Menu
@@ -87,7 +87,7 @@ export function MobileMenu({
           }}
           className={BAR_BUTTON}
         >
-          <Icon name="menu" className="size-3.5" />
+          <Icon name="menu" size="sm" />
           Menu
         </button>
       </div>
@@ -112,7 +112,7 @@ export function MobileMenu({
               onClick={close}
               className={BAR_BUTTON}
             >
-              <Icon name="close" className="size-3.5" />
+              <Icon name="close" size="sm" />
               Close
             </button>
           </div>

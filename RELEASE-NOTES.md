@@ -23,6 +23,37 @@ shipped them, newest first.
 - **`check:contrast` and `check:structure` read stylesheets**, so a see-through
   text colour or a raw colour fails there too. `scripts/compare-styles.mjs`
   compares two builds and reports anything a reader would see change.
+- **Atoms use named classes.** Each has its own stylesheet in
+  `src/styles/components/`, and `.ring-control` joins the shared surfaces.
+  `ContactLinks` converts with them, since its hover is drawn on that ring. A
+  look that a caller used to pass as utilities is now a typed prop, such as
+  `tone="on-ink"` on `ResumeButton` and `size="sm"` on `Icon`. Pressed controls
+  now look like their hover, including on touch screens. The pages otherwise
+  look the same.
+- **Molecules use named classes.** The screenshot frame and its reveal are
+  shared, since the screenshot and the recording both use them. Pressing a work
+  card, a screenshot frame, or a caption or breadcrumb link now looks like its
+  hover. A tapped screenshot frame no longer keeps its firmer border after the
+  tap, on screens without hover. The pages otherwise look the same.
+- **Every page shares with a picture.** Only `/` had a share image: a page's
+  own `openGraph` block replaces its parent's, image included. Each case study
+  and `/autotrader` now has a card with its headline and screenshot, and the
+  other pages use the site's card. `sharp`, which Next.js already installed, is
+  a declared dependency, since it converts the screenshots for the cards.
+  `check:behaviour` fails if a page loses its card or a card its screenshot.
+- **A long headline word no longer runs off a phone** when the reader's default
+  font is large. `check:overflow` gained phones at 24px and 32px, which catch it.
+- **Breadcrumb links on phones are 24px tall to tap**, up from 16px, and look
+  the same. Their keyboard focus ring shows whole: it was cut to one bar.
+  `check:behaviour` now fails on any focus ring that is cut off.
+- **The desktop rail is a landmark**, so screen reader users can jump to the
+  profile and contact links. Its look is the same.
+- **Shorter search titles for Tadvantage and myGarage**, and a shorter search
+  description for Tadvantage (owner, 2026-12-24). The pages' own words stay.
+- **The 404 page only says noindex.** It also named the home page as its
+  canonical and said "index, follow". `check:behaviour` covers all three.
+- **The browser checks exit once they have a verdict.** Google's updater can
+  outlive Chrome holding its output pipes, which left them hanging.
 
 ## v2.2.0 — 2026-12-13
 

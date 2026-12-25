@@ -41,7 +41,7 @@ export function ContactBlock({
         <ResumeButton
           href={resume.href}
           size="large"
-          className="hover:bg-surface hover:text-fg"
+          tone="on-ink"
         >
           Download résumé
         </ResumeButton>

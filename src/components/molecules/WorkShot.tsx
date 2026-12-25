@@ -44,7 +44,7 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
 
   return (
     <figure
-      className="work-shot-frame"
+      className="work-shot"
       style={{ "--pan": panDuration(page.width, page.height) } as React.CSSProperties}
     >
       <Image
@@ -54,7 +54,7 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
         height={top.height}
         sizes={SHOT_SIZES}
         quality={90}
-        className="work-shot-window"
+        className="work-shot__window"
       />
       {/* The whole page, for the pan. No src until intent; the optimizer's
           srcset rides along in data attributes. Decorative beside the
@@ -70,7 +70,7 @@ export function WorkShot({ preview }: { preview: WorkPreview }) {
         alt=""
         aria-hidden="true"
         decoding="async"
-        className="work-shot-image"
+        className="work-shot__image"
       />
     </figure>
   );

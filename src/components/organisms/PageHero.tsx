@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ScrollCue } from "@/components/atoms/ScrollCue";
-import { cn } from "@/lib/utils";
+import { cn, withFullStop } from "@/lib/utils";
 
 /** One cell of the title block. */
 export interface Spec {
@@ -110,14 +110,16 @@ export function PageHero({
             <h1
               id="page-title"
               aria-label={title}
+              // The rem minimum grows with the reader's default font; the vw caps it,
+              // or one long word runs off a phone's side. No cap at 16px from 320px.
               className={cn(
                 "display-hero hero-title mt-5 text-fg",
                 media
-                  ? "text-[clamp(2rem,3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
-                  : "max-w-[24ch] text-[clamp(2.25rem,4.4vw,4.25rem)]",
+                  ? "text-[clamp(min(2rem,10vw),3.4vw,3.4rem)] tabland:text-[clamp(1.5rem,2.6vw,2rem)]"
+                  : "max-w-[24ch] text-[clamp(min(2.25rem,11.25vw),4.4vw,4.25rem)]",
               )}
             >
-              {title.split(" ").map((word, i, words) => (
+              {withFullStop(title).split(" ").map((word, i, words) => (
                 <span key={i}>
                   <span
                     aria-hidden="true"
@@ -125,7 +127,6 @@ export function PageHero({
                     style={{ "--w": i } as React.CSSProperties}
                   >
                     {word}
-                    {i === words.length - 1 && !/[.!?]$/.test(word) ? "." : null}
                   </span>
                   {i < words.length - 1 ? " " : null}
                 </span>
@@ -179,7 +180,7 @@ export function PageHero({
         </div>
 
         {/* Last in the hero's flow, under the headline's first letter, and
-            sticky to the screen's foot (.scroll-cue-dock): when the content
+            sticky to the screen's foot (.scroll-cue): when the content
             runs past the fold it holds at the bottom of the screen rather
             than following the content out of sight. */}
         <ScrollCue target={next} label={cueLabel} />

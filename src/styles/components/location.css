@@ -1,0 +1,8 @@
+@layer components {
+  .location {
+    display: flex;
+    align-items: center;
+    gap: --spacing(1.5);
+    color: var(--color-rail-muted);
+  }
+}

@@ -60,6 +60,13 @@ const VIEWPORTS = [
   { name: "1100x800 at 20px", width: 1100, height: 800, font: 20 },
   { name: "1440x900 at 20px", width: 1440, height: 900, font: 20 },
   { name: "1920x1080 at 20px", width: 1920, height: 1080, font: 20 },
+  // A phone at 24px (150%). A rem size with no cap at the screen's width let
+  // one long headline word push /work/driftpilot 53px sideways.
+  { name: "390x844 at 24px", width: 390, height: 844, font: 24 },
+  // The narrowest phone at 24px, and a phone at 32px (200%, as far as WCAG
+  // 1.4.4 asks). The overview's headline ran 39px and 83px off the side.
+  { name: "320x693 at 24px", width: 320, height: 693, font: 24 },
+  { name: "390x844 at 32px", width: 390, height: 844, font: 32 },
 ];
 
 const browser = await puppeteer.launch({
@@ -118,15 +125,15 @@ try {
           el.closest(".marquee") !== null ||
           // The scroll cue's dots fall the length of its thread and shrink
           // away — that is the animation. Decorative and aria-hidden.
-          el.classList.contains("scroll-cue-thread") ||
+          el.classList.contains("scroll-cue__thread") ||
           // A work card's screenshot is a window onto a whole page, which it
           // pans down on hover. The page running past the window is the
           // design, the image is one element with alt text, and the card is
           // still measured: this only exempts the window itself.
-          el.classList.contains("work-shot-frame") ||
+          el.classList.contains("work-shot") ||
           // A case study's tall capture, below lg with a pan available, is
           // the same kind of window, with a Pause button (Shot, ShotPan).
-          el.classList.contains("shot-window") ||
+          el.classList.contains("shot__window") ||
           // An ellipsis is a signpost, not a loss — the reader can see that
           // something was shortened, which is the whole difference. Both the
           // single-line (`truncate`) and multi-line (`line-clamp-N`) forms
@@ -199,3 +206,6 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("NO PANEL OVERFLOWS AT ANY TESTED VIEWPORT");
+// Said outright, not left to Node: in a long run Chrome can start Google's
+// updater, which outlives it holding its output pipes, and Node waits on those.
+process.exit(0);

@@ -105,6 +105,12 @@ function installHelpers() {
       // Tailwind's transition-colors also lists its gradient variables, which
       // nothing here animates.
       if (prop === "transition-property") value = value.split(", ").filter((p) => !p.startsWith("--")).join(", ");
+      // A shadow utility also lists Tailwind's four unused ring and inset layers:
+      // transparent and zero-sized, so they paint nothing. Only those are dropped.
+      if (prop === "box-shadow") {
+        const layers = value.split(/,\s*(?![^()]*\))/).filter((layer) => layer !== "rgba(0, 0, 0, 0) 0px 0px 0px 0px");
+        value = layers.join(", ") || "none";
+      }
       return [prop, value];
     });
   };
@@ -424,3 +430,6 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("THE TWO BUILDS LOOK THE SAME");
+// Said outright, not left to Node: in a long run Chrome can start Google's
+// updater, which outlives it holding its output pipes, and Node waits on those.
+process.exit(0);

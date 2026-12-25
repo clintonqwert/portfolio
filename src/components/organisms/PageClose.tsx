@@ -127,7 +127,7 @@ export function PageClose({
           >
             {email.label}
           </a>
-          <ResumeButton href={resume.href} className="ml-auto gap-3" />
+          <ResumeButton href={resume.href} gap="wide" className="ml-auto" />
         </div>
       </div>
     </footer>

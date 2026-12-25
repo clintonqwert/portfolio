@@ -1,0 +1,25 @@
+/* The interface's icons (Icons.tsx). They paint in currentColor, so the control
+   that holds one sets its colour. */
+@layer components {
+  .icon {
+    flex-shrink: 0;
+    width: --spacing(4.5);
+    height: --spacing(4.5);
+  }
+
+  /* A filled mark, on its own viewBox. */
+  .icon--mark {
+    width: --spacing(6);
+    height: --spacing(2.5);
+  }
+
+  .icon--sm {
+    width: --spacing(3.5);
+    height: --spacing(3.5);
+  }
+
+  .icon--xs {
+    width: --spacing(2.5);
+    height: --spacing(2.5);
+  }
+}

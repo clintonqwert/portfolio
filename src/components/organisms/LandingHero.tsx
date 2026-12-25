@@ -5,7 +5,6 @@ import { ResumeButton } from "@/components/atoms/ResumeButton";
 import { ScrollCue } from "@/components/atoms/ScrollCue";
 import type { ProofPoint } from "@/types/content";
 import { EASE } from "@/components/atoms/recipes";
-import { cn } from "@/lib/utils";
 
 /**
  * The landing's first screen: who this is, what they do, the proof, and the
@@ -58,7 +57,9 @@ export function LandingHero({
           <h1
             id="page-title"
             aria-label={headline}
-            className="display-hero max-w-[22ch] text-[clamp(2.25rem,4.8vw,4.5rem)] uppercase leading-[1.02] text-fg"
+            // The rem minimum grows with the reader's default font; 11.25vw caps it,
+            // or one long word runs off a phone's side. No cap at 16px from 320px.
+            className="display-hero max-w-[22ch] text-[clamp(min(2.25rem,11.25vw),4.8vw,4.5rem)] uppercase leading-[1.02] text-fg"
           >
             {headline.split(" ").map((word, i, words) => (
               <span key={i}>
@@ -99,7 +100,8 @@ export function LandingHero({
             <ResumeButton
               href={resume.href}
               size="large"
-              className={cn("gap-4", profile ? "hidden lg:flex" : "")}
+              gap="wider"
+              className={profile ? "hidden lg:flex" : undefined}
             >
               Download résumé
               <span>PDF, {resume.size}</span>

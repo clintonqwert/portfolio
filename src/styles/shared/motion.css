@@ -1,6 +1,6 @@
 /*
-  Entrances and drawn lines that several components share. Each starts from an
-  already-visible state, and none runs under reduced motion.
+  Entrances, drawn lines and the page pan that several components share. Each
+  starts from an already-visible state, and none runs under reduced motion.
 */
 @layer components {
   /*
@@ -89,6 +89,53 @@
     }
     to {
       transform: scaleX(1);
+    }
+  }
+
+  /* A figure further down the page opens as it rises into view, by the same
+     almost-shown unveil: it is never clipped to nothing, so a reader who
+     arrives by anchor link or with the timeline unsupported still sees it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .shot-reveal {
+        animation: unveil linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  /* Starts almost fully shown: the shot is often the largest paint on the
+     page, and an image clipped to nothing would hold that measurement back. */
+  /* The clip only. It used to fade up from 60% too, and a figure below the
+     fold sits at its first keyframe until it scrolls in, so its caption was
+     below contrast whenever it was not yet on screen: Lighthouse flagged the
+     caption on /work/riflessi at 2.5:1. The same fix .rise had. */
+  @keyframes unveil {
+    from {
+      clip-path: inset(0 0 6% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* A page panning down its window and back, with a beat at each end: a work
+     card's screenshot and a case study's tall capture. */
+  @keyframes work-shot-pan {
+    0%,
+    8% {
+      transform: none;
+    }
+
+    46%,
+    54% {
+      transform: translateY(calc(-100% + 100cqh));
+    }
+
+    92%,
+    100% {
+      transform: none;
     }
   }
 }

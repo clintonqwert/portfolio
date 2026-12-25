@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Section, SectionHeading } from "@/components/molecules/Section";
+
+// The layout's tags are the home page's: its canonical, and "index, follow"
+// beside the noindex Next.js adds. Neither is true of a page that isn't there.
+export const metadata: Metadata = {
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

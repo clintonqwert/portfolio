@@ -67,8 +67,8 @@
       container-type: size;
     }
 
-    .hero-fit .hero-media .shot-drift,
-    .hero-fit .hero-media .shot {
+    .hero-fit .hero-media .shot__drift,
+    .hero-fit .hero-media .shot__unveil {
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -84,8 +84,7 @@
       overflow: hidden;
     }
 
-    /* max-height, not height: the image carries h-auto, a utility, which
-       outranks this layer. Capped at the frame, cover crops it from the top. */
+    /* Capped at the frame, cover crops it from the top. */
     .hero-fit .hero-media .shot-frame img {
       max-height: 100%;
       object-fit: cover;
@@ -93,7 +92,7 @@
     }
 
     @container (height < 8rem) {
-      .hero-fit .hero-media .shot-drift {
+      .hero-fit .hero-media .shot__drift {
         display: none;
       }
     }
@@ -129,7 +128,7 @@
       grid-column: 1 / -1;
     }
 
-    .hero-fit .hero-media .shot {
+    .hero-fit .hero-media .shot__unveil {
       justify-content: center;
     }
 
@@ -139,7 +138,7 @@
       aspect-ratio: 1 / 1;
     }
 
-    /* min-height fills the square (the image's own h-auto would leave a
+    /* min-height fills the square (the image's own auto height would leave a
        16:9 strip in it); cover crops the page to it from the top. */
     .hero-fit .hero-media .shot-frame img {
       min-height: 100%;
@@ -158,159 +157,6 @@
   .hero-title {
     text-transform: uppercase;
     line-height: 1.04;
-  }
-
-  /*
-    The scroll cue, after the one on architech-template: a thread with a dot
-    resting at its top and two more dropping down it, shrinking to nothing as
-    they fall, half a cycle apart — "there is more below" said as motion.
-    A hero that fits its viewport reads as a finished page, so this closes the
-    hero: at the bottom of the screen when the content fits, after the content
-    when it does not (see PageHero). The script only decides when to hide it:
-    once scrolling has started.
-
-    Round dots, where everything else here is square: the dot is the motif
-    being borrowed, and the palette keeps the few genuinely round things for
-    exactly this — markers, not surfaces. A paper halo keeps the thread
-    readable where it crosses a dark screenshot.
-  */
-  /*
-    Where the cue sits: last in the hero's flow, lined up with the
-    headline's first letter, and sticky to the bottom of the screen. When the
-    hero fits its viewport the cue rests at the hero's foot, as it always
-    has; when the content runs past the fold, a phone or a short window, it
-    holds at the bottom of the screen instead of following the content down
-    out of sight. So it is on the first screen of every page, in the same
-    place, and leaves once scrolling starts. Sticky rather than fixed: it
-    keeps the sheet's left edge, which a fixed element would have to compute.
-  */
-  .scroll-cue-dock {
-    position: sticky;
-    bottom: max(calc(var(--spacing) * 5), env(safe-area-inset-bottom));
-    margin-top: auto;
-    padding-top: calc(var(--spacing) * 10);
-    z-index: var(--z-sticky);
-  }
-
-  @media (width >= theme(--breakpoint-lg)) {
-    .scroll-cue-dock {
-      bottom: calc(var(--spacing) * 8);
-    }
-  }
-
-  @media (width >= theme(--breakpoint-lg)) and (height < 52rem) {
-    .scroll-cue-dock {
-      padding-top: calc(var(--spacing) * 6);
-    }
-  }
-
-  /*
-    Phones go without it (owner, 2026-12-05): on a phone, scrolling is what
-    a page is for, and the cue held over the hero's foot covered its buttons
-    on the overview. Tablets keep it, since a tablet page can look finished
-    at the fold. A phone is under md wide, or under 30rem tall, which is a
-    phone on its side; a tablet on its side is still over 700px tall.
-  */
-  @media (width < theme(--breakpoint-md)), (height < 30rem) {
-    .scroll-cue-dock {
-      display: none;
-    }
-  }
-
-  /*
-    Nor a window of a tablet's width that is shorter than any tablet: under
-    48rem (768px) tall between md and xl. A tablet's hero is fitted to hold
-    its text, facts and the cue (.hero-fit); a shorter window has no room
-    for all three, and the cue, held at the foot of the screen, landed on
-    the facts box (1024x600, 900x560). The shortest tablet the hero is
-    fitted to is 1024x768, an iPad on its side.
-  */
-  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-xl)) and (height < 48rem) {
-    .scroll-cue-dock {
-      display: none;
-    }
-  }
-
-  /*
-    A borderless square of paper behind it (owner, 2026-10-31): where the
-    hero runs past the screen and the cue holds over content, it covers that
-    content cleanly instead of tangling with it, and where it rests on empty
-    page it cannot be seen. The padding is taken back with a negative margin,
-    so the dot still sits on the headline's first letter.
-  */
-  .scroll-cue {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: calc(var(--spacing) * 2.5);
-    padding: calc(var(--spacing) * 3);
-    margin: calc(var(--spacing) * -3);
-    color: var(--color-fg);
-    background-color: var(--color-surface);
-    transition:
-      opacity var(--duration-normal) var(--ease-out-quart),
-      transform var(--duration-normal) var(--ease-out-quart);
-  }
-
-  .scroll-cue[data-away="true"] {
-    opacity: 0;
-    transform: translateY(8px);
-    pointer-events: none;
-  }
-
-  /* Gone is gone: no dots falling behind zero opacity. */
-  .scroll-cue[data-away="true"] .scroll-cue-drop {
-    animation-play-state: paused;
-  }
-
-  .scroll-cue-thread {
-    position: relative;
-    width: 11px;
-    height: 88px;
-    flex-shrink: 0;
-  }
-
-  .scroll-cue-thread::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 5px;
-    bottom: 0;
-    width: var(--surface-border);
-    background-color: currentColor;
-  }
-
-  .scroll-cue-dot {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 11px;
-    height: 11px;
-    border-radius: 9999px;
-    background-color: currentColor;
-  }
-
-  /* Still, only the resting dot shows: the thread still points down. */
-  .scroll-cue-drop {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-cue-drop {
-      display: block;
-      animation: drop 1.84s cubic-bezier(0.55, 0, 0.85, 0.45) infinite;
-      animation-delay: var(--delay, 0s);
-    }
-  }
-
-  /* Falls the thread's length (88 − 11) and shrinks to 6%, as the reference
-     does: gathering speed, then gone. */
-  @keyframes drop {
-    from {
-      transform: translateY(0) scale(1);
-    }
-    to {
-      transform: translateY(77px) scale(0.06);
-    }
   }
 
   /*
@@ -459,71 +305,6 @@
     }
     to {
       transform: scaleY(1);
-    }
-  }
-
-  /*
-    A screenshot on a secondary page. The frame is a hairline that firms to
-    ink when the shot links to the live site, the same answer a work card
-    gives. The image drifts a little slower than the page as the hero leaves,
-    which is the whole of the parallax: a few dozen pixels, on the frame
-    rather than the image, so nothing is ever cropped to make room for it.
-  */
-  .shot-frame {
-    display: block;
-    border: var(--surface-border) solid var(--color-line);
-    background-color: var(--color-overlay);
-    transition: border-color var(--duration-fast) var(--ease-out-quart);
-  }
-
-  a.shot-frame:hover,
-  a.shot-frame:focus-visible {
-    border-color: var(--color-line-strong);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .shot {
-      animation: unveil var(--duration-slow) var(--ease-out-quart) 120ms both;
-    }
-
-    /* A figure further down opens as it rises into view, by the same
-       almost-shown unveil: it is never clipped to nothing, so a reader who
-       arrives by anchor link or with the timeline unsupported still sees it. */
-    @supports (animation-timeline: view()) {
-      .shot-reveal {
-        animation: unveil linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 60%;
-      }
-    }
-
-    @supports (animation-timeline: view()) {
-      .shot-drift {
-        animation: drift linear both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 100%;
-      }
-    }
-  }
-
-  /* Starts almost fully shown: the shot is often the largest paint on the
-     page, and an image clipped to nothing would hold that measurement back. */
-  /* The clip only. It used to fade up from 60% too, and a figure below the
-     fold sits at its first keyframe until it scrolls in, so its caption was
-     below contrast whenever it was not yet on screen: Lighthouse flagged the
-     caption on /work/riflessi at 2.5:1. The same fix .rise had (styles/shared/motion.css). */
-  @keyframes unveil {
-    from {
-      clip-path: inset(0 0 6% 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
-  }
-
-  @keyframes drift {
-    to {
-      transform: translateY(-40px);
     }
   }
 

@@ -1,0 +1,64 @@
+@layer components {
+  .bar-crumbs {
+    min-width: 0;
+    /* 6px above the text and none below, less the crumbs' own padding. */
+    margin-block: --spacing(0.5) --spacing(-1);
+  }
+
+  .bar-crumbs__list {
+    display: flex;
+    align-items: center;
+    gap: --spacing(1.5);
+    /* Room for a link's own padding, which the hidden overflow would cut off. */
+    margin-inline: --spacing(-1);
+    padding-inline: --spacing(1);
+    overflow: hidden;
+    color: var(--color-rail-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-3xs);
+    line-height: --spacing(4);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .bar-crumbs__item {
+    display: flex;
+    align-items: center;
+    gap: --spacing(1.5);
+    min-width: 0;
+  }
+
+  /* The padding makes a link 24px tall, the WCAG 2.2 target floor. */
+  .bar-crumbs__crumb {
+    padding-block: --spacing(1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[aria-current="page"] {
+      color: var(--color-rail-ink);
+    }
+  }
+
+  .bar-crumbs__link {
+    margin-inline: --spacing(-1);
+    padding-inline: --spacing(1);
+    text-decoration-line: none;
+
+    /* Inside the link: outside, the list would cut it off and it would touch the logo. */
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    @variant hover {
+      color: var(--color-rail-ink);
+    }
+
+    &:active {
+      color: var(--color-rail-ink);
+    }
+  }
+}

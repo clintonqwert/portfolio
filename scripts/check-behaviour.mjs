@@ -42,6 +42,7 @@
  *    accent is ink, so inside a chip it once drew ink on ink — identical
  *    colours, invisible focus — and neither Lighthouse nor check:contrast can
  *    see a computed outline against its computed surface. This can.
+ *    Nor is a ring cut off by an ancestor that hides its overflow.
  *
  * One module per surface, in ./behaviour/, sharing harness.mjs (the browser,
  * the tally and the helpers); this file runs them in order. Split from one
@@ -54,6 +55,9 @@
  * than waiting for them, and walks the routes in one page per screen size.
  *
  * usage: node scripts/check-behaviour.mjs [origin]
+ *  - Every page shares with a picture, and a card with a screenshot shows it.
+ *  - Every link and button sits inside a landmark, every title fits a search
+ *    result, and a page that isn't there is not indexed.
  */
 import { browser, failures } from "./behaviour/harness.mjs";
 import * as landing from "./behaviour/landing.mjs";
@@ -63,8 +67,9 @@ import * as pages from "./behaviour/pages.mjs";
 import * as readingPath from "./behaviour/reading-path.mjs";
 import * as recording from "./behaviour/recording.mjs";
 import * as roadmap from "./behaviour/roadmap.mjs";
+import * as share from "./behaviour/share.mjs";
 
-const SECTIONS = [landing, rail, site, pages, readingPath, recording, roadmap];
+const SECTIONS = [landing, rail, site, pages, readingPath, recording, roadmap, share];
 
 try {
   for (const section of SECTIONS) await section.run();
@@ -77,3 +82,6 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("\nALL BEHAVIOUR CHECKS PASS");
+// Said outright, not left to Node: in a long run Chrome can start Google's
+// updater, which outlives it holding its output pipes, and Node waits on those.
+process.exit(0);

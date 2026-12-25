@@ -24,3 +24,8 @@ export function readingMinutes(texts: string[]): number {
   const words = texts.join(" ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
 }
+
+/** A headline as the site sets it: ending on a full stop, unless it already ends a sentence. */
+export function withFullStop(headline: string): string {
+  return /[.!?]$/.test(headline) ? headline : `${headline}.`;
+}

@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 
 import { Icon } from "@/components/atoms/Icons";
-import { RING_CONTROL } from "@/components/atoms/recipes";
 import { cn } from "@/lib/utils";
 
 type Theme = "light" | "dark";
@@ -43,7 +42,12 @@ const getServerSnapshot = (): Theme => "light";
  * a name that never changes, and this one has to change: with no word on the
  * button, the name is the only place the state is said.
  */
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({
+  className,
+}: {
+  /** Placement only, such as `self-start`. */
+  className?: string;
+}) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const isDark = theme === "dark";
 
@@ -64,9 +68,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       // Icon only, so the state is in the name. It once had a "Dark"/"Light"
       // label for the phone bar; the bar's menu replaced that (2026-12-05).
       aria-label={isDark ? "Dark theme — switch to light" : "Light theme — switch to dark"}
-      className={cn(RING_CONTROL, "px-2.5 py-1.5 text-rail-muted hover:text-rail-ink", className)}
+      className={cn("ring-control theme-toggle", className)}
     >
-      <Icon name={isDark ? "moon" : "sun"} className="size-3.5" />
+      <Icon name={isDark ? "moon" : "sun"} size="sm" />
     </button>
   );
 }

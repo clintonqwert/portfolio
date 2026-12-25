@@ -108,7 +108,7 @@ export function ShotVideo({
 
   return (
     <figure className="shot-reveal">
-      <div className="shot-frame relative">
+      <div className="shot-frame shot-video__frame">
         <video
           ref={ref}
           width={video.width}
@@ -120,7 +120,7 @@ export function ShotVideo({
           preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
-          className="block h-auto w-full"
+          className="shot-frame__media"
         >
           <source src={video.src} type="video/mp4" />
         </video>
@@ -132,14 +132,14 @@ export function ShotVideo({
         />
         {/* Last, so it covers the video and the button that need script. */}
         <noscript>
-          <a href={video.src} aria-label={`${video.label} (MP4)`} className="absolute inset-0 block">
+          <a href={video.src} aria-label={`${video.label} (MP4)`} className="shot-video__fallback">
             {/* eslint-disable-next-line @next/next/no-img-element -- a noscript fallback: next/image needs script to choose a source */}
             <img
               src={video.poster}
               alt=""
               width={video.width}
               height={video.height}
-              className="block h-full w-full object-cover"
+              className="shot-video__fallback-image"
             />
           </a>
         </noscript>

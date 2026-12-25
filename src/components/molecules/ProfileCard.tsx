@@ -12,7 +12,7 @@ import type { ProfileSummary } from "@/types/content";
  * and the theme toggle sits directly under it (owner, 2026-12-05). On a tall
  * screen the portrait is the rail's full width, with the role under it and
  * the toggle beside the role; on a shorter one it is a 64px square with the
- * toggle under it and the role beside both. .profile-card in globals.css
+ * toggle under it and the role beside both. profile-card.css
  * holds the two arrangements and where they switch; the markup is the same.
  */
 export function ProfileCard({ profile }: { profile: ProfileSummary }) {
@@ -28,17 +28,17 @@ export function ProfileCard({ profile }: { profile: ProfileSummary }) {
         // offscreen-images). Lazy and hidden means never fetched; on a desktop
         // it is in view at load and arrives at once.
         fetchPriority="high"
-        className="portrait bg-overlay object-cover object-top shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+        className="profile-card__portrait"
       />
 
-      <div className="profile-card-text min-w-0">
-        <p className="font-display text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-rail-ink">
+      <div className="profile-card__text">
+        <p className="profile-card__role">
           {profile.role}
         </p>
         <Location area={profile.area} className="mt-1.5" />
       </div>
 
-      <ThemeToggle className="profile-card-toggle" />
+      <ThemeToggle className="profile-card__toggle" />
     </div>
   );
 }

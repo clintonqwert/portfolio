@@ -7,7 +7,7 @@ import { PageHero } from "@/components/organisms/PageHero";
 import { PassageChapters, passageRefs } from "@/components/organisms/PassageChapters";
 import { HERO_SIZES, Shot } from "@/components/molecules/Shot";
 import { AUTOSYNC_IMAGE } from "@/lib/content/assets";
-import { AUTOTRADER_LEDE, AUTOTRADER_RAIL, getAutoTraderPassages } from "@/lib/content/experience";
+import { AUTOTRADER_LEDE, AUTOTRADER_RAIL, AUTOTRADER_TITLE, getAutoTraderPassages } from "@/lib/content/experience";
 import { getPagePosition } from "@/lib/content/navigation";
 import { CONTACT, CONTACT_HREF, RESUME } from "@/lib/content/profile";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
@@ -37,7 +37,7 @@ export default async function AutoTraderPage() {
         trail={TRAIL}
         index={page?.index}
         kicker={AUTOTRADER_RAIL.org}
-        title="The cache that finally stuck"
+        title={AUTOTRADER_TITLE}
         lede={AUTOTRADER_LEDE}
         specs={[
           { label: "Role", value: "Software Engineer (Full Stack-Product); Senior Software Engineer from 2021" },

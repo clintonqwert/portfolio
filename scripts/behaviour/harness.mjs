@@ -42,7 +42,7 @@ export const SHORT_WINDOWS = [[1024, 600], [900, 560], [1024, 640]];
 
 /** The landing's DriftPilot card, and the whole-page image its hover pans. */
 export const DRIFTPILOT_CARD = '.work-card:has(a[href="/work/driftpilot"])';
-export const DRIFTPILOT_PAGE = `${DRIFTPILOT_CARD} img.work-shot-image`;
+export const DRIFTPILOT_PAGE = `${DRIFTPILOT_CARD} img.work-shot__image`;
 
 export const browser = await puppeteer.launch({
   executablePath: CHROME,

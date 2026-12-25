@@ -132,7 +132,7 @@ export async function getProfileSummary(): Promise<ProfileSummary> {
  *
  * Square, because the rail frame is square — a 4:5 crop would only be cropped
  * back to this. Shipped at 640px for a frame that renders at most 203px (the
- * .portrait steps in globals.css top out there), which is ample at any device
+ * portrait steps in profile-card.css top out there), which is ample at any device
  * pixel ratio; the 2048px original is kept out of the repo, in
  * profile/portrait-original.webp, since a public repository carries every
  * byte of it forever.

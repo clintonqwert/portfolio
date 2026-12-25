@@ -50,8 +50,8 @@ export function MobileProfile({ profile }: { profile: ProfileSummary }) {
         <Availability
           availability={profile.availability}
           area={profile.area}
-          align="center"
-          className="mt-3 md:mt-2.5 md:items-start md:text-left"
+          align="center-until-md"
+          className="mt-3 md:mt-2.5"
         />
 
         {/* The links, and the résumé under them at exactly their width:

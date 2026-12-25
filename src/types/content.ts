@@ -192,6 +192,8 @@ export interface CaseStudy {
   headline: string;
   /** One-line summary used on the home page and in metadata. */
   summary: string;
+  /** For search results and link previews, where the headline or summary is too long to show whole. */
+  search?: { title?: string; description?: string };
   period: string;
   /** Live URL without protocol, or null when nothing is publicly reachable. */
   liveUrl: string | null;

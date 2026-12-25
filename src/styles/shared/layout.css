@@ -51,7 +51,7 @@
 
   /*
     A phone's hero is as tall as what it says, no taller. The screen-tall
-    hero was the scroll cue's stage, and phones have no cue (article.css), so a
+    hero was the scroll cue's stage, and phones have no cue (scroll-cue.css), so a
     short hero left an empty screen under it before the first chapter. Same
     test as the cue's: under md wide, or a phone on its side.
   */

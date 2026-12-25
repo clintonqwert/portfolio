@@ -21,6 +21,9 @@ export const AUTOTRADER_RAIL = {
   stack: ["Vue · Node.js", "PHP · MySQL", "Redis · AWS"],
 } as const;
 
+/** /autotrader's headline, on the page and its share card. */
+export const AUTOTRADER_TITLE = "The cache that finally stuck";
+
 /** /autotrader's lede and meta description. */
 export const AUTOTRADER_LEDE =
   "Five years at AutoTrader.ca, after I came over from Convertus with the platform in 2020. The work I’d point you to first is the caching, and the win was stability more than speed.";

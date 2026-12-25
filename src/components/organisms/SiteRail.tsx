@@ -15,6 +15,8 @@ import type { NavEntry, ProfileSummary } from "@/types/content";
 /**
  * The navigation rail. Fixed full-height chrome at ≥1024px; below that, a
  * bar with the current page and a Menu that opens the same list as a sheet.
+ * Each is the page's <header> at its widths, so screen reader users can jump
+ * to the profile and the contact links; the other is not displayed.
  *
  * Server component: these are anchors, so nothing here needs the browser. The
  * client parts are RailNav, which reads the pathname to mark the page you
@@ -24,7 +26,7 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
   return (
     <>
       {/* ── desktop rail ───────────────────────────────────────────────── */}
-      <div /* overflow-y-auto is the guarantee, not the polish. The rail is
+      <header /* overflow-y-auto is the guarantee, not the polish. The rail is
           position:fixed, so anything past the fold cannot be scrolled to —
           at a 700px viewport that silently hid two of the five contact
           links, and at 660px three of them. The portrait steps below cut
@@ -48,7 +50,7 @@ export function SiteRail({ links, profile }: { links: NavEntry[]; profile: Profi
 
           <ContactLinks links={profile.contacts} className="mt-2" />
         </div>
-      </div>
+      </header>
 
       {/* ── mobile bar ─────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-[var(--z-rail)] h-[var(--bar-height)] border-b border-rail-line bg-rail lg:hidden">
