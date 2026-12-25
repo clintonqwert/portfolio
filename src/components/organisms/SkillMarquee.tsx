@@ -15,8 +15,8 @@ const symbolId = (skill: string) =>
  *
  * The track is rendered twice and translated by exactly -50%, which is what
  * makes the loop seamless; the duplicate is aria-hidden so a screen reader
- * hears the list once. Motion pauses on hover and on focus-within, so a
- * keyboard user can stop it to read.
+ * hears the list once. Motion pauses on hover. Nothing in the strip takes
+ * focus, so the keyboard has no way to pause it.
  *
  * Under prefers-reduced-motion nothing moves: the strip wraps to show every
  * skill, and the duplicate isn't drawn.

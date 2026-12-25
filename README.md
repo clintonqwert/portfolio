@@ -268,8 +268,8 @@ horizontal overflow.
 
 `.skill-marquee__track` renders the skill list twice and translates by exactly `-50%`,
 which is what makes the loop seamless. The duplicate is `aria-hidden`, so a
-screen reader hears the list once. Motion pauses on hover **and** on
-`focus-within`, so a keyboard user can stop it to read. Under
+screen reader hears the list once. Motion pauses on hover. Nothing in the strip
+takes focus, so the keyboard has no way to pause it yet. Under
 `prefers-reduced-motion` nothing moves: the strip wraps to show every skill,
 and the duplicate isn't drawn.
 

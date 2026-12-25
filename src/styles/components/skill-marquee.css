@@ -50,9 +50,8 @@
     will-change: transform;
   }
 
-  /* Pause on hover and on keyboard focus, so the strip can be read either way. */
-  .skill-marquee:hover .skill-marquee__track,
-  .skill-marquee:focus-within .skill-marquee__track {
+  /* Pause under the pointer, so the strip can be read. */
+  .skill-marquee:hover .skill-marquee__track {
     animation-play-state: paused;
   }
 
@@ -120,7 +119,7 @@
       -webkit-mask-image: none;
       mask-image: none;
 
-      /* Three rows on a tablet on its side, which has to fit them above the cue. */
+      /* Three rows on a tablet on its side, tight enough to leave the cue its place. */
       @variant lg {
         @variant short {
           padding-block: --spacing(1.5);
