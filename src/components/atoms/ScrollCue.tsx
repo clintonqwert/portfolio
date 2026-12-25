@@ -97,11 +97,11 @@ export function ScrollCue({
     const measure = () => setIsCovering(stacked.matches && isOverContent(cue, sentinel));
     // The content's size covers the fonts, the width and a change of motion
     // setting, and reports once on its own; the window's height is not in it.
-    const content = new ResizeObserver(measure);
-    content.observe(cue.previousElementSibling);
+    const observer = new ResizeObserver(measure);
+    observer.observe(cue.previousElementSibling);
     window.addEventListener("resize", measure);
     return () => {
-      content.disconnect();
+      observer.disconnect();
       window.removeEventListener("resize", measure);
     };
   }, [shouldAvoidContent]);

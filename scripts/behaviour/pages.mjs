@@ -122,7 +122,7 @@ export async function run() {
     for (const path of ROUTES) {
       if (path !== ROUTES[0]) await visit(page, path);
       await settle(page);
-      const hit = await coveredByCue(page);
+      const hit = hasRoom ? await coveredByCue(page) : null;
       const band = await page.evaluate(() => {
         const frame = document.querySelector("#top .page-hero__media .shot-frame");
         const img = frame?.querySelector("img");
