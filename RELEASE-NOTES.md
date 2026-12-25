@@ -70,7 +70,7 @@ shipped them, newest first.
   missing in windows 1024 to 1279px wide and under 768px tall, such as an iPad on
   its side in a browser. Under 896px tall it is shorter and sits lower,
   and only under 480px is it gone. In the windows it was missing from, a case
-  study's screenshot gives it the room and is up to a third shorter.
+  study's screenshot gives it the room and can be over a third shorter.
 - **The landing's scroll cue keeps off its hero.** It sat on the proof points or
   the skills in short tablet windows and on small laptops. The hero leaves it
   room on a laptop from 720px tall, and with no sidebar it stays away where it

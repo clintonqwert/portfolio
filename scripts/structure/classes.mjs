@@ -18,7 +18,9 @@
  *   class starting `note--`;
  * - a map, a list or an element's classList changed through a second name for it;
  * - classes in a string of HTML, such as dangerouslySetInnerHTML takes, or in an
- *   imported object spread into JSX.
+ *   imported object spread into JSX;
+ * - imported data given to a component outside JSX: `CARDS.map(Card)`, `Card(CARD)`;
+ * - a method called by its key: `el.classList["add"]("note")`.
  */
 import ts from "typescript";
 
@@ -238,7 +240,8 @@ export function classProblems(path, source, defined) {
   visit(file);
 
   const at = (node) => `${path}:${file.getLineAndCharacterOfPosition(node.getStart()).line + 1}`;
-  const why = reader.unread.map((node) => `${at(node)}: the class ${node.getText()} can't be read; write its classes out`);
+  const cure = "write its classes out, or rename it if this file uses that name, or its function's, for something else too";
+  const why = reader.unread.map((node) => `${at(node)}: the class ${node.getText()} can't be read; ${cure}`);
   for (const { name, node } of reader.classes) {
     if (!isAllowedClass(name, defined)) why.push(`${at(node)}: class "${name}" is neither in a stylesheet nor a placement utility`);
   }
